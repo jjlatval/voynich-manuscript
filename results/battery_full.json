@@ -1,0 +1,322 @@
+{
+ "scope": "full",
+ "counts": {
+  "tokens_all": 39001,
+  "types_all": 8112,
+  "tokens_clean": 37972,
+  "tokens_text_clean": 34263,
+  "types_text_clean": 6612,
+  "tokens_by_register": {
+   "P": 35051,
+   "L": 1199,
+   "C": 2397,
+   "R": 354
+  },
+  "tokens_by_language": {
+   "A": 11605,
+   "B": 24061,
+   "unassigned": 3335
+  },
+  "tokens_by_hand": {
+   "1": 11049,
+   "2": 11165,
+   "5": 928,
+   "3": 11770,
+   "4": 3628,
+   "@": 461
+  },
+  "tokens_by_section": {
+   "text-only": 2360,
+   "herbal": 11567,
+   "cosmological": 2254,
+   "stars": 11646,
+   "astronomical": 883,
+   "zodiac": 1316,
+   "biological": 6386,
+   "pharmaceutical": 2589
+  },
+  "top20_words": [
+   [
+    "daiin",
+    848
+   ],
+   [
+    "ol",
+    563
+   ],
+   [
+    "aiin",
+    507
+   ],
+   [
+    "chedy",
+    507
+   ],
+   [
+    "shedy",
+    434
+   ],
+   [
+    "ar",
+    408
+   ],
+   [
+    "chol",
+    396
+   ],
+   [
+    "or",
+    392
+   ],
+   [
+    "chey",
+    354
+   ],
+   [
+    "s",
+    353
+   ],
+   [
+    "y",
+    333
+   ],
+   [
+    "dar",
+    323
+   ],
+   [
+    "qokeey",
+    307
+   ],
+   [
+    "qokeedy",
+    307
+   ],
+   [
+    "shey",
+    279
+   ],
+   [
+    "qokain",
+    279
+   ],
+   [
+    "dy",
+    277
+   ],
+   [
+    "qokedy",
+    276
+   ],
+   [
+    "qokaiin",
+    265
+   ],
+   [
+    "al",
+    263
+   ]
+  ]
+ },
+ "zipf": {
+  "all_tokens": {
+   "r1_100": {
+    "slope": -0.6468,
+    "r2": 0.9473,
+    "n_points": 100
+   },
+   "r1_1000": {
+    "slope": -1.0153,
+    "r2": 0.9798,
+    "n_points": 1000
+   },
+   "all_freq_ge2": {
+    "slope": -1.0856,
+    "r2": 0.9827,
+    "n_points": 2495
+   }
+  },
+  "text_clean": {
+   "r1_100": {
+    "slope": -0.6524,
+    "r2": 0.9511,
+    "n_points": 100
+   },
+   "r1_1000": {
+    "slope": -1.0399,
+    "r2": 0.9779,
+    "n_points": 1000
+   },
+   "all_freq_ge2": {
+    "slope": -1.0955,
+    "r2": 0.9818,
+    "n_points": 2194
+   }
+  }
+ },
+ "entropy_within_word": {
+  "alphabet_size": 25,
+  "h0": 4.643856189774724,
+  "h1": 3.8632,
+  "h2": 2.0407,
+  "h3": 1.8198,
+  "n_chars": 169983
+ },
+ "entropy_with_space": {
+  "alphabet_size": 26,
+  "h0": 4.700439718141092,
+  "h1": 3.8941,
+  "h2": 2.0955,
+  "h3": 1.8118,
+  "n_chars": 195005,
+  "n_lines": 3955
+ },
+ "entropy_stream_nospace": {
+  "alphabet_size": 25,
+  "h0": 4.643856189774724,
+  "h1": 3.8648,
+  "h2": 2.2671,
+  "h3": 2.0097,
+  "n_chars": 165638
+ },
+ "word_length": {
+  "mean": 4.9611,
+  "sd": 1.7878,
+  "mode": 5,
+  "histogram": {
+   "1": 1130,
+   "2": 2237,
+   "3": 3217,
+   "4": 6221,
+   "5": 8584,
+   "6": 6672,
+   "7": 3885,
+   "8": 1518,
+   "9": 554,
+   "10": 169,
+   "11": 48,
+   "12": 17,
+   "13": 9,
+   "14": 2
+  },
+  "binomial_fit_shifted": {
+   "n": 19,
+   "p": 0.2085,
+   "loglik": -68871.6,
+   "max_abs_pmf_err": 0.0457
+  },
+  "types_mean": 6.3528
+ },
+ "paragraph_effects": {
+  "n_paragraphs": 740,
+  "first_word_gallows_rate": 0.8365,
+  "first_word_first_char_top": [
+   [
+    "p",
+    333
+   ],
+   [
+    "t",
+    172
+   ],
+   [
+    "k",
+    78
+   ],
+   [
+    "o",
+    38
+   ],
+   [
+    "f",
+    32
+   ],
+   [
+    "q",
+    26
+   ],
+   [
+    "s",
+    16
+   ],
+   [
+    "d",
+    15
+   ]
+  ],
+  "pf_char_rate_para_initial_lines": 0.04107,
+  "pf_char_rate_other_lines": 0.00264
+ },
+ "currier_ab": {
+  "tokens": {
+   "A": 10997,
+   "B": 22734
+  },
+  "signature_per_1000": {
+   "daiin": {
+    "A": 45.29,
+    "B": 13.42
+   },
+   "chedy": {
+    "A": 0.09,
+    "B": 21.51
+   },
+   "shedy": {
+    "A": 0.18,
+    "B": 18.52
+   },
+   "ol": {
+    "A": 9.91,
+    "B": 18.39
+   },
+   "aiin": {
+    "A": 7.82,
+    "B": 16.14
+   },
+   "chol": {
+    "A": 25.01,
+    "B": 4.31
+   },
+   "chor": {
+    "A": 16.1,
+    "B": 1.19
+   },
+   "qokeedy": {
+    "A": 0.0,
+    "B": 13.46
+   },
+   "qokedy": {
+    "A": 0.09,
+    "B": 12.05
+   },
+   "qokaiin": {
+    "A": 2.0,
+    "B": 10.69
+   },
+   "dain": {
+    "A": 8.91,
+    "B": 4.84
+   },
+   "shol": {
+    "A": 10.64,
+    "B": 2.42
+   },
+   "cthy": {
+    "A": 8.46,
+    "B": 0.26
+   },
+   "qokain": {
+    "A": 0.36,
+    "B": 12.01
+   },
+   "dy": {
+    "A": 11.37,
+    "B": 5.01
+   },
+   "s": {
+    "A": 18.1,
+    "B": 4.35
+   }
+  }
+ }
+}

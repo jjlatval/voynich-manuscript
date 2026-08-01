@@ -1,0 +1,133 @@
+{
+ "_frozen": "2026-08-01",
+ "_policy": "regression tolerance: counts exact; entropies \u00b10.02 bits; slopes/JSD \u00b10.02; rates \u00b10.01. Any deviation must be explained by a documented, deliberate parser/battery change (HYPOTHESES.md \u00a76).",
+ "counts": {
+  "tokens_all": 32793,
+  "types_all": 7286,
+  "tokens_clean": 31882,
+  "tokens_text_clean": 28403,
+  "types_text_clean": 5884,
+  "tokens_by_register": {
+   "P": 29086,
+   "L": 1107,
+   "C": 2246,
+   "R": 354
+  },
+  "tokens_by_language": {
+   "A": 9531,
+   "B": 20117,
+   "unassigned": 3145
+  },
+  "tokens_by_hand": {
+   "1": 8975,
+   "2": 9604,
+   "5": 928,
+   "3": 9387,
+   "4": 3438,
+   "@": 461
+  },
+  "tokens_by_section": {
+   "text-only": 2360,
+   "herbal": 9213,
+   "cosmological": 2254,
+   "stars": 9622,
+   "astronomical": 883,
+   "zodiac": 1126,
+   "biological": 5315,
+   "pharmaceutical": 2020
+  },
+  "top20_words": [
+   [
+    "daiin",
+    697
+   ],
+   [
+    "ol",
+    471
+   ],
+   [
+    "chedy",
+    419
+   ],
+   [
+    "aiin",
+    418
+   ],
+   [
+    "ar",
+    358
+   ],
+   [
+    "shedy",
+    357
+   ],
+   [
+    "or",
+    332
+   ],
+   [
+    "chol",
+    319
+   ],
+   [
+    "s",
+    299
+   ],
+   [
+    "y",
+    280
+   ]
+  ]
+ },
+ "zipf_slope_text_clean_r1_1000": -1.0324,
+ "heaps_beta": 0.7173,
+ "h1_within_word": 3.8641,
+ "h2_within_word": 2.0451,
+ "h1_with_space": 3.8946,
+ "h2_with_space": 2.1019,
+ "h2_stream_nospace": 2.271,
+ "h3_stream_nospace": 2.0135,
+ "word_length_mean": 4.9636,
+ "word_length_mode": 5,
+ "line_mean_len": {
+  "initial": 5.416,
+  "medial": 4.928,
+  "final": 4.716
+ },
+ "final_char_m_rate": {
+  "initial": 0.0043,
+  "medial": 0.0088,
+  "final": 0.1609
+ },
+ "para_first_word_gallows_rate": 0.8254,
+ "pf_rate_para_vs_other": [
+  0.04158,
+  0.00276
+ ],
+ "jsd_eq_A_vs_B": 0.4798,
+ "jsd_eq_herbalA_vs_herbalB": 0.5796,
+ "jsd_eq_selfsplit_controls": [
+  0.2856,
+  0.2089
+ ],
+ "scribe_h2_within_word": {
+  "1": 2.0721,
+  "2": 1.8463,
+  "3": 1.9575,
+  "4": 2.1842,
+  "5": 2.0094
+ },
+ "scribe_jsd_eq_matrix": {
+  "1_vs_2": 0.5166,
+  "1_vs_3": 0.511,
+  "1_vs_4": 0.6707,
+  "1_vs_5": 0.6671,
+  "2_vs_3": 0.2845,
+  "2_vs_4": 0.6623,
+  "2_vs_5": 0.527,
+  "3_vs_4": 0.6751,
+  "3_vs_5": 0.5834,
+  "4_vs_5": 0.6663
+ },
+ "labelese_jsd_eq_vs_text": 0.7269
+}

@@ -1,0 +1,3 @@
+.venv/
+corpus.db
+__pycache__/

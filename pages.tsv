@@ -1,0 +1,228 @@
+folio	quire	page_in_quire	illustration	language	hand	raw_vars
+f1r	A	A	text-only	A	1	$Q=A $P=A $F=a $B=1 $I=T $L=A $H=1 $C=1 $X=V
+f1v	A	B	herbal	A	1	$Q=A $P=B $F=a $B=1 $I=H $L=A $H=1 $C=1 $X=C
+f2r	A	C	herbal	A	1	$Q=A $P=C $F=b $B=2 $I=H $L=A $H=1 $C=1
+f2v	A	D	herbal	A	1	$Q=A $P=D $F=b $B=2 $I=H $L=A $H=1 $C=1 $X=O
+f3r	A	E	herbal	A	1	$Q=A $P=E $F=c $B=3 $I=H $L=A $H=1 $C=1
+f3v	A	F	herbal	A	1	$Q=A $P=F $F=c $B=3 $I=H $L=A $H=1 $C=1
+f4r	A	G	herbal	A	1	$Q=A $P=G $F=d $B=4 $I=H $L=A $H=1 $C=1 $X=C
+f4v	A	H	herbal	A	1	$Q=A $P=H $F=d $B=4 $I=H $L=A $H=1 $C=1
+f5r	A	I	herbal	A	1	$Q=A $P=I $F=w $B=4 $I=H $L=A $H=1 $C=1
+f5v	A	J	herbal	A	1	$Q=A $P=J $F=w $B=4 $I=H $L=A $H=1 $C=1
+f6r	A	K	herbal	A	1	$Q=A $P=K $F=x $B=3 $I=H $L=A $H=1 $C=1
+f6v	A	L	herbal	A	1	$Q=A $P=L $F=x $B=3 $I=H $L=A $H=1 $C=1
+f7r	A	M	herbal	A	1	$Q=A $P=M $F=y $B=2 $I=H $L=A $H=1 $C=1
+f7v	A	N	herbal	A	1	$Q=A $P=N $F=y $B=2 $I=H $L=A $H=1 $C=1
+f8r	A	O	herbal	A	1	$Q=A $P=O $F=z $B=1 $I=H $L=A $H=1 $C=1
+f8v	A	P	herbal	A	1	$Q=A $P=P $F=z $B=1 $I=H $L=A $H=1 $C=1
+f9r	B	A	herbal	A	1	$Q=B $P=A $F=a $B=1 $I=H $L=A $H=1 $C=1
+f9v	B	B	herbal	A	1	$Q=B $P=B $F=a $B=1 $I=H $L=A $H=1 $C=1 $X=C
+f10r	B	C	herbal	A	1	$Q=B $P=C $F=b $B=2 $I=H $L=A $H=1 $C=1
+f10v	B	D	herbal	A	1	$Q=B $P=D $F=b $B=2 $I=H $L=A $H=1 $C=1
+f11r	B	E	herbal	A	1	$Q=B $P=E $F=c $B=3 $I=H $L=A $H=1 $C=1
+f11v	B	F	herbal	A	1	$Q=B $P=F $F=c $B=3 $I=H $L=A $H=1 $C=1
+f13r	B	I	herbal	A	1	$Q=B $P=I $F=w $B=4 $I=H $L=A $H=1 $C=1
+f13v	B	J	herbal	A	1	$Q=B $P=J $F=w $B=4 $I=H $L=A $H=1 $C=1
+f14r	B	K	herbal	A	1	$Q=B $P=K $F=x $B=3 $I=H $L=A $H=1 $C=1
+f14v	B	L	herbal	A	1	$Q=B $P=L $F=x $B=3 $I=H $L=A $H=1 $C=1
+f15r	B	M	herbal	A	1	$Q=B $P=M $F=y $B=2 $I=H $L=A $H=1 $C=1
+f15v	B	N	herbal	A	1	$Q=B $P=N $F=y $B=2 $I=H $L=A $H=1 $C=1
+f16r	B	O	herbal	A	1	$Q=B $P=O $F=z $B=1 $I=H $L=A $H=1 $C=1
+f16v	B	P	herbal	A	1	$Q=B $P=P $F=z $B=1 $I=H $L=A $H=1 $C=1
+f17r	C	A	herbal	A	1	$Q=C $P=A $F=a $B=1 $I=H $L=A $H=1 $C=1 $X=O
+f17v	C	B	herbal	A	1	$Q=C $P=B $F=a $B=1 $I=H $L=A $H=1 $C=1
+f18r	C	C	herbal	A	1	$Q=C $P=C $F=b $B=2 $I=H $L=A $H=1 $C=1
+f18v	C	D	herbal	A	1	$Q=C $P=D $F=b $B=2 $I=H $L=A $H=1 $C=1
+f19r	C	E	herbal	A	1	$Q=C $P=E $F=c $B=3 $I=H $L=A $H=1 $C=1
+f19v	C	F	herbal	A	1	$Q=C $P=F $F=c $B=3 $I=H $L=A $H=1 $C=1
+f20r	C	G	herbal	A	1	$Q=C $P=G $F=d $B=4 $I=H $L=A $H=1 $C=1 $X=C
+f20v	C	H	herbal	A	1	$Q=C $P=H $F=d $B=4 $I=H $L=A $H=1 $C=1
+f21r	C	I	herbal	A	1	$Q=C $P=I $F=w $B=4 $I=H $L=A $H=1 $C=1
+f21v	C	J	herbal	A	1	$Q=C $P=J $F=w $B=4 $I=H $L=A $H=1 $C=1
+f22r	C	K	herbal	A	1	$Q=C $P=K $F=x $B=3 $I=H $L=A $H=1 $C=1
+f22v	C	L	herbal	A	1	$Q=C $P=L $F=x $B=3 $I=H $L=A $H=1 $C=1
+f23r	C	M	herbal	A	1	$Q=C $P=M $F=y $B=2 $I=H $L=A $H=1 $C=1
+f23v	C	N	herbal	A	1	$Q=C $P=N $F=y $B=2 $I=H $L=A $H=1 $C=1
+f24r	C	O	herbal	A	1	$Q=C $P=O $F=z $B=1 $I=H $L=A $H=1 $C=1
+f24v	C	P	herbal	A	1	$Q=C $P=P $F=z $B=1 $I=H $L=A $H=1 $C=1
+f25r	D	A	herbal	A	1	$Q=D $P=A $F=a $B=1 $I=H $L=A $H=1 $C=1
+f25v	D	B	herbal	A	1	$Q=D $P=B $F=a $B=1 $I=H $L=A $H=1 $C=1
+f26r	D	C	herbal	B	2	$Q=D $P=C $F=b $B=2 $I=H $L=B $H=2 $C=2
+f26v	D	D	herbal	B	2	$Q=D $P=D $F=b $B=2 $I=H $L=B $H=2 $C=2
+f27r	D	E	herbal	A	1	$Q=D $P=E $F=c $B=3 $I=H $L=A $H=1 $C=1
+f27v	D	F	herbal	A	1	$Q=D $P=F $F=c $B=3 $I=H $L=A $H=1 $C=1
+f28r	D	G	herbal	A	1	$Q=D $P=G $F=d $B=4 $I=H $L=A $H=1 $C=1
+f28v	D	H	herbal	A	1	$Q=D $P=H $F=d $B=4 $I=H $L=A $H=1 $C=1
+f29r	D	I	herbal	A	1	$Q=D $P=I $F=w $B=4 $I=H $L=A $H=1 $C=1
+f29v	D	J	herbal	A	1	$Q=D $P=J $F=w $B=4 $I=H $L=A $H=1 $C=1
+f30r	D	K	herbal	A	1	$Q=D $P=K $F=x $B=3 $I=H $L=A $H=1 $C=1
+f30v	D	L	herbal	A	1	$Q=D $P=L $F=x $B=3 $I=H $L=A $H=1 $C=1
+f31r	D	M	herbal	B	2	$Q=D $P=M $F=y $B=2 $I=H $L=B $H=2 $C=2
+f31v	D	N	herbal	B	2	$Q=D $P=N $F=y $B=2 $I=H $L=B $H=2 $C=2
+f32r	D	O	herbal	A	1	$Q=D $P=O $F=z $B=1 $I=H $L=A $H=1 $C=1 $X=C
+f32v	D	P	herbal	A	1	$Q=D $P=P $F=z $B=1 $I=H $L=A $H=1 $C=1
+f33r	E	A	herbal	B	2	$Q=E $P=A $F=a $B=1 $I=H $L=B $H=2 $C=2
+f33v	E	B	herbal	B	2	$Q=E $P=B $F=a $B=1 $I=H $L=B $H=2 $C=2
+f34r	E	C	herbal	B	2	$Q=E $P=C $F=b $B=2 $I=H $L=B $H=2 $C=2
+f34v	E	D	herbal	B	2	$Q=E $P=D $F=b $B=2 $I=H $L=B $H=2 $C=2
+f35r	E	E	herbal	A	1	$Q=E $P=E $F=c $B=3 $I=H $L=A $H=1 $C=1
+f35v	E	F	herbal	A	1	$Q=E $P=F $F=c $B=3 $I=H $L=A $H=1 $C=1
+f36r	E	G	herbal	A	1	$Q=E $P=G $F=d $B=4 $I=H $L=A $H=1 $C=1
+f36v	E	H	herbal	A	1	$Q=E $P=H $F=d $B=4 $I=H $L=A $H=1 $C=1
+f37r	E	I	herbal	A	1	$Q=E $P=I $F=w $B=4 $I=H $L=A $H=1 $C=1
+f37v	E	J	herbal	A	1	$Q=E $P=J $F=w $B=4 $I=H $L=A $H=1 $C=1
+f38r	E	K	herbal	A	1	$Q=E $P=K $F=x $B=3 $I=H $L=A $H=1 $C=1
+f38v	E	L	herbal	A	1	$Q=E $P=L $F=x $B=3 $I=H $L=A $H=1 $C=1
+f39r	E	M	herbal	B	2	$Q=E $P=M $F=y $B=2 $I=H $L=B $H=2 $C=2
+f39v	E	N	herbal	B	2	$Q=E $P=N $F=y $B=2 $I=H $L=B $H=2 $C=2
+f40r	E	O	herbal	B	2	$Q=E $P=O $F=z $B=1 $I=H $L=B $H=2 $C=2
+f40v	E	P	herbal	B	2	$Q=E $P=P $F=z $B=1 $I=H $L=B $H=2 $C=2
+f41r	F	A	herbal	B	5	$Q=F $P=A $F=a $B=1 $I=H $L=B $H=5 $C=2
+f41v	F	B	herbal	B	5	$Q=F $P=B $F=a $B=1 $I=H $L=B $H=5 $C=2
+f42r	F	C	herbal	A	1	$Q=F $P=C $F=b $B=2 $I=H $L=A $H=1 $C=1
+f42v	F	D	herbal	A	1	$Q=F $P=D $F=b $B=2 $I=H $L=A $H=1 $C=1
+f43r	F	E	herbal	B	2	$Q=F $P=E $F=c $B=3 $I=H $L=B $H=2 $C=2
+f43v	F	F	herbal	B	2	$Q=F $P=F $F=c $B=3 $I=H $L=B $H=2 $C=2
+f44r	F	G	herbal	A	1	$Q=F $P=G $F=d $B=4 $I=H $L=A $H=1 $C=1
+f44v	F	H	herbal	A	1	$Q=F $P=H $F=d $B=4 $I=H $L=A $H=1 $C=1
+f45r	F	I	herbal	A	1	$Q=F $P=I $F=w $B=4 $I=H $L=A $H=1 $C=1
+f45v	F	J	herbal	A	1	$Q=F $P=J $F=w $B=4 $I=H $L=A $H=1 $C=1
+f46r	F	K	herbal	B	2	$Q=F $P=K $F=x $B=3 $I=H $L=B $H=2 $C=2
+f46v	F	L	herbal	B	2	$Q=F $P=L $F=x $B=3 $I=H $L=B $H=2 $C=2
+f47r	F	M	herbal	A	1	$Q=F $P=M $F=y $B=2 $I=H $L=A $H=1 $C=1
+f47v	F	N	herbal	A	1	$Q=F $P=N $F=y $B=2 $I=H $L=A $H=1 $C=1
+f48r	F	O	herbal	B	5	$Q=F $P=O $F=z $B=1 $I=H $L=B $H=5 $C=2
+f48v	F	P	herbal	B	5	$Q=F $P=P $F=z $B=1 $I=H $L=B $H=5 $C=2
+f49r	G	A	herbal	A	1	$Q=G $P=A $F=a $B=1 $I=H $L=A $H=1 $C=1
+f49v	G	B	herbal	A	1	$Q=G $P=B $F=a $B=1 $I=H $L=A $H=1 $C=1 $X=S
+f50r	G	C	herbal	B	2	$Q=G $P=C $F=b $B=2 $I=H $L=B $H=2 $C=2
+f50v	G	D	herbal	B	2	$Q=G $P=D $F=b $B=2 $I=H $L=B $H=2 $C=2
+f51r	G	E	herbal	A	1	$Q=G $P=E $F=c $B=3 $I=H $L=A $H=1 $C=1
+f51v	G	F	herbal	A	1	$Q=G $P=F $F=c $B=3 $I=H $L=A $H=1 $C=1
+f52r	G	G	herbal	A	1	$Q=G $P=G $F=d $B=4 $I=H $L=A $H=1 $C=1
+f52v	G	H	herbal	A	1	$Q=G $P=H $F=d $B=4 $I=H $L=A $H=1 $C=1
+f53r	G	I	herbal	A	1	$Q=G $P=I $F=w $B=4 $I=H $L=A $H=1 $C=1
+f53v	G	J	herbal	A	1	$Q=G $P=J $F=w $B=4 $I=H $L=A $H=1 $C=1
+f54r	G	K	herbal	A	1	$Q=G $P=K $F=x $B=3 $I=H $L=A $H=1 $C=1
+f54v	G	L	herbal	A	1	$Q=G $P=L $F=x $B=3 $I=H $L=A $H=1 $C=1
+f55r	G	M	herbal	B	2	$Q=G $P=M $F=y $B=2 $I=H $L=B $H=2 $C=2
+f55v	G	N	herbal	B	2	$Q=G $P=N $F=y $B=2 $I=H $L=B $H=2 $C=2
+f56r	G	O	herbal	A	1	$Q=G $P=O $F=z $B=1 $I=H $L=A $H=1 $C=1
+f56v	G	P	herbal	A	1	$Q=G $P=P $F=z $B=1 $I=H $L=A $H=1 $C=1
+f57r	H	A	herbal	B	5	$Q=H $P=A $F=a $B=1 $I=H $L=B $H=5 $C=2
+f57v	H	B	cosmological		1	$Q=H $P=B $F=a $B=1 $I=C $H=1
+f58r	H	C	stars	A	3	$Q=H $P=C $F=b $B=2 $I=S $L=A $H=3
+f58v	H	D	stars	A	3	$Q=H $P=D $F=b $B=2 $I=S $L=A $H=3
+f65r	H	E	herbal		3	$Q=H $P=E $F=y $B=2 $I=H $H=3
+f65v	H	F	herbal		3	$Q=H $P=F $F=y $B=2 $I=H $H=3
+f66r	H	G	text-only	B	5	$Q=H $P=G $F=z $B=1 $I=T $L=B $H=5 $X=O
+f66v	H	H	herbal	B	5	$Q=H $P=H $F=z $B=1 $I=H $L=B $H=5
+f67r1	I	B	astronomical		4	$Q=I $P=B $F=a $B=1 $I=A $H=4
+f67r2	I	C	astronomical		4	$Q=I $P=C $F=a $B=1 $I=A $H=4
+f67v2	I	E	cosmological		4	$Q=I $P=E $F=a $B=1 $I=C $H=4
+f67v1	I	F	astronomical		4	$Q=I $P=F $F=a $B=1 $I=A $H=4
+f68r1	I	H	astronomical		4	$Q=I $P=H $F=z $B=1 $I=A $H=4
+f68r2	I	I	astronomical		4	$Q=I $P=I $F=z $B=1 $I=A $H=4
+f68r3	I	J	astronomical		4	$Q=I $P=J $F=z $B=1 $I=A $H=4
+f68v3	I	L	cosmological		4	$Q=I $P=L $F=z $B=1 $I=C $H=4
+f68v2	I	M	astronomical		4	$Q=I $P=M $F=z $B=1 $I=A $H=4
+f68v1	I	N	astronomical		4	$Q=I $P=N $F=z $B=1 $I=A $H=4
+f69r	J	A	cosmological		4	$Q=J $P=A $F=a $B=1 $I=C $H=4
+f69v	J	B	cosmological		4	$Q=J $P=B $F=a $B=1 $I=C $H=4
+f70r1	J	D	cosmological		4	$Q=J $P=D $F=z $B=1 $I=C $H=4
+f70r2	J	E	cosmological		4	$Q=J $P=E $F=z $B=1 $I=C $H=4
+f70v2	J	G	zodiac		4	$Q=J $P=G $F=z $B=1 $I=Z $H=4 $X=M
+f70v1	J	H	zodiac		4	$Q=J $P=H $F=z $B=1 $I=Z $H=4 $X=M
+f71r	K	A	zodiac		4	$Q=K $P=A $F=a $B=1 $I=Z $H=4 $X=M
+f71v	K	B	zodiac		4	$Q=K $P=B $F=a $B=1 $I=Z $H=4 $X=M
+f72r1	K	D	zodiac		4	$Q=K $P=D $F=z $B=1 $I=Z $H=4 $X=M
+f72r2	K	E	zodiac		4	$Q=K $P=E $F=z $B=1 $I=Z $H=4 $X=M
+f72r3	K	F	zodiac		4	$Q=K $P=F $F=z $B=1 $I=Z $H=4 $X=M
+f72v3	K	H	zodiac		4	$Q=K $P=H $F=z $B=1 $I=Z $H=4 $X=M
+f72v2	K	I	zodiac		4	$Q=K $P=I $F=z $B=1 $I=Z $H=4 $X=M
+f72v1	K	J	zodiac		4	$Q=K $P=J $F=z $B=1 $I=Z $H=4 $X=M
+f73r	L	A	zodiac		4	$Q=L $P=A $F=a $B=1 $I=Z $H=4 $X=M
+f73v	L	B	zodiac		4	$Q=L $P=B $F=a $B=1 $I=Z $H=4 $X=M
+f75r	M	A	biological	B	2	$Q=M $P=A $F=a $B=1 $I=B $L=B $H=2 $C=2
+f75v	M	B	biological	B	2	$Q=M $P=B $F=a $B=1 $I=B $L=B $H=2 $C=2
+f76r	M	C	text-only	B	2	$Q=M $P=C $F=b $B=2 $I=T $L=B $H=2 $C=2 $X=S
+f76v	M	D	biological	B	2	$Q=M $P=D $F=b $B=2 $I=B $L=B $H=2 $C=2
+f77r	M	E	biological	B	2	$Q=M $P=E $F=c $B=3 $I=B $L=B $H=2 $C=2
+f77v	M	F	biological	B	2	$Q=M $P=F $F=c $B=3 $I=B $L=B $H=2 $C=2
+f78r	M	G	biological	B	2	$Q=M $P=G $F=d $B=4 $I=B $L=B $H=2 $C=2
+f78v	M	H	biological	B	2	$Q=M $P=H $F=d $B=4 $I=B $L=B $H=2 $C=2
+f79r	M	I	biological	B	2	$Q=M $P=I $F=e $B=5 $I=B $L=B $H=2 $C=2
+f79v	M	J	biological	B	2	$Q=M $P=J $F=e $B=5 $I=B $L=B $H=2 $C=2
+f80r	M	K	biological	B	2	$Q=M $P=K $F=v $B=5 $I=B $L=B $H=2 $C=2
+f80v	M	L	biological	B	2	$Q=M $P=L $F=v $B=5 $I=B $L=B $H=2 $C=2
+f81r	M	M	biological	B	2	$Q=M $P=M $F=w $B=4 $I=B $L=B $H=2 $C=2
+f81v	M	N	biological	B	2	$Q=M $P=N $F=w $B=4 $I=B $L=B $H=2 $C=2
+f82r	M	O	biological	B	2	$Q=M $P=O $F=x $B=3 $I=B $L=B $H=2 $C=2
+f82v	M	P	biological	B	2	$Q=M $P=P $F=x $B=3 $I=B $L=B $H=2 $C=2
+f83r	M	Q	biological	B	2	$Q=M $P=Q $F=y $B=2 $I=B $L=B $H=2 $C=2
+f83v	M	R	biological	B	2	$Q=M $P=R $F=y $B=2 $I=B $L=B $H=2 $C=2
+f84r	M	S	biological	B	2	$Q=M $P=S $F=z $B=1 $I=B $L=B $H=2 $C=2
+f84v	M	T	biological	B	2	$Q=M $P=T $F=z $B=1 $I=B $L=B $H=2 $C=2
+f85r1	N	B	text-only	B	2	$Q=N $P=B $F=a $B=1 $I=T $L=B $H=2 $C=3
+f85r2	N	C	cosmological	B	2	$Q=N $P=C $F=a $B=1 $I=C $L=B $H=2 $C=3
+fRos	N	D	cosmological	B	4	$Q=N $P=D      $B=1 $I=C $L=B $H=4 $C=3
+f86v4	N	N	cosmological	B	2	$Q=N $P=N $F=z $B=1 $I=C $L=B $H=2 $C=3
+f86v6	N	O	text-only	B	2	$Q=N $P=O $F=z $B=1 $I=T $L=B $H=2 $C=3
+f86v5	N	P	text-only	B	2	$Q=N $P=P $F=z $B=1 $I=T $L=B $H=2 $C=3
+f86v3	N	Q	cosmological	B	2	$Q=N $P=Q $F=z $B=1 $I=C $L=B $H=2 $C=3
+f87r	O	A	herbal	A	1	$Q=O $P=A $F=a $B=1 $I=H $L=A $H=1 $C=4
+f87v	O	B	herbal	A	1	$Q=O $P=B $F=a $B=1 $I=H $L=A $H=1 $C=4
+f88r	O	C	pharmaceutical	A	1	$Q=O $P=C $F=b $B=2 $I=P $L=A $H=1 $C=4
+f88v	O	D	pharmaceutical	A	1	$Q=O $P=D $F=b $B=2 $I=P $L=A $H=1 $C=4
+f89r1	O	F	pharmaceutical	A	1	$Q=O $P=F $F=y $B=2 $I=P $L=A $H=1
+f89r2	O	G	pharmaceutical	A	1	$Q=O $P=G $F=y $B=2 $I=P $L=A $H=1
+f89v2	O	I	pharmaceutical	A	1	$Q=O $P=I $F=y $B=2 $I=P $L=A $H=1
+f89v1	O	J	pharmaceutical	A	1	$Q=O $P=J $F=y $B=2 $I=P $L=A $H=1
+f90r1	O	L	herbal	A	1	$Q=O $P=L $F=z $B=1 $I=H $L=A $H=1
+f90r2	O	M	herbal	A	1	$Q=O $P=M $F=z $B=1 $I=H $L=A $H=1
+f90v2	O	O	herbal	A	1	$Q=O $P=O $F=z $B=1 $I=H $L=A $H=1
+f90v1	O	P	herbal	A	1	$Q=O $P=P $F=z $B=1 $I=H $L=A $H=1
+f93r	Q	A	herbal	A	1	$Q=Q $P=A $F=a $B=1 $I=H $L=A $H=1 $C=4
+f93v	Q	B	herbal	A	1	$Q=Q $P=B $F=a $B=1 $I=H $L=A $H=1 $C=4
+f94r	Q	C	herbal	B	3	$Q=Q $P=C $F=b $B=2 $I=H $L=B $H=3 $C=5
+f94v	Q	D	herbal	B	3	$Q=Q $P=D $F=b $B=2 $I=H $L=B $H=3 $C=5
+f95r1	Q	F	herbal	B	3	$Q=Q $P=F $F=y $B=2 $I=H $L=B $H=3 $C=5
+f95r2	Q	G	herbal	B	3	$Q=Q $P=G $F=y $B=2 $I=H $L=B $H=3 $C=5
+f95v2	Q	I	herbal	B	3	$Q=Q $P=I $F=y $B=2 $I=H $L=B $H=3 $C=5
+f95v1	Q	J	herbal	B	3	$Q=Q $P=J $F=y $B=2 $I=H $L=B $H=3 $C=5
+f96r	Q	K	herbal	A	1	$Q=Q $P=K $F=z $B=1 $I=H $L=A $H=1 $C=4
+f96v	Q	L	herbal	A	1	$Q=Q $P=L $F=z $B=1 $I=H $L=A $H=1 $C=4
+f99r	S	A	pharmaceutical	A	1	$Q=S $P=A $F=a $B=1 $I=P $L=A $H=1
+f99v	S	B	pharmaceutical	A	1	$Q=S $P=B $F=a $B=1 $I=P $L=A $H=1
+f100r	S	C	pharmaceutical	A	1	$Q=S $P=C $F=b $B=2 $I=P $L=A $H=1
+f100v	S	D	pharmaceutical	A	1	$Q=S $P=D $F=b $B=2 $I=P $L=A $H=1
+f101r	S	E	pharmaceutical	A	1	$Q=S $P=E $F=y $B=2 $I=P $L=A $H=1
+f101v	S	H	pharmaceutical	A	1	$Q=S $P=H $F=y $B=2 $I=P $L=A $H=1
+f102r1	S	L	pharmaceutical	A	1	$Q=S $P=L $F=z $B=1 $I=P $L=A $H=1
+f102r2	S	M	pharmaceutical	A	1	$Q=S $P=M $F=z $B=1 $I=P $L=A $H=1
+f102v2	S	O	pharmaceutical	A	1	$Q=S $P=O $F=z $B=1 $I=P $L=A $H=1
+f102v1	S	P	pharmaceutical	A	1	$Q=S $P=P $F=z $B=1 $I=P $L=A $H=1
+f103r	T	A	stars	B	3	$Q=T $P=A $F=a $B=1 $I=S $L=B $H=3 $C=X
+f103v	T	B	stars	B	3	$Q=T $P=B $F=a $B=1 $I=S $L=B $H=3 $C=X
+f104r	T	C	stars	B	3	$Q=T $P=C $F=b $B=2 $I=S $L=B $H=3 $C=X
+f104v	T	D	stars	B	3	$Q=T $P=D $F=b $B=2 $I=S $L=B $H=3 $C=X
+f105r	T	E	stars	B	3	$Q=T $P=E $F=c $B=3 $I=S $L=B $H=3 $C=Y
+f105v	T	F	stars	B	3	$Q=T $P=F $F=c $B=3 $I=S $L=B $H=3 $C=Y
+f106r	T	G	stars	B	3	$Q=T $P=G $F=d $B=4 $I=S $L=B $H=3 $C=X
+f106v	T	H	stars	B	3	$Q=T $P=H $F=d $B=4 $I=S $L=B $H=3 $C=X
+f107r	T	I	stars	B	3	$Q=T $P=I $F=e $B=5 $I=S $L=B $H=3
+f107v	T	J	stars	B	3	$Q=T $P=J $F=e $B=5 $I=S $L=B $H=3
+f108r	T	K	stars	B	3	$Q=T $P=K $F=f $B=6 $I=S $L=B $H=3
+f108v	T	L	stars	B	3	$Q=T $P=L $F=f $B=6 $I=S $L=B $H=3
+f111r	T	M	stars	B	3	$Q=T $P=M $F=u $B=6 $I=S $L=B $H=3
+f111v	T	N	stars	B	3	$Q=T $P=N $F=u $B=6 $I=S $L=B $H=3
+f112r	T	O	stars	B	3	$Q=T $P=O $F=v $B=5 $I=S $L=B $H=3
+f112v	T	P	stars	B	3	$Q=T $P=P $F=v $B=5 $I=S $L=B $H=3
+f113r	T	Q	stars	B	3	$Q=T $P=Q $F=w $B=4 $I=S $L=B $H=3
+f113v	T	R	stars	B	3	$Q=T $P=R $F=w $B=4 $I=S $L=B $H=3
+f114r	T	S	stars	B	3	$Q=T $P=S $F=x $B=3 $I=S $L=B $H=3
+f114v	T	T	stars	B	3	$Q=T $P=T $F=x $B=3 $I=S $L=B $H=3
+f115r	T	U	stars	B	@	$Q=T $P=U $F=y $B=2 $I=S $L=B $H=@
+f115v	T	V	stars	B	3	$Q=T $P=V $F=y $B=2 $I=S $L=B $H=3
+f116r	T	W	stars	B	3	$Q=T $P=W $F=z $B=1 $I=S $L=B $H=3
+f116v	T	X	text-only		3	$Q=T $P=X $F=z $B=1 $I=T $H=3 $X=V

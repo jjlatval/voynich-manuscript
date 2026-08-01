@@ -1,0 +1,761 @@
+{
+ "scope": "dev",
+ "counts": {
+  "tokens_all": 32793,
+  "types_all": 7286,
+  "tokens_clean": 31882,
+  "tokens_text_clean": 28403,
+  "types_text_clean": 5884,
+  "tokens_by_register": {
+   "P": 29086,
+   "L": 1107,
+   "C": 2246,
+   "R": 354
+  },
+  "tokens_by_language": {
+   "A": 9531,
+   "B": 20117,
+   "unassigned": 3145
+  },
+  "tokens_by_hand": {
+   "1": 8975,
+   "2": 9604,
+   "5": 928,
+   "3": 9387,
+   "4": 3438,
+   "@": 461
+  },
+  "tokens_by_section": {
+   "text-only": 2360,
+   "herbal": 9213,
+   "cosmological": 2254,
+   "stars": 9622,
+   "astronomical": 883,
+   "zodiac": 1126,
+   "biological": 5315,
+   "pharmaceutical": 2020
+  },
+  "top20_words": [
+   [
+    "daiin",
+    697
+   ],
+   [
+    "ol",
+    471
+   ],
+   [
+    "chedy",
+    419
+   ],
+   [
+    "aiin",
+    418
+   ],
+   [
+    "ar",
+    358
+   ],
+   [
+    "shedy",
+    357
+   ],
+   [
+    "or",
+    332
+   ],
+   [
+    "chol",
+    319
+   ],
+   [
+    "s",
+    299
+   ],
+   [
+    "y",
+    280
+   ],
+   [
+    "dar",
+    278
+   ],
+   [
+    "chey",
+    278
+   ],
+   [
+    "qokain",
+    253
+   ],
+   [
+    "qokeey",
+    242
+   ],
+   [
+    "shey",
+    240
+   ],
+   [
+    "qokeedy",
+    240
+   ],
+   [
+    "dy",
+    225
+   ],
+   [
+    "qokedy",
+    218
+   ],
+   [
+    "al",
+    215
+   ],
+   [
+    "dal",
+    211
+   ]
+  ]
+ },
+ "zipf": {
+  "all_tokens": {
+   "r1_100": {
+    "slope": -0.6408,
+    "r2": 0.9528,
+    "n_points": 100
+   },
+   "r1_1000": {
+    "slope": -1.0079,
+    "r2": 0.9792,
+    "n_points": 1000
+   },
+   "all_freq_ge2": {
+    "slope": -1.0659,
+    "r2": 0.9816,
+    "n_points": 2223
+   }
+  },
+  "text_clean": {
+   "r1_100": {
+    "slope": -0.6443,
+    "r2": 0.958,
+    "n_points": 100
+   },
+   "r1_1000": {
+    "slope": -1.0324,
+    "r2": 0.9763,
+    "n_points": 1000
+   },
+   "all_freq_ge2": {
+    "slope": -1.0766,
+    "r2": 0.9803,
+    "n_points": 1931
+   }
+  }
+ },
+ "heaps": {
+  "beta": 0.7173,
+  "k": 3.75,
+  "curve_every_2500": [
+   [
+    2500,
+    981
+   ],
+   [
+    5000,
+    1676
+   ],
+   [
+    7500,
+    2324
+   ],
+   [
+    10000,
+    2940
+   ],
+   [
+    12500,
+    3293
+   ],
+   [
+    15000,
+    3585
+   ],
+   [
+    17500,
+    4033
+   ],
+   [
+    20000,
+    4479
+   ],
+   [
+    22500,
+    4954
+   ],
+   [
+    25000,
+    5325
+   ],
+   [
+    27500,
+    5755
+   ]
+  ]
+ },
+ "entropy_within_word": {
+  "alphabet_size": 24,
+  "h0": 4.584962500721156,
+  "h1": 3.8641,
+  "h2": 2.0451,
+  "h3": 1.8242,
+  "n_chars": 140981
+ },
+ "entropy_with_space": {
+  "alphabet_size": 25,
+  "h0": 4.643856189774724,
+  "h1": 3.8946,
+  "h2": 2.1019,
+  "h3": 1.8165,
+  "n_chars": 161235,
+  "n_lines": 3260
+ },
+ "entropy_stream_nospace": {
+  "alphabet_size": 24,
+  "h0": 4.584962500721156,
+  "h1": 3.8654,
+  "h2": 2.271,
+  "h3": 2.0135,
+  "n_chars": 136961
+ },
+ "word_length": {
+  "mean": 4.9636,
+  "sd": 1.7942,
+  "mode": 5,
+  "histogram": {
+   "1": 940,
+   "2": 1866,
+   "3": 2693,
+   "4": 5118,
+   "5": 7061,
+   "6": 5548,
+   "7": 3229,
+   "8": 1275,
+   "9": 467,
+   "10": 142,
+   "11": 41,
+   "12": 13,
+   "13": 8,
+   "14": 2
+  },
+  "binomial_fit_shifted": {
+   "n": 19,
+   "p": 0.2086,
+   "loglik": -57192.8,
+   "max_abs_pmf_err": 0.0446
+  },
+  "types_mean": 6.3183
+ },
+ "line_effects": {
+  "mean_len": {
+   "initial": 5.416,
+   "medial": 4.928,
+   "final": 4.716
+  },
+  "final_char_m_rate": {
+   "initial": 0.0043,
+   "medial": 0.0088,
+   "final": 0.1609
+  },
+  "final_char_g_rate": {
+   "initial": 0.0003,
+   "medial": 0.0007,
+   "final": 0.0201
+  },
+  "first_char_jsd_initial_vs_medial": 0.1814,
+  "word_jsd_initial_vs_medial": 0.5208,
+  "word_jsd_final_vs_medial": 0.4553,
+  "n_words": {
+   "initial": 3228,
+   "medial": 21857,
+   "final": 3188
+  }
+ },
+ "paragraph_effects": {
+  "n_paragraphs": 613,
+  "first_word_gallows_rate": 0.8254,
+  "first_word_first_char_top": [
+   [
+    "p",
+    273
+   ],
+   [
+    "t",
+    141
+   ],
+   [
+    "k",
+    65
+   ],
+   [
+    "o",
+    34
+   ],
+   [
+    "f",
+    23
+   ],
+   [
+    "q",
+    21
+   ],
+   [
+    "s",
+    14
+   ],
+   [
+    "d",
+    14
+   ]
+  ],
+  "pf_char_rate_para_initial_lines": 0.04158,
+  "pf_char_rate_other_lines": 0.00276
+ },
+ "currier_ab": {
+  "tokens": {
+   "A": 9017,
+   "B": 18854
+  },
+  "signature_per_1000": {
+   "daiin": {
+    "A": 45.03,
+    "B": 13.15
+   },
+   "chedy": {
+    "A": 0.11,
+    "B": 21.27
+   },
+   "shedy": {
+    "A": 0.22,
+    "B": 18.25
+   },
+   "ol": {
+    "A": 10.31,
+    "B": 18.25
+   },
+   "aiin": {
+    "A": 8.21,
+    "B": 15.65
+   },
+   "chol": {
+    "A": 24.18,
+    "B": 4.19
+   },
+   "chor": {
+    "A": 14.97,
+    "B": 1.11
+   },
+   "qokeedy": {
+    "A": 0.0,
+    "B": 12.68
+   },
+   "qokedy": {
+    "A": 0.11,
+    "B": 11.46
+   },
+   "qokaiin": {
+    "A": 2.11,
+    "B": 10.13
+   },
+   "dain": {
+    "A": 9.65,
+    "B": 4.51
+   },
+   "shol": {
+    "A": 11.31,
+    "B": 2.17
+   },
+   "cthy": {
+    "A": 7.43,
+    "B": 0.27
+   },
+   "qokain": {
+    "A": 0.44,
+    "B": 13.1
+   },
+   "dy": {
+    "A": 10.54,
+    "B": 4.93
+   },
+   "s": {
+    "A": 17.63,
+    "B": 4.56
+   }
+  },
+  "jsd_A_vs_B": 0.464,
+  "jsd_eq_A_vs_B": 0.4798,
+  "jsd_eq_herbalA_vs_herbalB": 0.5796,
+  "jsd_eq_herbalA_vs_pharmA_control": 0.4857,
+  "jsd_eq_selfsplit_A_control": 0.2856,
+  "jsd_eq_selfsplit_B_control": 0.2089
+ },
+ "scribes": {
+  "tokens": {
+   "1": 8283,
+   "2": 9108,
+   "3": 9192,
+   "4": 526,
+   "5": 838
+  },
+  "mean_word_len": {
+   "1": 4.74,
+   "2": 4.924,
+   "3": 5.177,
+   "4": 4.774,
+   "5": 5.209
+  },
+  "top10_words": {
+   "1": [
+    [
+     "daiin",
+     397
+    ],
+    [
+     "chol",
+     210
+    ],
+    [
+     "s",
+     151
+    ],
+    [
+     "chor",
+     132
+    ],
+    [
+     "shol",
+     97
+    ],
+    [
+     "dy",
+     91
+    ],
+    [
+     "ol",
+     89
+    ],
+    [
+     "chy",
+     87
+    ],
+    [
+     "dain",
+     87
+    ],
+    [
+     "sho",
+     84
+    ]
+   ],
+   "2": [
+    [
+     "ol",
+     242
+    ],
+    [
+     "shedy",
+     239
+    ],
+    [
+     "chedy",
+     223
+    ],
+    [
+     "qokedy",
+     170
+    ],
+    [
+     "qokain",
+     159
+    ],
+    [
+     "qokeedy",
+     147
+    ],
+    [
+     "or",
+     146
+    ],
+    [
+     "daiin",
+     131
+    ],
+    [
+     "aiin",
+     120
+    ],
+    [
+     "dar",
+     108
+    ]
+   ],
+   "3": [
+    [
+     "aiin",
+     176
+    ],
+    [
+     "chedy",
+     156
+    ],
+    [
+     "ar",
+     146
+    ],
+    [
+     "qokeey",
+     123
+    ],
+    [
+     "al",
+     110
+    ],
+    [
+     "daiin",
+     104
+    ],
+    [
+     "qokaiin",
+     98
+    ],
+    [
+     "shedy",
+     94
+    ],
+    [
+     "ol",
+     93
+    ],
+    [
+     "l",
+     89
+    ]
+   ],
+   "4": [
+    [
+     "ar",
+     15
+    ],
+    [
+     "daiin",
+     12
+    ],
+    [
+     "shey",
+     9
+    ],
+    [
+     "s",
+     9
+    ],
+    [
+     "aiin",
+     8
+    ],
+    [
+     "dy",
+     6
+    ],
+    [
+     "dal",
+     6
+    ],
+    [
+     "dam",
+     5
+    ],
+    [
+     "y",
+     5
+    ],
+    [
+     "tol",
+     5
+    ]
+   ],
+   "5": [
+    [
+     "daiin",
+     16
+    ],
+    [
+     "chedy",
+     12
+    ],
+    [
+     "dal",
+     12
+    ],
+    [
+     "shedy",
+     11
+    ],
+    [
+     "okedy",
+     11
+    ],
+    [
+     "qokedy",
+     10
+    ],
+    [
+     "ol",
+     9
+    ],
+    [
+     "dy",
+     8
+    ],
+    [
+     "cheky",
+     8
+    ],
+    [
+     "y",
+     8
+    ]
+   ]
+  },
+  "jsd_matrix": {
+   "1_vs_2": 0.5134,
+   "1_vs_3": 0.5079,
+   "1_vs_4": 0.5628,
+   "1_vs_5": 0.6195,
+   "2_vs_3": 0.2841,
+   "2_vs_4": 0.6055,
+   "2_vs_5": 0.4526,
+   "3_vs_4": 0.6076,
+   "3_vs_5": 0.5126,
+   "4_vs_5": 0.6521
+  },
+  "jsd_eq_matrix": {
+   "1_vs_2": 0.5166,
+   "1_vs_3": 0.511,
+   "1_vs_4": 0.6707,
+   "1_vs_5": 0.6671,
+   "2_vs_3": 0.2845,
+   "2_vs_4": 0.6623,
+   "2_vs_5": 0.527,
+   "3_vs_4": 0.6751,
+   "3_vs_5": 0.5834,
+   "4_vs_5": 0.6663
+  },
+  "language_of_hand": {
+   "1": [
+    [
+     "A",
+     8283
+    ]
+   ],
+   "2": [
+    [
+     "B",
+     9108
+    ]
+   ],
+   "3": [
+    [
+     "B",
+     8418
+    ],
+    [
+     "A",
+     734
+    ],
+    [
+     "?",
+     40
+    ]
+   ],
+   "4": [
+    [
+     "?",
+     492
+    ],
+    [
+     "B",
+     34
+    ]
+   ],
+   "5": [
+    [
+     "B",
+     838
+    ]
+   ]
+  },
+  "h2_within_word": {
+   "1": 2.0721,
+   "2": 1.8463,
+   "3": 1.9575,
+   "4": 2.1842,
+   "5": 2.0094
+  },
+  "h1_within_word": {
+   "1": 3.8225,
+   "2": 3.8491,
+   "3": 3.8653,
+   "4": 3.8416,
+   "5": 3.7729
+  }
+ },
+ "sections": {
+  "tokens": {
+   "astronomical": 271,
+   "biological": 5131,
+   "cosmological": 681,
+   "herbal": 8860,
+   "pharmaceutical": 1774,
+   "stars": 9433,
+   "text-only": 2253
+  },
+  "jsd_eq_matrix": {
+   "astronomical|biological": 0.8061,
+   "astronomical|cosmological": 0.7893,
+   "astronomical|herbal": 0.7703,
+   "astronomical|pharmaceutical": 0.7605,
+   "astronomical|stars": 0.7742,
+   "astronomical|text-only": 0.7468,
+   "biological|cosmological": 0.5982,
+   "biological|herbal": 0.5113,
+   "biological|pharmaceutical": 0.6182,
+   "biological|stars": 0.3668,
+   "biological|text-only": 0.3979,
+   "cosmological|herbal": 0.6033,
+   "cosmological|pharmaceutical": 0.6164,
+   "cosmological|stars": 0.5768,
+   "cosmological|text-only": 0.5252,
+   "herbal|pharmaceutical": 0.4753,
+   "herbal|stars": 0.4272,
+   "herbal|text-only": 0.4634,
+   "pharmaceutical|stars": 0.5832,
+   "pharmaceutical|text-only": 0.546,
+   "stars|text-only": 0.3983
+  }
+ },
+ "labelese": {
+  "tokens": 1018,
+  "mean_word_len": 5.11,
+  "jsd_labels_vs_text": 0.6686,
+  "jsd_eq_labels_vs_text": 0.7269,
+  "entropy_within_word": {
+   "alphabet_size": 22,
+   "h0": 4.459431618637297,
+   "h1": 3.7833,
+   "h2": 2.4492,
+   "h3": 2.0013,
+   "n_chars": 5202
+  }
+ }
+}

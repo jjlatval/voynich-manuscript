@@ -1,0 +1,56 @@
+# VAULT.md — Held-out corpus protocol
+
+Created 2026-08-01 by `analysis/make_vault.py` (seed string `MS408-vault-v1`,
+SHA256-ranked stratified sampling; see script for the exact algorithm). Rules of use
+are pre-registered in `HYPOTHESES.md` §2: **no fitting, tuning, or exploratory
+analysis touches vault folios.** The battery reports vault-inclusive numbers only for
+literature comparison of corpus-level totals; all goldens are dev-set.
+
+## Split summary
+
+- Units: physical sheets (recto+verso; foldout panels together; f85/f86/fRos one sheet)
+- 18 of 101 sheets vaulted → 40 of 227 folio sides (17.6%), 6,208 of 39,001 tokens (15.9%)
+- Stratified by (section × scribe). Small-strata rule: strata with ≤2 sheets stay
+  entirely in dev; n=3 strata contribute exactly 1 sheet (33%, above the 20% target —
+  accepted for coverage); n≥4 strata contribute round(0.2n), capped at n−1.
+- **Known coverage gaps** (HYPOTHESES.md §7.9): no hand-5 tokens; no text-only,
+  cosmological, or astronomical sections; hand 4 only via f71 (~190 clean text tokens).
+- Independently audited 2026-08-01: disjointness/completeness, sheet integrity,
+  proportions, stratification, determinism, and checksums all verified by direct
+  recomputation.
+
+## Vault sheets
+
+| Stratum | Sheets |
+|---|---|
+| biological / hand 2 | f81, f83 |
+| herbal / hand 1 | f3, f6, f9, f10, f14, f20, f25, f29, f56 |
+| herbal / hand 2 | f33, f39 |
+| herbal / hand 3 | f95 |
+| pharmaceutical / hand 1 | f102 |
+| stars / hand 3 | f107, f108 |
+| zodiac / hand 4 | f71 |
+
+## Integrity checksums (SHA256)
+
+```
+vault_folios.tsv          f8520c20bd14abb7398e9d06e9e2c0dd1a9f7d77374a0a3a8c7cd226e059ed94
+dev_folios.tsv            e5790f44fa1559ad964f558985c182fa61e5d2665e9b00b2fc8555e7e97c7edc
+results/goldens_dev.json  384e00388b93d5c0ebfe1df96d075a2c10c1902662ccb06054241bbf5a0f729a
+HYPOTHESES.md (v1.1)      471106ecb379ac29d83a74cb68e3559fc8a73ed779becec9d41198344fb3ad90
+```
+
+Verify with: `shasum -a 256 vault_folios.tsv dev_folios.tsv results/goldens_dev.json HYPOTHESES.md`
+
+## Unsealing log
+
+*(append-only; every vault evaluation gets an entry: date, hypothesis + registered
+predictions (HYPOTHESES.md section), result. The count of entries is a reported
+statistic. Lifetime budget: 8 evaluations — HYPOTHESES.md §7.4.)*
+
+- **2026-08-01 — protocol note, not an evaluation:** before the closed-list
+  restriction (HYPOTHESES.md §7.2) was adopted, one battery run stored fine-grained
+  vault-inclusive statistics (per-scribe/section JSD matrices, line effects, Heaps)
+  in `results/battery_full.json`, and full-scope values of those statistics were
+  viewed during the same-day literature comparison. The file was regenerated
+  restricted the same day. Recorded here as a one-time exposure.
