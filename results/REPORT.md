@@ -826,3 +826,70 @@ Four instruments have now been killed by validation gates across three phases (T
 T7, S2/S4/S5). That rate is itself the finding: **statistics that look decisive on
 Voynichese routinely turn out to be non-diagnostic when run against a simulation of
 their own alternative.** The gates are expensive and they are earning it.
+
+
+---
+
+# Phase 9 addendum — attestation as a discovery procedure (2026-08-01)
+
+*Protocol §14, registered before implementation; §14.6 amendment. Dev only;
+**vault sealed, 0 of 8 used**. Commit `d0a32df`.*
+
+## What was attempted
+
+Phase 8's one ungated instrument — does a rewrite land on forms the text uses
+elsewhere? — outperformed three information-theoretic instruments that all failed
+their gates. Phase 9 generalised it from three registered rules to a **discovery
+procedure**: screen every candidate edge alternation (affix A → affix B at the same
+word edge, ~180 rules), and ask which land on attested types far above the rate
+expected from lexicon density.
+
+The question is whether Voynichese word-forms are related by a small set of
+**productive alternations** — whether `chedy`/`shedy` and `qokedy`/`qokeedy` are
+instances of general rules rather than unrelated items. Phase 3's MDL analysis
+concluded there is no morpheme layer, but MDL measures compression, not
+productivity, and Phase 8 showed it is structurally biased against expansion rules.
+
+## Outcome: the gate failed, no Voynich alternations are reported
+
+The §14.4 gate requires the procedure to **recover** a planted alternation and stay
+**silent** on a corpus with none. Three iterations, all disclosed:
+
+| iteration | recovery | silence |
+|---|---|---|
+| as first built | fail — planted rule not in top 3 | fail — 2 rules crossed |
+| matched affix inventory + realistic simulation base | **pass** — planted rule ranked #2 | fail — 8 rules crossed |
+| max-T threshold over 20 null replicates | **pass** — planted rule ranked #2 | fail — 2 rules crossed |
+
+Iteration 1 was a broken *simulation*: uniform random strings, whose shuffle is
+another uniform random string (vacuous null) and whose affix frequencies are flat,
+so the planted rule was never screened. Iteration 2 fixed the base and matched the
+affix inventories — recovery started working, and silence got worse because the
+threshold compared one noisy maximum against another. Iteration 3 used a proper
+max-T permutation threshold; false positives fell from 8 to **2 of ~180 rules**,
+against a registered criterion of zero.
+
+**I stopped there rather than loosen the criterion.** Relaxing "no rule may cross"
+to "few rules may cross" after seeing the result is tuning-to-pass, and three
+iterations inside one round is already at the edge of it. The corrected criterion is
+registered in §14.6 for a future round and has not been run.
+
+## What the gate did establish
+
+Recovery is robust: the planted alternation ranks **#2 of ~180 candidates** in every
+variant that screens it at all. Familywise leakage on a structureless corpus is
+about **1%**. So the instrument is close to usable — it is a quantified residual
+error rate, not a catastrophic failure — but "close" is not the registered bar.
+
+## The tally
+
+**Six instruments have now been killed by validation gates across four phases** —
+T5, T7, S2, S4, S5, and the Phase 9 alternation screen. Every one looked usable
+before it was run against a simulation of its own alternative. The gates cost more
+than the analyses they guard, and on this corpus they keep being right.
+
+The honest summary of Phases 7–9: three consecutive rounds have produced **no new
+positive claims about the manuscript**, one solid negative (all models fail the
+generative battery), one descriptive result (the Phase 8 attestation profile: `m` →
+`iin` and gallows-stripping behave like real rewrites, strip-`s` does not), and a
+steadily sharper picture of which statistics cannot be trusted here.
