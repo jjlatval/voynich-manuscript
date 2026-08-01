@@ -605,3 +605,92 @@ Adopted the same day; all first-pass numbers were recomputed under the correctio
    0–4.3% (Lz 1.9%), so no subtype result is drop-driven; and line-initial running-text
    words are *less* `o`-initial (0.135) than medial ones (0.214), so the positional
    confound runs opposite to the observed enrichment rather than manufacturing it.
+
+
+---
+
+## 11. Phase 6 registration — 2026-08-01, before any Phase 6 code was written
+
+### 11.1 Why this round exists
+
+Five phases produced a structural picture — compact slot grammar, ~2.5-symbol
+intrinsic words, core lexicon plus morphic variants, flat hierarchy (no
+morpheme layer), language-like TTR and Zipf — that is equally consistent with
+**generated pseudo-text (H5)** and with a **nomenclator/codebook (H4)**, in which
+codewords are slot-generated but their frequencies are inherited from a real
+plaintext. H4 carries prior 0.08, has never been implemented, and has never been
+scored. Separately, every Phase 4 model ignores the line, although the line is the
+strongest positional structure in the corpus (§4.4) — which is precisely why §7.7's
+core posterior-predictive check is currently unassessable for all families.
+
+Round scope: implement H4, add line structure to models and samplers, and run two
+registered tests that discriminate "codebook" from "generation process". No images
+(scope closed in §10.1). **Vault stays sealed**; dev 5-fold CV only, folds and
+protocol inherited from §9.2 with the §9.6.6 hash-offset correction applied.
+
+### 11.2 H4 reference implementation (v0.1)
+
+**Generative story.** A codebook is a *set* of codewords produced by a positional
+slot grammar; a text is produced by drawing codebook entries with frequencies
+inherited from an underlying plaintext.
+
+- **Slot grammar (the code-space generator):** P(symbol | position-from-start,
+  position-from-end, previous symbol), with backoff over the three conditioning
+  contexts and an explicit end-of-word event. This is the explicit-slot counterpart
+  of H5-oth's latent-state HMM: gallows-initial and minim-final structure is
+  expressed positionally rather than through hidden states.
+- **Codebook layer:** observed types form the codebook; token probability
+  interpolates the empirical type frequency with the slot-grammar probability, so
+  unseen held-out words are predicted by the code space rather than by a generic
+  character backoff.
+- **Critical fitting distinction (registered):** the slot grammar is fitted on the
+  **type inventory** (each codeword once), because in a codebook the generator
+  produced the *lexicon*, not the token stream.
+
+### 11.3 Line-structure models
+
+- **Line-conditioned wrapper:** any base word model, with word probabilities
+  additionally conditioned on line-position class (initial / medial / final),
+  interpolated with the unconditioned model. Applied to the best base model of each
+  family so the improvement is attributable to line conditioning alone.
+- **Registered prediction:** if line effects are typographic (as in a natural
+  language written in lines), conditioning buys little beyond word identity; if the
+  line is a unit of the *generation process*, conditioning buys substantially more.
+  The size of the gain is the reported statistic; both directions are informative.
+
+### 11.4 Two registered discriminating tests
+
+- **T5 type-vs-token fitting.** Fit the identical slot grammar twice — once on the
+  type inventory, once on the frequency-weighted token stream — and compare held-out
+  per-token loss on the *word-form* task (predicting held-out word strings).
+  **Codebook (H4) predicts type-fitting wins** (the generator made a lexicon);
+  **generation-process (H5) predicts token-fitting wins** (the generator made text).
+  Statistic: Δ bits/token with 95% BCa bootstrap CI over sheets.
+- **T6 form–context systematicity.** In a systematically organised nomenclator,
+  formally similar codewords are adjacent entries and therefore semantically
+  related, so they should occur in similar contexts. In slot-generated pseudo-text,
+  form similarity is arbitrary with respect to context. Statistic: correlation
+  between pairwise form similarity (normalised edit) and pairwise context similarity
+  (cosine over ±2-word co-occurrence vectors) across the top-300 dev types; null =
+  10,000 permutations of the type–context assignment. **Caveat registered in
+  advance:** natural language also produces positive systematicity via morphology,
+  so a positive result does not discriminate H4 from H2/H3 — it discriminates
+  *organised code or language* from *arbitrary generation*.
+
+### 11.5 Posterior-predictive with line structure (activates §7.7 core)
+
+Samplers gain line and paragraph structure (line lengths drawn from the dev
+distribution; paragraph-initial lines flagged). This makes the §7.7 **core**
+statistics assessable for the first time: line-position mean lengths, word-final
+`m` rate by position, and paragraph-initial gallows rate, alongside the existing
+h2 / word-length / TTR bands. M = 24 corpora per family; deviations from §7.7's
+M = 200 remain compute-driven and declared.
+
+### 11.6 Reporting and discipline
+
+§9.6.1 reporting rule applies unchanged: bits/token first, baselines in the same
+table, no family described as "leading" while any baseline outscores it. §7.6
+parameter counts emitted per model. No vault access; the §8.0(b) vocabulary
+(WIN / REGISTERED EVIDENCE / NULL STANDS) remains unavailable until an unsealing,
+which this round does not perform. Implementations are committed before scoring and
+their hash cited in VAULT.md per §8.0(d).
