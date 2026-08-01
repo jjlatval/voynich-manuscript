@@ -394,3 +394,134 @@ Variable-length H2 channel; medieval Latin (Vulgate) source; hash-offset folds;
 "lexicon + variation" generator as a prior-bearing registration; line/paragraph
 structure in samplers so §7.7 core becomes assessable; H5-ts edit≤3/W=400
 sensitivity alongside; external timestamping before any vault unsealing.
+
+
+---
+
+# Phase 5 addendum — cribs and label registers (2026-08-01, fifth session)
+
+*Protocol: HYPOTHESES.md §10, registered before any test statistic was computed;
+corrections in §10.7 after blind recomputation and adversarial review. Dev scope
+only — the zodiac sheet f71 is vaulted and excluded; **the vault remains sealed
+(0 of 8 evaluations used)**.*
+
+## Honest scope
+
+Phase 5 as originally conceived needs images (plant identifications, star/nymph
+imagery) that this project does not hold. **No image–text mutual information was
+computed and none is claimed.** What is available is the IVTFF label taxonomy —
+the transcribers' record of *what kind of drawn thing each label is attached to*
+(zodiac element, star, nymph, herb fragment, container, tube…) — which is the only
+multimodal anchor in the corpus. The 2024 multispectral f1r column and the
+Romance-script month names are cleartext and excluded from the transliteration by
+IVTFF rule; they are context, not data.
+
+## Finding 1 — the zodiac crib: a repeating name-cycle is excluded
+
+10 dev zodiac pages carry 264 nymph labels. **230 are distinct types; 205 occur
+exactly once; the most frequent occurs 5 times; only 4 types appear on 3+ pages.**
+A ~30-name day cycle reused across signs predicts a type/token ratio near 0.11;
+the observed value is **0.87**. This test needs no positional alignment, and it
+survived every objection the reviewer could construct.
+
+Under both nulls: the registered i.i.d. null gives p = 0.0002 (*less* reuse than
+resampling — the anti-cycle direction); the post-hoc multiset-permutation null gives
+p = 1.0 (the handful of repeats show no page clustering — they are exactly what the
+type frequencies predict by chance).
+
+## Finding 2 — no positional structure, now properly tested
+
+The first pass indexed labels by concatenated transcription order. Review showed
+each page carries **2–3 concentric rings** (`@Lz` starts a ring, `&Lz` continues)
+with `<!hh:mm>` clock angles in the raw IVTFF — both discarded by the parsed TSVs,
+so same-index labels were not same drawn positions and the test was not
+rotation-invariant. Re-derived from `ZL3b-n.txt` with ring membership and true
+angular position (`analysis/phase5_zodiac_rings.py`), ring structure recovered:
+f70v2 [18,10,1] · f72r2 [5,15,9] · f73r [4,16,10] · f72v1 [18,10] …
+
+| Corrected test | observed | null | p | min. detectable |
+|---|---|---|---|---|
+| T1r same-position similarity, **max over circular offsets** (matched rings) | 0.336 | 0.339 ± 0.003 | 0.39 | 0.007 |
+| T2r adjacent similarity, **within rings only** | 0.334 | 0.320 ± 0.009 | 0.12 | 0.022 |
+| T4r MI(30° sector, first char) | 0.266 | 0.233 ± 0.021 | 0.13 | 0.052 |
+| T4r MI(30° sector, last char) | 0.290 | 0.317 ± 0.032 | 0.39 | 0.079 |
+| T4r MI(30° sector, length) | 0.371 | 0.371 ± 0.032 | 0.97 | 0.081 |
+
+Nothing approaches the Bonferroni threshold (α = 0.0125), and now the geometry is
+right: rotation-invariance means a cycle with page-specific start points could not
+hide. (150 of 264 labels carry clock annotations; T4r uses those.)
+
+**What this does and does not show.** Excluded: any repeating day-name/number cycle
+across the zodiac signs. Unsupported within stated power: positional or incrementing
+systems. **Untouched:** distinct-name readings — if each nymph bears its own star
+name or degree name, the observed all-distinct, `o`-prefixed inventory is exactly
+what one expects, and this design cannot speak to it. The scope narrowing was
+forced by review; the earlier draft said "falsified", which overreached.
+
+## Finding 3 — labels are a genuinely separate lexicon
+
+Share of label tokens that occur *anywhere* in dev running text, against a held-out
+coverage baseline (what a same-register sample of matched lengths achieves):
+
+| subtype | what it labels | share in running text | baseline (95% CI) | verdict |
+|---|---|---|---|---|
+| Lc | container (pharma) | **0.11** | 0.61 [0.44, 0.78] | far below |
+| Lf | herb fragment (pharma) | 0.56 | 0.77 [0.72, 0.82] | below |
+| Lz | zodiac element | 0.58 | 0.77 [0.73, 0.81] | below |
+| Ls | star | 0.60 | 0.74 [0.65, 0.82] | below |
+| L0 | no clear element | 0.64 | 0.83 [0.80, 0.86] | below |
+| Lt | tube/tub (biological) | 0.65 | 0.79 [0.70, 0.89] | below |
+| Ln | nymph (biological) | 0.79 | 0.83 [0.75, 0.92] | within |
+
+Six of seven subtypes fall below the conservative baseline; **container labels are
+the extreme — 89% of them are strings that never occur in running text.** Verified
+robust under a folio-level split. This is a stronger statement than Phase 2's
+"labelese differs": label vocabulary is partly *disjoint* from running-text
+vocabulary, not merely differently distributed.
+
+Every subtype is also heavily `o`-initial: 0.40–0.70 versus 0.205 in running text
+(and Lz 0.68 versus the fair circular-register baseline of 0.39). Independently
+verified not to be a transcription-drop artifact (drops 0–4.3% per subtype) and not
+positional — line-initial running-text words are *less* `o`-initial (0.135) than
+medial ones (0.214), so the confound runs opposite. This replicates a long-known
+property of Voynich labels rather than discovering it.
+
+Register distance (JSD excess over a same-size within-text baseline, since
+size-equalized JSD saturates at small n): Lz +0.26, L0 +0.20, Lf +0.17, Ls +0.13
+are real; **Lt, Ln, Lc (n < 100) are at the ceiling and declared uninformative.**
+
+## Finding 4 — labels do not name what the adjacent text discusses (no detectable link)
+
+Registered permutation test over 38 pages in 5 sections, now including the circular
+and radial registers so zodiac and cosmological pages are covered: a page's labels
+overlap its own text at mean percentile **0.529** versus a permutation null of
+0.501 ± 0.044 (p = 0.26). **Minimum detectable effect: 0.574** — so this rules out
+a strong association, not a modest one. Reported as a bounded negative, not a
+proof of absence.
+
+## Verification
+
+Blind recomputation (independent agent, barred from `analysis/` and `results/`)
+reproduced every headline count and rate exactly: 264 labels, 230 types, 205 hapax,
+max frequency 5, 4 types on 3+ pages, `o`-initial rates per subtype to 6 decimals,
+and the lexical-overlap shares. The adversarial critic returned 1 critical + 3 major
++ 4 minor findings — the ring-indexing flaw (critical), the overreaching headline,
+the wrong §10.4 null, and the saturated JSD scale — **all adopted in §10.7 and all
+numbers recomputed.** Two suspected artifacts were checked and cleared by the critic
+itself (drop rates, positional confound).
+
+## What Phase 5 contributes
+
+A negative crib result with real force (no name cycle in the zodiac labels), a
+sharpened register fact (label lexicon partly disjoint from text, extreme for
+container labels), and a bounded negative on label–text association. For Phase 4,
+these are constraints any "labels name depicted objects" story must meet: the
+naming vocabulary is largely *not* the running-text vocabulary, which is easy for
+a nomenclator (H4) or a separate-register cipher and awkward for a plain
+verbose-cipher reading in which labels are ordinary words of the same language.
+
+## Declared gaps
+
+Registered but not computed: the §10.5 reverse-direction statistic. Not attempted:
+anything requiring images. Ring analysis covers the 150 labels with clock
+annotations for the angular test; the other tests use all 264.
