@@ -82,3 +82,7 @@ statistic. Lifetime budget: 8 evaluations — HYPOTHESES.md §7.4.)*
   a-z Latin LM fix, the H2 normalization fix, ablation models, and the Latin corpus
   cleanup). The first run's results (H2 improper-likelihood variant) are retained in
   git history only; results/phase4_cv.json from this commit forward is canonical.
+- **2026-08-01, commit `20576a3`** — Phase 6 implementations committed before the
+  first scoring run (§11): H4 codebook (`phase6_models.py::CodebookH4`), positional
+  slot grammar, line-conditioning wrapper, T5 word-form harness, T6 systematicity
+  test. Dev 5-fold CV only; vault remains sealed (0 of 8 evaluations used).
