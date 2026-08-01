@@ -462,3 +462,91 @@ before the corrected scoring run
    for all current samplers (none generates line structure) — **therefore no
    family can currently pass §7.7 core, and the §8.0(c) H0-declaration clause
    remains live.**
+
+
+---
+
+## 10. Phase 5 registration — 2026-08-01, before computing any test statistic
+
+### 10.1 Scope and honest limits
+
+Phase 5 as originally conceived requires image data (plant identifications,
+star/nymph imagery) that this project does not hold. **No image–text mutual
+information is computed and none is claimed.** What is available is the IVTFF
+label taxonomy (locus subtypes La/Lc/Lf/Ln/Lp/Ls/Lt/Lx/Lz, meanings per IVTFF 2.0
+Table 9), which encodes *what kind of thing each label is attached to* — the
+transcribers' visual annotation, and the only multimodal anchor in the corpus.
+Two further external anchors are recorded as context, not data: the 2024
+multispectral f1r column (Marci-era alphabet attempt) and the Romance-script month
+names beside the zodiac, both of which are cleartext and therefore excluded from
+the transliteration by IVTFF rule.
+
+Dev scope only (zodiac sheet f71 is vaulted and excluded; vault remains sealed,
+0/8 used). Exploration performed before this registration was limited to loci
+counts and page inventories; **no test statistic below has been computed.**
+
+### 10.2 The zodiac ordinal crib (marquee test)
+
+Setting: 10 dev zodiac pages carry 269 nymph labels (Lz), 8 pages with exactly 30
+labels, in a drawn ring order the transcription preserves. If the labels encode an
+ordered set — day numbers, a repeating name-cycle, or any positional system (H4's
+numbering/nomenclator family) — position must carry information. Registered tests,
+each against a **permutation null that shuffles label order within page** (10,000
+permutations, so page-level lexicon and length effects are held fixed):
+
+- **T1 same-position similarity.** Mean normalized edit similarity between labels
+  at the same ordinal position across page pairs, vs. the null. A numbering system
+  reusing day-names predicts a positive effect.
+- **T2 local sequential dependence.** Mean similarity of adjacent labels (i, i+1)
+  within a page, vs. the null. Counting systems predict local structure
+  (incrementing forms).
+- **T3 inventory reuse.** Type/token ratio of labels pooled across pages and the
+  count of label types recurring on ≥3 pages, vs. the null of page-independent
+  draws from the pooled label lexicon. A 30-name cycle predicts strong reuse.
+- **T4 positional character signal.** Mutual information between ordinal position
+  (1..30) and the label's first character / last character / length, vs. the null.
+
+**Pre-registered interpretation:** all four are two-sided; alpha = 0.05 Bonferroni-
+corrected across the four tests (0.0125 each). A *positive* T1/T3 result is the
+only outcome that would support an ordinal/numbering reading, and even then it must
+replicate on the vault zodiac sheet (f71) before any claim — that unsealing is not
+part of this round. A *null* result across T1–T4 is the expected outcome given
+prior work and is reportable as a constraint: it would show zodiac labels do not
+behave like an ordered list, disfavouring the "day-numbering" reading of the nymph
+labels specifically (not H4 as a whole).
+
+### 10.3 Label register battery (extends §4.8)
+
+Per label subtype with ≥25 dev tokens (Lz, L0, Lf, Ls, Ln, Lt, Lc): token/type
+counts, mean length, within-word h2, first-character distribution, hapax rate, and
+size-equalized JSD against (a) running text and (b) each other subtype. Registered
+expectation from Phase 2: labels differ from running text (JSD 0.73, h2 2.46 vs
+2.05); the new question is whether subtypes differ **from each other** — i.e.
+whether the *kind of depicted thing* conditions the vocabulary, which is the
+weakest form of an image–text association available without images.
+
+### 10.4 Label–text association (internal MI proxy)
+
+For each page carrying both labels and running text: does the page's label
+vocabulary overlap its **own** page text more than the text of other pages in the
+same section? Statistic: mean rank of own-page overlap among same-section pages;
+null = uniform ranks (permutation over page assignment, 10,000 draws), alpha 0.05.
+This is the closest available analogue of "similar plants share label vocabulary":
+if labels name things the adjacent text discusses, own-page overlap should rank
+high. Section-matching controls topical drift. **Negative results are as
+publishable as positive ones and will be reported either way.**
+
+### 10.5 Cross-register lexicon test
+
+Are label lexicons drawn from the running-text lexicon or separate? Statistic:
+share of label tokens whose type occurs in dev running text, and the reverse, per
+subtype, compared against a frequency-matched resampling null (labels resampled
+from running text matched on word length, 10,000 draws). Tests whether "labelese"
+is a distinct vocabulary or a positionally-conditioned use of the same one.
+
+### 10.6 Discipline
+
+No hypothesis in the §8 register is scored here (§8.0(h) untouched); Phase 5
+produces constraints, not likelihoods. All tests are permutation-based with
+pre-declared statistics, corrections, and expected-outcome statements above.
+Results contradicting the registered expectations are reported as such.
