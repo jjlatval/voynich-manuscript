@@ -1131,3 +1131,50 @@ Dev only; vault sealed. Descriptive/discovery output, not a hypothesis score
 Per §3.6 the top findings are replicated on IT before being stated as manuscript
 facts. Direction is not predicted in advance: a rich productive inventory and an
 empty one are both reportable and mean different things.
+
+
+### 14.6 Amendment — 2026-08-01. Gate failed; no Voynich result reported.
+
+The discovery procedure was built and gated as registered. **It failed the §14.4
+gate and no Voynich alternations are reported.** Three iterations were run within
+the round; all are disclosed here.
+
+| iteration | recovery arm (must find planted rule) | silence arm (must find nothing) |
+|---|---|---|
+| 1. as first built | **fail** — planted rule not in top 3 | fail — 2 rules crossed |
+| 2. matched affix inventory + realistic sim base | **pass** — planted rule ranked #2 | fail — 8 rules crossed |
+| 3. max-T threshold over 20 null replicates | **pass** — planted rule ranked #2 | **fail** — 2 rules crossed |
+
+Diagnosis of each failure, since the sequence is the informative part:
+
+1. **Iteration 1** was a broken *simulation*, not a broken statistic. The synthetic
+   lexicon was uniform random strings, so (a) shuffling it returns another uniform
+   random string, making the null vacuous, and (b) affix frequencies are flat, so
+   the planted rule's affix was never inside the top-K screened inventory. The gate
+   was untestable rather than failed.
+2. **Iteration 2** fixed both — a type-shuffled Voynich lexicon as the simulation
+   base (realistic lengths and character frequencies) and a common affix inventory
+   for real and null so every rule has an exact matched null. Recovery then worked.
+   Silence got *worse* because the threshold was the max attestation over a
+   **single** null replicate: comparing one noisy maximum against another.
+3. **Iteration 3** replaced that with a proper max-T permutation threshold (95th
+   percentile of the per-replicate maximum, 20 replicates). False positives fell
+   from 8 to **2 of ~180 rules**, but the registered criterion was *no* rule
+   exceeding the threshold, and it is not met.
+
+**What the gate did establish about the instrument:** recovery is robust — the
+planted alternation ranks #2 of ~180 candidates in every variant that screens it at
+all — while familywise leakage on a structureless corpus is about **1%**. That is a
+quantified residual error rate, not a catastrophic failure.
+
+**No criterion is relaxed to fit this outcome.** Loosening "no rule may exceed the
+threshold" to "few rules may exceed it" after seeing the result is tuning-to-pass,
+which is the failure mode the §11.7 rule exists to prevent, and three iterations in
+one round is already at the edge of that. For a future round the criterion is
+registered *now*, before any further run: **silence arm passes if the number of
+crossing rules on a structureless corpus is ≤ 1% of rules screened, and the Voynich
+rules reported must exceed the null maximum by more than the largest exceedance
+observed on the silence corpus.** Whether that is met has not been checked.
+
+**Instrument count: six killed by validation gates across four phases** — T5, T7,
+S2, S4, S5, and the Phase 9 alternation screen.
