@@ -967,3 +967,95 @@ several rules × several statistics are examined, S1/S3 are descriptive and only
 carries the registered gate. Any conclusion that the residual is "more
 language-like" must additionally survive comparison with the Phase 3 controls,
 since normalisation mechanically reduces type counts.
+
+
+### 13.6 Amendment — 2026-08-01, after adversarial review. No verdict is issued.
+
+**Three instruments were built; all three failed their gates. Phase 8 therefore
+issues no decomposition verdict on H-layout.** Full record, since the sequence is
+the result:
+
+1. **S2 (registered)** — flat vs normalised+flags MDL. **Failed**: could not detect
+   a *planted* overlay (+0.412% against a 1.0% threshold).
+2. **S4 (post-S2 construction)** — in-sample per-class grammars vs shared+rewrite,
+   BIC-penalised. **Failed**: favoured OVERLAY on all three corpora *including the
+   flat one*, because k per-class grammars cost k times the parameters, so it
+   measured parsimony rather than explanation.
+3. **S5 (post-S2 construction)** — the same comparison scored held-out. Initially
+   appeared to pass a two-sided gate (+0.0221 on planted overlay, −0.1942 on
+   distinct content). **Failed on review**: model B strips a paragraph-initial
+   gallows but charged only a binary *where* flag, so it is **not a decodable
+   code** — the decoder cannot know which of `p/t/k/f/cph` to restore. Charging the
+   required H(stripped glyph) ≈ 1.63 bits per firing moves the planted-overlay arm
+   from +0.0221 to **−0.0119**. Gate failed; the Voynich number it produced
+   (−0.2928, "distinct content per position") is **withdrawn**.
+
+**Further defects recorded** (all found by review, all conceded):
+
+- **Power.** S5 was validated on corpora scoring ~16.9 bits/token and applied to
+  Voynich at 10.63 — a different operating point. On a Voynich-matched flat base,
+  an overlay planted at exactly the observed rates reads −0.014 ("distinct"); the
+  detection floor is 2–4× the observed rates. Planting a real overlay *on dev
+  Voynich* moves the statistic only −0.293 → −0.266. **A corpus that provably
+  contains the layout layer is indistinguishable from Voynich under this
+  instrument**, so "distinct" could never have meant "no layout layer".
+- **Reporting-gate bug.** `passed = passed or ok5` let one passing instrument
+  unlock the Voynich reporting block for *all* of them — including S4, whose number
+  carries the **opposite** verdict. Fixed: each instrument's Voynich block is now
+  gated on its own validation flag and failed instruments are labelled
+  "INSTRUMENT FAILED ITS GATE — NOT EVIDENCE".
+- **Planting bug.** An `elif` in `build_sims` meant R1 fired on 2.9% of line-final
+  tokens instead of the registered 18.2%, so the positive gate arm tested an
+  overlay ~6× weaker than declared.
+- **Placebo failure.** "Only R2 pays for itself" (+0.843%) is *beaten* by a
+  content-free placebo that strips the first character of paragraph-initial words
+  regardless of identity (+0.991%). R2's S2 gain is a word-length artifact
+  (paragraph-initial words average 6.27 characters vs 4.93 medial), not evidence of
+  a gallows rule.
+- **Structural bias.** MDL over characters can essentially never reward an
+  *expansion* rewrite (`m` → `iin` adds two characters), which is exactly the rule
+  class H-layout proposes. S2 had near-zero power against its own hypothesis.
+- **S1 floor error.** The self-split noise floor was computed at m = 11,056 while
+  the comparisons run at m = 613 and m = 3,387. At matched sizes the floors are
+  0.486 and 0.281, so the rules remove **42%** of the paragraph-initial excess
+  divergence, not the ~19% the raw numbers suggested.
+- **Process.** Code cited a "§13.6" that did not exist; nothing was committed and
+  no scoring-time hash was recorded — the §8.0(d)/§11.7.6 failure caught twice
+  before. Corrected by this section and the accompanying commit. Building S4/S5
+  after S2 failed is legitimate under §11.7 (validate-before-register, not
+  register-before-build), but **three instruments were tried and the multiplicity
+  is hereby disclosed**; no §7.5 correction can rescue a result, since none is
+  claimed.
+- **§3.6.** The round ran on ZL only. Review independently confirmed the
+  descriptive characterisation replicates on IT (paragraph gallows 0.816 vs 0.819;
+  line-final `m` 0.170 vs 0.158; line-initial `s` 0.174 vs 0.176). GC cannot be run
+  through this script — only 23.7% of its tokens pass the EVA filter.
+
+### 13.7 What Phase 8 does establish (descriptive, ungated per §13.5)
+
+**The lexical attestation test** — does a rewrite land on forms the language uses
+elsewhere? Share of rewritten tokens attested as line-medial types, against the
+0.7012 baseline for line-final tokens generally:
+
+| rewrite | n | before | after | lift |
+|---|---|---|---|---|
+| `m` → `iin` (line-final) | 535 | 0.538 | **0.701** | +0.163 |
+| `g` → `y` (line-final) | 80 | 0.200 | 0.563 | +0.363 |
+| strip paragraph-initial gallows | 502 | 0.325 | **0.693** | +0.369 |
+| strip line-initial `s` | 480 | 0.733 | 0.615 | **−0.119** |
+
+`m` → `iin` lands *exactly* on the baseline (0.7009 vs 0.7012), and gallows-stripping
+nearly so. Both behave like real rewrites of forms the text uses medially. **R3 goes
+the wrong way** and is not supported. This inverts the S2 ordering — which is
+expected, since S2 is structurally biased against expansions and was beaten by a
+placebo.
+
+**A quantitative ceiling:** line-final `m` occurs at 15.80% but line-medial
+`iin`-final at only 10.88%, so even converting *every* medial-rate `iin`-final word
+to `m` explains at most **68.8%** of line-final `m`. Any `iin` → `m` story is
+necessarily partial.
+
+These are descriptive constraints, not a decomposition. The bounded statement the
+round supports is: *the registered rewrites R1–R3 do not reduce the position classes
+to a shared content model, but the instrument cannot detect an overlay of the
+posited strength, so no conclusion about the existence of a layout layer follows.*

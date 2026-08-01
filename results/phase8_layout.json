@@ -1,0 +1,324 @@
+{
+ "protocol": "HYPOTHESES.md SS13; dev only; vault sealed",
+ "layout_characterisation": {
+  "line_final": {
+   "n": 3387,
+   "mean_len": 4.733,
+   "first_char_top": [
+    [
+     "o",
+     774
+    ],
+    [
+     "d",
+     580
+    ],
+    [
+     "c",
+     561
+    ],
+    [
+     "a",
+     295
+    ]
+   ],
+   "last_char_top": [
+    [
+     "y",
+     1298
+    ],
+    [
+     "m",
+     535
+    ],
+    [
+     "n",
+     516
+    ],
+    [
+     "l",
+     373
+    ]
+   ],
+   "gallows_initial_rate": 0.0788,
+   "m_final_rate": 0.158,
+   "s_initial_rate": 0.0806
+  },
+  "line_initial": {
+   "n": 2801,
+   "mean_len": 5.24,
+   "first_char_top": [
+    [
+     "d",
+     518
+    ],
+    [
+     "y",
+     501
+    ],
+    [
+     "s",
+     492
+    ],
+    [
+     "o",
+     425
+    ]
+   ],
+   "last_char_top": [
+    [
+     "y",
+     908
+    ],
+    [
+     "n",
+     585
+    ],
+    [
+     "r",
+     544
+    ],
+    [
+     "l",
+     386
+    ]
+   ],
+   "gallows_initial_rate": 0.0889,
+   "m_final_rate": 0.0039,
+   "s_initial_rate": 0.1757
+  },
+  "line_medial": {
+   "n": 22113,
+   "mean_len": 4.93,
+   "first_char_top": [
+    [
+     "o",
+     4687
+    ],
+    [
+     "c",
+     4542
+    ],
+    [
+     "q",
+     3652
+    ],
+    [
+     "s",
+     2776
+    ]
+   ],
+   "last_char_top": [
+    [
+     "y",
+     9316
+    ],
+    [
+     "l",
+     3615
+    ],
+    [
+     "n",
+     3534
+    ],
+    [
+     "r",
+     3343
+    ]
+   ],
+   "gallows_initial_rate": 0.0886,
+   "m_final_rate": 0.0089,
+   "s_initial_rate": 0.1255
+  },
+  "para_initial": {
+   "n": 613,
+   "mean_len": 6.274,
+   "first_char_top": [
+    [
+     "p",
+     271
+    ],
+    [
+     "t",
+     140
+    ],
+    [
+     "k",
+     64
+    ],
+    [
+     "o",
+     38
+    ]
+   ],
+   "last_char_top": [
+    [
+     "y",
+     206
+    ],
+    [
+     "r",
+     145
+    ],
+    [
+     "l",
+     105
+    ],
+    [
+     "n",
+     79
+    ]
+   ],
+   "gallows_initial_rate": 0.8189,
+   "m_final_rate": 0.0098,
+   "s_initial_rate": 0.0261
+  }
+ },
+ "attestation_test": {
+  "transliteration": "ZL",
+  "baseline_line_final_attested": 0.7012,
+  "R1_m_to_iin": {
+   "n": 535,
+   "attested_before": 0.5383,
+   "attested_after": 0.7009,
+   "lift": 0.1626
+  },
+  "R1_g_to_y": {
+   "n": 80,
+   "attested_before": 0.2,
+   "attested_after": 0.5625,
+   "lift": 0.3625
+  },
+  "R2_strip_gallows": {
+   "n": 502,
+   "attested_before": 0.3247,
+   "attested_after": 0.6932,
+   "lift": 0.3685
+  },
+  "R3_strip_s": {
+   "n": 480,
+   "attested_before": 0.7333,
+   "attested_after": 0.6146,
+   "lift": -0.1187
+  },
+  "ceiling_on_iin_to_m": {
+   "line_final_m_rate": 0.158,
+   "line_medial_iin_rate": 0.1088,
+   "max_explainable_share": 0.6885,
+   "note": "even converting EVERY medial-rate iin-final word to m cannot reach the observed line-final m rate"
+  }
+ },
+ "planted_rates": {
+  "rate_line_final_m": 0.158,
+  "rate_line_final_g": 0.0236,
+  "rate_para_gallows": 0.8189,
+  "rate_line_initial_s": 0.1757
+ },
+ "validation_gate_S2_registered": {
+  "sim_layout": {
+   "flat_bits": 487172.1,
+   "normalised_bits": 481372.7,
+   "rule_flag_bits": 3694.0,
+   "rule_codebook_bits": 96.0,
+   "param_delta_bits": 0.0,
+   "decomposed_total_bits": 485162.7,
+   "gain_bits": 2009.4,
+   "gain_pct_of_flat": 0.412,
+   "rules_fired": {
+    "R2": 500,
+    "R3": 771,
+    "R1": 98
+   },
+   "n_tokens": 28914
+  },
+  "sim_flat": {
+   "flat_bits": 481417.2,
+   "normalised_bits": 481105.0,
+   "rule_flag_bits": 2284.9,
+   "rule_codebook_bits": 96.0,
+   "param_delta_bits": 81.5,
+   "decomposed_total_bits": 483567.4,
+   "gain_bits": -2150.3,
+   "gain_pct_of_flat": -0.447,
+   "rules_fired": {
+    "R3": 360,
+    "R1": 50,
+    "R2": 50
+   },
+   "n_tokens": 28914
+  },
+  "thresholds": {
+   "sim_layout_min_pct": 1.0,
+   "sim_flat_max_pct": 0.2
+  },
+  "PASSES_VALIDATION": false
+ },
+ "validation_gate_S4_corrected": {
+  "sim_layout": {
+   "A_position_conditional_bits": 570709.3,
+   "A_grammar_cells": 12153,
+   "B_shared_plus_rewrite_bits": 522381.8,
+   "B_grammar_cells": 5023,
+   "B_rewrite_flag_bits": 3694.0,
+   "B_minus_A_bits": -48327.4,
+   "overlay_gain_pct": 8.468,
+   "favours": "OVERLAY (shared content + rewrite)",
+   "n_tokens": 28914
+  },
+  "sim_posdiff": {
+   "A_position_conditional_bits": 556444.2,
+   "A_grammar_cells": 11454,
+   "B_shared_plus_rewrite_bits": 519245.1,
+   "B_grammar_cells": 4960,
+   "B_rewrite_flag_bits": 3348.9,
+   "B_minus_A_bits": -37199.1,
+   "overlay_gain_pct": 6.685,
+   "favours": "OVERLAY (shared content + rewrite)",
+   "n_tokens": 28914
+  },
+  "sim_flat": {
+   "A_position_conditional_bits": 567075.8,
+   "A_grammar_cells": 12085,
+   "B_shared_plus_rewrite_bits": 520705.1,
+   "B_grammar_cells": 5023,
+   "B_rewrite_flag_bits": 2284.9,
+   "B_minus_A_bits": -46370.7,
+   "overlay_gain_pct": 8.177,
+   "favours": "OVERLAY (shared content + rewrite)",
+   "n_tokens": 28914
+  },
+  "gate_rule": "S4 must favour OVERLAY on a corpus with a planted overlay AND favour DISTINCT on a corpus whose positions genuinely differ in content. Two-sided, so it cannot trivially pass.",
+  "PASSES_VALIDATION": false
+ },
+ "validation_gate_S5_heldout": {
+  "sim_layout": {
+   "A_per_class_bits_per_token": 16.9043,
+   "B_shared_norm_bits_per_token": 16.9163,
+   "B_rewrite_flag_bits_per_token": 0.1615,
+   "delta_A_minus_B": -0.0119,
+   "favours": "DISTINCT content per position",
+   "n_tokens_scored": 28914
+  },
+  "sim_posdiff": {
+   "A_per_class_bits_per_token": 16.5943,
+   "B_shared_norm_bits_per_token": 16.8121,
+   "B_rewrite_flag_bits_per_token": 0.1391,
+   "delta_A_minus_B": -0.2179,
+   "favours": "DISTINCT content per position",
+   "n_tokens_scored": 28914
+  },
+  "sim_flat": {
+   "A_per_class_bits_per_token": 16.7828,
+   "B_shared_norm_bits_per_token": 16.8274,
+   "B_rewrite_flag_bits_per_token": 0.0819,
+   "delta_A_minus_B": -0.0446,
+   "favours": "DISTINCT content per position",
+   "n_tokens_scored": 28914
+  },
+  "gate_rule": "held-out: B must win on planted overlay, A must win where positions genuinely differ in content",
+  "PASSES_VALIDATION": false
+ },
+ "voynich_S2": "INSTRUMENT FAILED ITS GATE \u2014 NOT EVIDENCE. Retained for the record only; see \u00a713.6.",
+ "voynich_S4": "INSTRUMENT FAILED ITS GATE \u2014 NOT EVIDENCE (this instrument returns the OPPOSITE verdict; see \u00a713.6).",
+ "voynich": "NOT COMPUTED \u2014 no diagnostic passed its \u00a713.4 gate, so no Voynich decomposition result is reported."
+}
