@@ -1,0 +1,93 @@
+{
+ "protocol": "HYPOTHESES.md SS10.7 (ring-aware correction); dev only, f71 vaulted",
+ "ring_structure": {
+  "f70v1": [
+   10,
+   5
+  ],
+  "f70v2": [
+   18,
+   10,
+   1
+  ],
+  "f72r1": [
+   10,
+   5
+  ],
+  "f72r2": [
+   5,
+   15,
+   9
+  ],
+  "f72r3": [
+   11,
+   11,
+   7
+  ],
+  "f72v1": [
+   18,
+   10
+  ],
+  "f72v2": [
+   18,
+   12
+  ],
+  "f72v3": [
+   18,
+   12
+  ],
+  "f73r": [
+   4,
+   16,
+   10
+  ],
+  "f73v": [
+   4,
+   16,
+   9
+  ]
+ },
+ "n_pages": 10,
+ "n_labels": 264,
+ "labels_with_clock_angle": 150,
+ "T1r_rotation_invariant_same_position": {
+  "observed": 0.3364,
+  "null_mean": 0.3388,
+  "null_sd": 0.0029,
+  "n_perm": 1000,
+  "p_two_sided": 0.3876123876123876,
+  "note": "max over circular offsets, recomputed inside the null"
+ },
+ "T2r_within_ring_adjacent": {
+  "observed": 0.3342,
+  "null_mean": 0.3203,
+  "null_sd": 0.0089,
+  "p_two_sided": 0.12058794120587941
+ },
+ "T4r_MI_sector_first_char": {
+  "observed_bits": 0.2657,
+  "null_mean": 0.2331,
+  "null_sd": 0.0209,
+  "p_two_sided": 0.131986801319868
+ },
+ "T4r_MI_sector_last_char": {
+  "observed_bits": 0.2898,
+  "null_mean": 0.3167,
+  "null_sd": 0.0315,
+  "p_two_sided": 0.393960603939606
+ },
+ "T4r_MI_sector_length": {
+  "observed_bits": 0.3706,
+  "null_mean": 0.3706,
+  "null_sd": 0.0322,
+  "p_two_sided": 0.9705029497050295
+ },
+ "_alpha_bonferroni": 0.0125,
+ "_min_detectable_effect_2p5sd": {
+  "T1r": 0.0072,
+  "T2r": 0.0222,
+  "T4r_first_char": 0.0523,
+  "T4r_last_char": 0.0787,
+  "T4r_length": 0.0806
+ }
+}

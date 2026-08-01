@@ -1,0 +1,771 @@
+{
+ "protocol": "HYPOTHESES.md SS10; dev scope only; vault sealed (0/8)",
+ "zodiac_ordinal_crib": {
+  "n_pages": 10,
+  "pages": [
+   "f70v2",
+   "f70v1",
+   "f72r1",
+   "f72r2",
+   "f72r3",
+   "f72v3",
+   "f72v2",
+   "f72v1",
+   "f73r",
+   "f73v"
+  ],
+  "n_labels": 264,
+  "T1_same_position_sim": {
+   "observed": 0.2738,
+   "null_mean": 0.2731,
+   "null_sd": 0.0041,
+   "p_two_sided": 0.8475152484751525
+  },
+  "T2_adjacent_sim": {
+   "observed": 0.333,
+   "null_mean": 0.318,
+   "null_sd": 0.009,
+   "p_two_sided": 0.09599040095990401
+  },
+  "T4_MI_first_char": {
+   "observed_bits": 0.4601,
+   "null_mean": 0.4324,
+   "null_sd": 0.0223,
+   "p_two_sided": 0.2161783821617838
+  },
+  "T4_MI_last_char": {
+   "observed_bits": 0.7353,
+   "null_mean": 0.6654,
+   "null_sd": 0.0347,
+   "p_two_sided": 0.05039496050394961
+  },
+  "T4_MI_length": {
+   "observed_bits": 0.7386,
+   "null_mean": 0.7728,
+   "null_sd": 0.0417,
+   "p_two_sided": 0.42615738426157385
+  },
+  "T3_inventory_reuse": {
+   "observed_pooled_ttr": 0.8712,
+   "null_ttr_mean_iid": 0.5757,
+   "p_ttr_two_sided_iid": 0.00019998000199980003,
+   "observed_types_on_3plus_pages": 4,
+   "null_types_on_3plus_mean_iid": 21.12,
+   "p_reuse_two_sided_iid": 0.00019998000199980003,
+   "null_types_on_3plus_mean_multiset_perm": 4.3,
+   "p_reuse_two_sided_multiset_perm": 1.0,
+   "n_label_types": 230,
+   "n_label_tokens": 264,
+   "max_type_frequency": 5,
+   "types_occurring_once": 205,
+   "note": "iid null resamples WITH replacement so its TTR comparison largely reflects resampling collisions; the multiset permutation null is the sharper test of cross-page reuse."
+  },
+  "_alpha_bonferroni": 0.0125
+ },
+ "label_register_battery": {
+  "running_text": {
+   "tokens": 28914,
+   "types": 6104,
+   "mean_len": 4.966,
+   "h2_within_word": 2.0579,
+   "first_char_top": [
+    [
+     "o",
+     5924
+    ],
+    [
+     "c",
+     5232
+    ],
+    [
+     "q",
+     4385
+    ],
+    [
+     "s",
+     3557
+    ],
+    [
+     "d",
+     2766
+    ]
+   ]
+  },
+  "L0": {
+   "meaning": "no clear drawing element",
+   "tokens": 352,
+   "types": 258,
+   "ttr": 0.733,
+   "mean_len": 4.349,
+   "h2_within_word": 2.3737,
+   "hapax_rate": 0.8527,
+   "first_char_top": [
+    [
+     "o",
+     140
+    ],
+    [
+     "d",
+     44
+    ],
+    [
+     "y",
+     35
+    ],
+    [
+     "s",
+     31
+    ],
+    [
+     "a",
+     24
+    ]
+   ],
+   "o_initial_rate": 0.3977,
+   "jsd_eq_vs_running_text": 0.8006,
+   "jsd_excess_over_same_size_baseline": 0.1961
+  },
+  "Lz": {
+   "meaning": "zodiac element",
+   "tokens": 305,
+   "types": 249,
+   "ttr": 0.8164,
+   "mean_len": 5.564,
+   "h2_within_word": 2.2314,
+   "hapax_rate": 0.8514,
+   "first_char_top": [
+    [
+     "o",
+     207
+    ],
+    [
+     "y",
+     32
+    ],
+    [
+     "a",
+     23
+    ],
+    [
+     "c",
+     18
+    ],
+    [
+     "s",
+     8
+    ]
+   ],
+   "o_initial_rate": 0.6787,
+   "jsd_eq_vs_running_text": 0.8863,
+   "jsd_excess_over_same_size_baseline": 0.2578
+  },
+  "Lf": {
+   "meaning": "herb fragment (pharma)",
+   "tokens": 177,
+   "types": 167,
+   "ttr": 0.9435,
+   "mean_len": 5.548,
+   "h2_within_word": 2.3211,
+   "hapax_rate": 0.9521,
+   "first_char_top": [
+    [
+     "o",
+     85
+    ],
+    [
+     "c",
+     24
+    ],
+    [
+     "s",
+     23
+    ],
+    [
+     "d",
+     22
+    ],
+    [
+     "a",
+     9
+    ]
+   ],
+   "o_initial_rate": 0.4802,
+   "jsd_eq_vs_running_text": 0.8876,
+   "jsd_excess_over_same_size_baseline": 0.171
+  },
+  "Ls": {
+   "meaning": "star",
+   "tokens": 84,
+   "types": 83,
+   "ttr": 0.9881,
+   "mean_len": 5.714,
+   "h2_within_word": 2.2229,
+   "hapax_rate": 0.988,
+   "first_char_top": [
+    [
+     "o",
+     49
+    ],
+    [
+     "d",
+     11
+    ],
+    [
+     "c",
+     10
+    ],
+    [
+     "y",
+     6
+    ],
+    [
+     "s",
+     3
+    ]
+   ],
+   "o_initial_rate": 0.5833,
+   "jsd_eq_vs_running_text": 0.9383,
+   "jsd_excess_over_same_size_baseline": 0.129
+  },
+  "Ln": {
+   "meaning": "nymph (biological)",
+   "tokens": 63,
+   "types": 59,
+   "ttr": 0.9365,
+   "mean_len": 5.079,
+   "h2_within_word": 1.8532,
+   "hapax_rate": 0.9322,
+   "first_char_top": [
+    [
+     "o",
+     34
+    ],
+    [
+     "d",
+     14
+    ],
+    [
+     "s",
+     6
+    ],
+    [
+     "l",
+     3
+    ],
+    [
+     "q",
+     2
+    ]
+   ],
+   "o_initial_rate": 0.5397,
+   "jsd_eq_vs_running_text": 0.8928,
+   "jsd_excess_over_same_size_baseline": 0.0487
+  },
+  "Lt": {
+   "meaning": "tube/tub (biological)",
+   "tokens": 46,
+   "types": 44,
+   "ttr": 0.9565,
+   "mean_len": 5.326,
+   "h2_within_word": 1.7687,
+   "hapax_rate": 0.9545,
+   "first_char_top": [
+    [
+     "o",
+     32
+    ],
+    [
+     "d",
+     6
+    ],
+    [
+     "y",
+     2
+    ],
+    [
+     "s",
+     2
+    ],
+    [
+     "l",
+     1
+    ]
+   ],
+   "o_initial_rate": 0.6957,
+   "jsd_eq_vs_running_text": 0.8913,
+   "jsd_excess_over_same_size_baseline": 0.0127
+  },
+  "Lc": {
+   "meaning": "container (pharma)",
+   "tokens": 27,
+   "types": 27,
+   "ttr": 1.0,
+   "mean_len": 6.852,
+   "h2_within_word": 1.9916,
+   "hapax_rate": 1.0,
+   "first_char_top": [
+    [
+     "o",
+     17
+    ],
+    [
+     "y",
+     4
+    ],
+    [
+     "d",
+     2
+    ],
+    [
+     "k",
+     2
+    ],
+    [
+     "c",
+     1
+    ]
+   ],
+   "o_initial_rate": 0.6296,
+   "jsd_eq_vs_running_text": 1.0,
+   "jsd_excess_over_same_size_baseline": 0.0804
+  },
+  "_subtype_jsd_matrix": {
+   "L0|Lz": 0.8653,
+   "L0|Lf": 0.9268,
+   "L0|Ls": 0.9292,
+   "L0|Ln": 0.9305,
+   "L0|Lt": 0.9184,
+   "L0|Lc": 1.0,
+   "Lz|Lf": 0.8559,
+   "Lz|Ls": 0.945,
+   "Lz|Ln": 0.9365,
+   "Lz|Lt": 0.9483,
+   "Lz|Lc": 1.0,
+   "Lf|Ls": 0.936,
+   "Lf|Ln": 0.9305,
+   "Lf|Lt": 0.9483,
+   "Lf|Lc": 1.0,
+   "Ls|Ln": 0.9623,
+   "Ls|Lt": 0.9701,
+   "Ls|Lc": 1.0,
+   "Ln|Lt": 0.9348,
+   "Ln|Lc": 0.963,
+   "Lt|Lc": 0.963
+  },
+  "_same_size_within_text_jsd_baseline": {
+   "L0": 0.6045,
+   "Ls": 0.8093,
+   "Lz": 0.6285,
+   "Ln": 0.8441,
+   "Lt": 0.8786,
+   "Lc": 0.9196,
+   "Lf": 0.7166
+  },
+  "_running_text_o_initial_rate": 0.2049,
+  "_circular_register_o_initial_rate": 0.3923,
+  "_circular_register_tokens": 2192
+ },
+ "label_text_association": {
+  "n_pages": 38,
+  "sections": {
+   "cosmological": 4,
+   "astronomical": 5,
+   "zodiac": 10,
+   "biological": 8,
+   "pharmaceutical": 11
+  },
+  "mean_percentile": 0.5292,
+  "null_mean": 0.5012,
+  "null_sd": 0.044,
+  "p_one_sided_permutation": 0.2609,
+  "min_detectable_effect_alpha05": 0.5735,
+  "interpretation": "1.0 = a page's labels always overlap its own text most; null permutes label sets across pages within section",
+  "registers_as_text": "P, C (circular), R (radial) \u2014 zodiac/cosmo now covered",
+  "per_page": [
+   {
+    "folio": "f57v",
+    "section": "cosmological",
+    "n_labels": 5,
+    "n_text_tokens": 171,
+    "own_overlap": 0.0,
+    "mean_other_overlap": 0.0
+   },
+   {
+    "folio": "f67v2",
+    "section": "cosmological",
+    "n_labels": 8,
+    "n_text_tokens": 51,
+    "own_overlap": 0.125,
+    "mean_other_overlap": 0.0
+   },
+   {
+    "folio": "f69r",
+    "section": "cosmological",
+    "n_labels": 47,
+    "n_text_tokens": 111,
+    "own_overlap": 0.2766,
+    "mean_other_overlap": 0.2766
+   },
+   {
+    "folio": "fRos",
+    "section": "cosmological",
+    "n_labels": 150,
+    "n_text_tokens": 377,
+    "own_overlap": 0.2133,
+    "mean_other_overlap": 0.0489
+   },
+   {
+    "folio": "f67r2",
+    "section": "astronomical",
+    "n_labels": 64,
+    "n_text_tokens": 126,
+    "own_overlap": 0.1719,
+    "mean_other_overlap": 0.0586
+   },
+   {
+    "folio": "f67v1",
+    "section": "astronomical",
+    "n_labels": 16,
+    "n_text_tokens": 57,
+    "own_overlap": 0.0,
+    "mean_other_overlap": 0.1094
+   },
+   {
+    "folio": "f68r1",
+    "section": "astronomical",
+    "n_labels": 28,
+    "n_text_tokens": 35,
+    "own_overlap": 0.0357,
+    "mean_other_overlap": 0.0268
+   },
+   {
+    "folio": "f68r2",
+    "section": "astronomical",
+    "n_labels": 24,
+    "n_text_tokens": 56,
+    "own_overlap": 0.0,
+    "mean_other_overlap": 0.0208
+   },
+   {
+    "folio": "f68r3",
+    "section": "astronomical",
+    "n_labels": 16,
+    "n_text_tokens": 89,
+    "own_overlap": 0.0625,
+    "mean_other_overlap": 0.0625
+   },
+   {
+    "folio": "f70v2",
+    "section": "zodiac",
+    "n_labels": 34,
+    "n_text_tokens": 94,
+    "own_overlap": 0.2353,
+    "mean_other_overlap": 0.1373
+   },
+   {
+    "folio": "f70v1",
+    "section": "zodiac",
+    "n_labels": 25,
+    "n_text_tokens": 60,
+    "own_overlap": 0.04,
+    "mean_other_overlap": 0.0933
+   },
+   {
+    "folio": "f72r1",
+    "section": "zodiac",
+    "n_labels": 23,
+    "n_text_tokens": 81,
+    "own_overlap": 0.087,
+    "mean_other_overlap": 0.0918
+   },
+   {
+    "folio": "f72r2",
+    "section": "zodiac",
+    "n_labels": 31,
+    "n_text_tokens": 81,
+    "own_overlap": 0.1935,
+    "mean_other_overlap": 0.0681
+   },
+   {
+    "folio": "f72r3",
+    "section": "zodiac",
+    "n_labels": 39,
+    "n_text_tokens": 121,
+    "own_overlap": 0.1282,
+    "mean_other_overlap": 0.0855
+   },
+   {
+    "folio": "f72v3",
+    "section": "zodiac",
+    "n_labels": 34,
+    "n_text_tokens": 81,
+    "own_overlap": 0.0882,
+    "mean_other_overlap": 0.0817
+   },
+   {
+    "folio": "f72v2",
+    "section": "zodiac",
+    "n_labels": 31,
+    "n_text_tokens": 75,
+    "own_overlap": 0.0323,
+    "mean_other_overlap": 0.043
+   },
+   {
+    "folio": "f72v1",
+    "section": "zodiac",
+    "n_labels": 28,
+    "n_text_tokens": 72,
+    "own_overlap": 0.0,
+    "mean_other_overlap": 0.0397
+   },
+   {
+    "folio": "f73r",
+    "section": "zodiac",
+    "n_labels": 30,
+    "n_text_tokens": 65,
+    "own_overlap": 0.0667,
+    "mean_other_overlap": 0.137
+   },
+   {
+    "folio": "f73v",
+    "section": "zodiac",
+    "n_labels": 30,
+    "n_text_tokens": 68,
+    "own_overlap": 0.1667,
+    "mean_other_overlap": 0.1
+   },
+   {
+    "folio": "f75v",
+    "section": "biological",
+    "n_labels": 36,
+    "n_text_tokens": 323,
+    "own_overlap": 0.3611,
+    "mean_other_overlap": 0.377
+   },
+   {
+    "folio": "f77r",
+    "section": "biological",
+    "n_labels": 11,
+    "n_text_tokens": 321,
+    "own_overlap": 0.0909,
+    "mean_other_overlap": 0.1948
+   },
+   {
+    "folio": "f77v",
+    "section": "biological",
+    "n_labels": 10,
+    "n_text_tokens": 321,
+    "own_overlap": 0.2,
+    "mean_other_overlap": 0.3
+   },
+   {
+    "folio": "f78r",
+    "section": "biological",
+    "n_labels": 7,
+    "n_text_tokens": 285,
+    "own_overlap": 0.1429,
+    "mean_other_overlap": 0.1429
+   },
+   {
+    "folio": "f80r",
+    "section": "biological",
+    "n_labels": 10,
+    "n_text_tokens": 435,
+    "own_overlap": 0.2,
+    "mean_other_overlap": 0.1143
+   },
+   {
+    "folio": "f82r",
+    "section": "biological",
+    "n_labels": 13,
+    "n_text_tokens": 277,
+    "own_overlap": 0.0769,
+    "mean_other_overlap": 0.0879
+   },
+   {
+    "folio": "f82v",
+    "section": "biological",
+    "n_labels": 14,
+    "n_text_tokens": 304,
+    "own_overlap": 0.2857,
+    "mean_other_overlap": 0.1837
+   },
+   {
+    "folio": "f84r",
+    "section": "biological",
+    "n_labels": 14,
+    "n_text_tokens": 352,
+    "own_overlap": 0.2857,
+    "mean_other_overlap": 0.2857
+   },
+   {
+    "folio": "f88r",
+    "section": "pharmaceutical",
+    "n_labels": 16,
+    "n_text_tokens": 134,
+    "own_overlap": 0.0625,
+    "mean_other_overlap": 0.0375
+   },
+   {
+    "folio": "f88v",
+    "section": "pharmaceutical",
+    "n_labels": 13,
+    "n_text_tokens": 131,
+    "own_overlap": 0.0,
+    "mean_other_overlap": 0.0385
+   },
+   {
+    "folio": "f89r1",
+    "section": "pharmaceutical",
+    "n_labels": 15,
+    "n_text_tokens": 125,
+    "own_overlap": 0.0667,
+    "mean_other_overlap": 0.0933
+   },
+   {
+    "folio": "f89r2",
+    "section": "pharmaceutical",
+    "n_labels": 22,
+    "n_text_tokens": 211,
+    "own_overlap": 0.1364,
+    "mean_other_overlap": 0.1091
+   },
+   {
+    "folio": "f89v2",
+    "section": "pharmaceutical",
+    "n_labels": 15,
+    "n_text_tokens": 164,
+    "own_overlap": 0.1333,
+    "mean_other_overlap": 0.0867
+   },
+   {
+    "folio": "f89v1",
+    "section": "pharmaceutical",
+    "n_labels": 9,
+    "n_text_tokens": 145,
+    "own_overlap": 0.0,
+    "mean_other_overlap": 0.0444
+   },
+   {
+    "folio": "f99r",
+    "section": "pharmaceutical",
+    "n_labels": 35,
+    "n_text_tokens": 158,
+    "own_overlap": 0.1143,
+    "mean_other_overlap": 0.1057
+   },
+   {
+    "folio": "f99v",
+    "section": "pharmaceutical",
+    "n_labels": 28,
+    "n_text_tokens": 148,
+    "own_overlap": 0.1429,
+    "mean_other_overlap": 0.1036
+   },
+   {
+    "folio": "f100r",
+    "section": "pharmaceutical",
+    "n_labels": 19,
+    "n_text_tokens": 89,
+    "own_overlap": 0.0,
+    "mean_other_overlap": 0.0316
+   },
+   {
+    "folio": "f100v",
+    "section": "pharmaceutical",
+    "n_labels": 14,
+    "n_text_tokens": 79,
+    "own_overlap": 0.0,
+    "mean_other_overlap": 0.0286
+   },
+   {
+    "folio": "f101v",
+    "section": "pharmaceutical",
+    "n_labels": 18,
+    "n_text_tokens": 182,
+    "own_overlap": 0.0,
+    "mean_other_overlap": 0.0667
+   }
+  ]
+ },
+ "cross_register_lexicon": {
+  "L0": {
+   "meaning": "no clear drawing element",
+   "tokens": 352,
+   "share_in_running_text": 0.6449,
+   "heldout_coverage_baseline": 0.8298,
+   "baseline_ci95": [
+    0.7983,
+    0.8608
+   ],
+   "below_baseline": true
+  },
+  "Lz": {
+   "meaning": "zodiac element",
+   "tokens": 305,
+   "share_in_running_text": 0.5803,
+   "heldout_coverage_baseline": 0.7717,
+   "baseline_ci95": [
+    0.7311,
+    0.8131
+   ],
+   "below_baseline": true
+  },
+  "Lf": {
+   "meaning": "herb fragment (pharma)",
+   "tokens": 177,
+   "share_in_running_text": 0.5593,
+   "heldout_coverage_baseline": 0.7704,
+   "baseline_ci95": [
+    0.7175,
+    0.8192
+   ],
+   "below_baseline": true
+  },
+  "Ls": {
+   "meaning": "star",
+   "tokens": 84,
+   "share_in_running_text": 0.5952,
+   "heldout_coverage_baseline": 0.7384,
+   "baseline_ci95": [
+    0.6548,
+    0.8214
+   ],
+   "below_baseline": true
+  },
+  "Ln": {
+   "meaning": "nymph (biological)",
+   "tokens": 63,
+   "share_in_running_text": 0.7937,
+   "heldout_coverage_baseline": 0.8315,
+   "baseline_ci95": [
+    0.746,
+    0.9206
+   ],
+   "below_baseline": false
+  },
+  "Lt": {
+   "meaning": "tube/tub (biological)",
+   "tokens": 46,
+   "share_in_running_text": 0.6522,
+   "heldout_coverage_baseline": 0.7945,
+   "baseline_ci95": [
+    0.6957,
+    0.8913
+   ],
+   "below_baseline": true
+  },
+  "Lc": {
+   "meaning": "container (pharma)",
+   "tokens": 27,
+   "share_in_running_text": 0.1111,
+   "heldout_coverage_baseline": 0.6107,
+   "baseline_ci95": [
+    0.4444,
+    0.7778
+   ],
+   "below_baseline": true
+  },
+  "_running_text_types": 6104
+ }
+}

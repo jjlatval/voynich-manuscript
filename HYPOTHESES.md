@@ -550,3 +550,58 @@ No hypothesis in the §8 register is scored here (§8.0(h) untouched); Phase 5
 produces constraints, not likelihoods. All tests are permutation-based with
 pre-declared statistics, corrections, and expected-outcome statements above.
 Results contradicting the registered expectations are reported as such.
+
+
+### 10.7 Amendment — 2026-08-01, after blind recomputation and adversarial review
+
+Adopted the same day; all first-pass numbers were recomputed under the corrections.
+
+1. **Ring-aware, rotation-invariant zodiac redo (critical fix).** §10.2 asserted the
+   transcription preserves "a drawn ring order". Partly false: each zodiac page
+   carries 2–3 concentric label **rings** (locus prefix `@` starts a group, `&`
+   continues) and the raw IVTFF carries `<!hh:mm>` clock angles — both discarded by
+   the parsed TSVs. Same-index labels were therefore not same drawn positions, and
+   T1 was not rotation-invariant, so a genuine name cycle with page-specific ring
+   start points would have nulled out exactly as observed. `phase5_zodiac_rings.py`
+   re-derives ring membership and true angular position from `ZL3b-n.txt`, restricts
+   T1r to matched (largest) rings with a **max-over-circular-offsets** statistic
+   recomputed inside the permutation null, restricts T2r to within-ring adjacencies,
+   and indexes T4r by 30° sector. The first-pass T1/T2/T4 are superseded; they are
+   retained in `results/phase5_labels.json` and explicitly labelled
+   transcription-order tests.
+2. **Conclusion scope narrowed.** "The day-name/numbering reading is falsified" is
+   replaced by: *the repeating ~30-name cycle is excluded* (T3, alignment-free);
+   *positional/incrementing readings are unsupported* under the corrected ring-aware
+   tests (T1r/T2r/T4r all null) **within stated power**; and *distinct-name readings
+   (star names, degree names) predict exactly the observed all-distinct inventory
+   and are untouched by this design.* Minimum detectable effects are reported
+   alongside every null result.
+3. **§10.4 null corrected.** The first pass used i.i.d. uniform ranks instead of the
+   registered permutation; replaced by permuting label-set-to-page assignment within
+   section (10,000 draws). Running text now includes the circular/radial registers,
+   so the zodiac and cosmological pages — silently excluded before, since they carry
+   no `P` text — are covered. The minimum detectable effect is reported.
+4. **§10.5 null replaced (declared).** The registered null (labels resampled from
+   running text, scored against running text) is degenerate at 1.0 by construction.
+   Replaced by a held-out coverage baseline: what share of length-matched running-text
+   tokens from half A recur in half B. Robustness confirmed under a folio-level split.
+   The registered reverse-direction statistic remains uncomputed (declared gap).
+5. **§10.3 JSD made interpretable.** Size-equalized JSD saturates at small n (two
+   same-register samples of 27 tokens already score ≈0.92). Excess over a same-size
+   within-running-text baseline is now reported; **pairs involving fewer than ~100
+   tokens (Lt, Ln, Lc) are declared uninformative** and carry no conclusion.
+6. **Lz baseline corrected.** Zodiac pages carry no `P` text, so Lz's `o`-initial
+   enrichment is now reported against the circular register (0.392), not pooled
+   running text (0.205).
+7. **T3 reporting corrected.** Both nulls are reported: the registered i.i.d. null
+   (p = 0.0002, *less* reuse than resampling — the anti-cycle direction) and the
+   post-hoc multiset-permutation null (p = 1.0, repeats show no page clustering).
+   The supplementary null is hereby declared as post-inspection.
+8. **Registration errata:** §10.2 said "8 pages with exactly 30 labels"; the correct
+   count is 7 (f72r2 has 29), plus two pages of 15 — 269 loci, 264 after dropping 5
+   flagged loci. Multi-word labels (~34 of 264) are concatenated without a separator
+   for the edit-similarity tests; declared here.
+9. **Artifact checks passed** (independent): EVA-regex drop rates per subtype are
+   0–4.3% (Lz 1.9%), so no subtype result is drop-driven; and line-initial running-text
+   words are *less* `o`-initial (0.135) than medial ones (0.214), so the positional
+   confound runs opposite to the observed enrichment rather than manufacturing it.
