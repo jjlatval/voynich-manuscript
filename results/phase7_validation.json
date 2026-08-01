@@ -1,0 +1,130 @@
+{
+ "protocol": "SS11.7 pre-registration validation; no Voynich hypothesis is scored here",
+ "corpora": {
+  "h4sim_random": {
+   "n_tokens": 28403,
+   "n_types": 4752,
+   "T7_raw": 0.0052,
+   "T7_shuffle_baseline": 0.0087,
+   "T7_excess": -0.0035
+  },
+  "h4sim_systematic": {
+   "n_tokens": 28403,
+   "n_types": 4737,
+   "T7_raw": 0.6417,
+   "T7_shuffle_baseline": 0.6269,
+   "T7_excess": 0.0148
+  },
+  "h4sim_systematic_form": {
+   "n_tokens": 28403,
+   "n_types": 4737,
+   "T7_raw": 0.1024,
+   "T7_shuffle_baseline": 0.042,
+   "T7_excess": 0.0604
+  },
+  "h4sim_uniform": {
+   "n_tokens": 28403,
+   "n_types": 5632,
+   "T7_raw": -0.0205,
+   "T7_shuffle_baseline": -0.0132,
+   "T7_excess": -0.0073
+  },
+  "voynich_dev": {
+   "n_tokens": 28403,
+   "n_types": 5884,
+   "T7_raw": 0.5588,
+   "T7_shuffle_baseline": 0.3528,
+   "T7_excess": 0.206
+  },
+  "latin": {
+   "n_tokens": 20524,
+   "n_types": 5682,
+   "T7_raw": 0.3009,
+   "T7_shuffle_baseline": 0.2875,
+   "T7_excess": 0.0134
+  },
+  "italian": {
+   "n_tokens": 61046,
+   "n_types": 9176,
+   "T7_raw": 0.3994,
+   "T7_shuffle_baseline": 0.3631,
+   "T7_excess": 0.0363
+  },
+  "latin_homophonic": {
+   "n_tokens": 20524,
+   "n_types": 15522,
+   "T7_raw": 0.37,
+   "T7_shuffle_baseline": 0.3647,
+   "T7_excess": 0.0053
+  },
+  "zl_typeshuffle": {
+   "n_tokens": 28403,
+   "n_types": 5860,
+   "T7_raw": 0.3528,
+   "T7_shuffle_baseline": 0.3613,
+   "T7_excess": -0.0085
+  }
+ },
+ "validation_gate": {
+  "statistic": "T7 EXCESS form->frequency Spearman (over type-shuffle baseline)",
+  "h4sim_systematic_form": 0.0604,
+  "h4sim_random": -0.0035,
+  "h4sim_systematic_LENGTH_only": 0.0148,
+  "note_length_variant": "length-based systematicity is INVISIBLE to the excess statistic by construction (the shuffle preserves length); the form-family variant is the one the gate is run on.",
+  "separation": 0.0639,
+  "gate_threshold": 0.2,
+  "PASSES_VALIDATION": false,
+  "rule": "SS11.7: a test may only be registered if it detects its own alternative. T7 must separate systematic from random assignment."
+ },
+ "voynich_excess_confound_checks": {
+  "all": {
+   "n": 28403,
+   "raw": 0.5588,
+   "base": 0.3528,
+   "excess": 0.206
+  },
+  "Currier_A": {
+   "n": 9017,
+   "raw": 0.5443,
+   "base": 0.3676,
+   "excess": 0.1767
+  },
+  "Currier_B": {
+   "n": 18854,
+   "raw": 0.564,
+   "base": 0.3488,
+   "excess": 0.2152
+  },
+  "hand_1": {
+   "n": 8283,
+   "raw": 0.543,
+   "base": 0.3601,
+   "excess": 0.1829
+  },
+  "hand_2": {
+   "n": 9108,
+   "raw": 0.5688,
+   "base": 0.3691,
+   "excess": 0.1997
+  },
+  "hand_3": {
+   "n": 9192,
+   "raw": 0.5475,
+   "base": 0.3349,
+   "excess": 0.2126
+  },
+  "herbal": {
+   "n": 8860,
+   "raw": 0.5436,
+   "base": 0.3616,
+   "excess": 0.182
+  },
+  "stars": {
+   "n": 9433,
+   "raw": 0.5474,
+   "base": 0.3389,
+   "excess": 0.2086
+  }
+ },
+ "confound_note": "The T7 excess is checked within Currier language, within scribe and within section to see whether the pooled value is a mixture artifact."
+}

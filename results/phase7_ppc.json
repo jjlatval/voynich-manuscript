@@ -1,0 +1,178 @@
+{
+ "protocol": "HYPOTHESES.md SS11.5 (deferred from Phase 6); dev only; M=24 (below SS7.7 spec, declared)",
+ "declared_deficiency": "word and line lengths are drawn from the empirical dev distributions, not generated (SS11.7.4)",
+ "dev": {
+  "mean_len": {
+   "initial": 5.414,
+   "medial": 4.93,
+   "final": 4.715
+  },
+  "final_m_rate": {
+   "initial": 0.0042,
+   "medial": 0.0089,
+   "final": 0.16
+  },
+  "para_gallows_rate": 0.8189,
+  "h2_within_word": 2.0579,
+  "ttr": 0.2111,
+  "top10_mass": 0.1267
+ },
+ "models": {
+  "LineGrammar": {
+   "h2_within_word": {
+    "median": 2.1884,
+    "min": 2.1776,
+    "max": 2.1957,
+    "dev": 2.0579,
+    "dev_inside": false
+   },
+   "ttr": {
+    "median": 0.3971,
+    "min": 0.3938,
+    "max": 0.4016,
+    "dev": 0.2111,
+    "dev_inside": false
+   },
+   "top10_mass": {
+    "median": 0.0797,
+    "min": 0.0761,
+    "max": 0.083,
+    "dev": 0.1267,
+    "dev_inside": false
+   },
+   "para_gallows_rate": {
+    "median": 0.1213,
+    "min": 0.0877,
+    "max": 0.1493,
+    "dev": 0.8189,
+    "dev_inside": false
+   },
+   "mean_len": {
+    "initial": {
+     "median": 5.165,
+     "min": 5.101,
+     "max": 5.281,
+     "dev": 5.414,
+     "dev_inside": false
+    },
+    "medial": {
+     "median": 5.32,
+     "min": 5.277,
+     "max": 5.351,
+     "dev": 4.93,
+     "dev_inside": false
+    },
+    "final": {
+     "median": 4.885,
+     "min": 4.801,
+     "max": 4.948,
+     "dev": 4.715,
+     "dev_inside": false
+    }
+   },
+   "final_m_rate": {
+    "initial": {
+     "median": 0.0048,
+     "min": 0.0036,
+     "max": 0.0099,
+     "dev": 0.0042,
+     "dev_inside": true
+    },
+    "medial": {
+     "median": 0.007,
+     "min": 0.0057,
+     "max": 0.0084,
+     "dev": 0.0089,
+     "dev_inside": false
+    },
+    "final": {
+     "median": 0.0372,
+     "min": 0.0324,
+     "max": 0.0442,
+     "dev": 0.16,
+     "dev_inside": false
+    }
+   },
+   "len_tv_vs_dev_median": 0.2247,
+   "SS7_7_CORE_PASS": false
+  },
+  "GlobalGrammar": {
+   "h2_within_word": {
+    "median": 2.1938,
+    "min": 2.1783,
+    "max": 2.2008,
+    "dev": 2.0579,
+    "dev_inside": false
+   },
+   "ttr": {
+    "median": 0.3977,
+    "min": 0.3912,
+    "max": 0.4028,
+    "dev": 0.2111,
+    "dev_inside": false
+   },
+   "top10_mass": {
+    "median": 0.0788,
+    "min": 0.0762,
+    "max": 0.0808,
+    "dev": 0.1267,
+    "dev_inside": false
+   },
+   "para_gallows_rate": {
+    "median": 0.0779,
+    "min": 0.0602,
+    "max": 0.0983,
+    "dev": 0.8189,
+    "dev_inside": false
+   },
+   "mean_len": {
+    "initial": {
+     "median": 5.232,
+     "min": 5.152,
+     "max": 5.32,
+     "dev": 5.414,
+     "dev_inside": false
+    },
+    "medial": {
+     "median": 5.244,
+     "min": 5.199,
+     "max": 5.265,
+     "dev": 4.93,
+     "dev_inside": false
+    },
+    "final": {
+     "median": 5.226,
+     "min": 5.16,
+     "max": 5.299,
+     "dev": 4.715,
+     "dev_inside": false
+    }
+   },
+   "final_m_rate": {
+    "initial": {
+     "median": 0.0102,
+     "min": 0.0063,
+     "max": 0.0117,
+     "dev": 0.0042,
+     "dev_inside": false
+    },
+    "medial": {
+     "median": 0.011,
+     "min": 0.0094,
+     "max": 0.0127,
+     "dev": 0.0089,
+     "dev_inside": false
+    },
+    "final": {
+     "median": 0.0114,
+     "min": 0.0088,
+     "max": 0.0168,
+     "dev": 0.16,
+     "dev_inside": false
+    }
+   },
+   "len_tv_vs_dev_median": 0.2239,
+   "SS7_7_CORE_PASS": false
+  }
+ }
+}

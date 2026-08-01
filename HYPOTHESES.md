@@ -788,3 +788,100 @@ held-out words at 17.3 bits/token versus 27.1 for a lexicon-plus-backoff, a
 generating 39–75% novel forms. (b) The line-conditioned grammar result in item 3.
 (c) H5-oth's latent-state HMM is decisively the worst model. (d) The CV harness
 itself (hash-offset folds, train-only segmentation, no vault access).
+
+
+---
+
+## 12. Phase 7 — 2026-08-01. Validation-first round under the §11.7 rule
+
+This round applies the §11.7 binding rule for the first time: **instruments are
+validated against a simulation of their own alternative before anything is
+registered.** Two things follow, one negative and one decisive.
+
+### 12.1 T7 was built, validated, and NOT registered (the rule working)
+
+**T7 (form→frequency predictability):** fit a slot grammar on word *types* only, so
+it never sees frequency; score each type's form probability; correlate with actual
+log frequency. A systematically organised codebook (short/simple codewords assigned
+to frequent entries) predicts a strong positive correlation; random assignment
+predicts none.
+
+**Validation instruments built** (`analysis/phase7_simulate.py`, all matched to dev
+token count, codewords slot-generated, token frequencies inherited from Latin):
+`h4sim_random`, `h4sim_systematic` (length-based assignment), `h4sim_systematic_form`
+(onset-family assignment), `h4sim_uniform`.
+
+**Gate result: FAILED.** Raw T7 separated the simulations superbly (systematic
++0.642 vs random +0.005), but raw T7 is confounded: frequent words are short, and
+short words score higher under any grammar (Zipf's law of abbreviation). Against a
+type-shuffle baseline that holds length *and* frequency fixed, the excess statistic
+separates the form-family simulation from random by only **0.064**, far below the
+pre-set 0.20 threshold. **T7 is therefore not registered as a test of codebook
+organisation.** (The length-based variant is invisible to the excess statistic by
+construction, since the shuffle preserves length — documented in the JSON.)
+
+### 12.2 An observation the gate does not license as evidence
+
+Voynichese's T7 excess is **+0.206** — roughly 3× the strongest simulation
+(+0.060), 15× Latin (+0.013), 6× Italian (+0.036), 39× the homophonic cipher
+(+0.005), and its own type-shuffle sits at −0.009. It is robust to every
+conditioning tried: Currier A +0.177, B +0.215; hands 1/2/3 +0.183/+0.200/+0.213;
+herbal +0.182, stars +0.209. Unlike T6, this is not a mixture artifact.
+
+**Status: an unexplained observation, explicitly NOT a hypothesis-test result.**
+In Voynichese a word's form predicts its frequency far beyond what its length
+explains; in Latin it essentially does not. The natural reading — that token
+frequency tracks the *generative probability of the form*, as it would if text were
+produced by sampling a form grammar, rather than being fixed by meaning as in a
+language or a codebook — is stated here as a conjecture for a future validated
+instrument, not as a finding. Two registered tests (T5, T7) have now failed their
+gates; a third unvalidated instrument will not be shipped.
+
+### 12.3 §11.5 posterior-predictive: executed, and every model FAILS core
+
+`analysis/phase7_ppc.py`, M = 24 line-structured corpora per model (below §7.7's
+M = 200; compute-driven, declared). Word and line lengths are drawn from the
+empirical dev distributions rather than generated, per the §11.7.4 deficiency.
+
+| §7.7 core statistic | dev | LineGrammar (Phase 6 winner) | GlobalGrammar |
+|---|---|---|---|
+| paragraph-initial gallows rate | **0.819** | 0.088–0.149 ✗ | 0.060–0.098 ✗ |
+| word-final `m`, line-final position | **0.160** | 0.032–0.044 ✗ | 0.009–0.017 ✗ |
+| mean length, line-initial | 5.414 | 5.10–5.28 ✗ | 5.15–5.32 ✗ |
+| mean length, line-medial | 4.930 | 5.28–5.35 ✗ | 5.20–5.27 ✗ |
+| mean length, line-final | 4.715 | 4.80–4.95 ✗ | 5.16–5.30 ✗ |
+| type/token ratio | 0.211 | 0.394–0.402 ✗ | 0.391–0.403 ✗ |
+| h2 within word | 2.058 | 2.178–2.196 ✗ | 2.178–2.201 ✗ |
+
+**Both models fail every core statistic.** The best model by held-out likelihood
+generates text that is not Voynichese: it under-produces paragraph-initial gallows
+by ~7×, under-produces line-final `m` by ~4× (LineGrammar) to ~16× (GlobalGrammar),
+inverts the line-initial/medial length gradient, and generates roughly twice too
+many distinct word types. Line conditioning helps materially on the `m` statistic
+(4× closer than the global grammar) — consistent with §11.7's finding that the line
+conditions word form — but nowhere near enough.
+
+**Consequences.** (a) §8.0(c)'s H0-declaration clause **remains live**: no
+registered model is adequate, and this is now demonstrated generatively rather than
+merely unaddressed. (b) Held-out bits/token and generative adequacy are shown to
+come apart sharply in this corpus — the Phase 6 winner is the clearest case — so
+future rounds must report both, and no family may be preferred on likelihood alone.
+(c) The paragraph-gallows and line-final-`m` gaps are now the sharpest quantitative
+targets any future model must hit.
+
+*Bug found and fixed mid-round: the first PPC run mis-aligned paragraph flags with
+lines (independently-filtered lists zipped together), giving a dev gallows rate of
+0.22. Corrected to 0.819, which agrees with the Phase 2 golden of 0.825 — the
+golden battery caught the error, which is what it is for.*
+
+### 12.4 H4 v0.2 not built — and why that is the correct outcome
+
+The round intended a fair H4 v0.2 (closed inventory, inherited plaintext
+rank-frequency law, systematic assignment). It was not built, because the
+instrument that would have made it testable did not pass its gate (§12.1). Shipping
+a scored H4 v0.2 without a validated discriminating statistic would repeat the T5
+error a third time. H4 therefore remains **untested, not refuted**, and the
+prerequisite for round 3 is explicit: *a statistic that provably separates
+`h4sim_systematic_form` from `h4sim_random` at the registered threshold, validated
+before use.* Candidate directions: inventory-closure/saturation statistics, and
+context-distribution tests that do not reduce to form similarity.
