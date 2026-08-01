@@ -1178,3 +1178,54 @@ observed on the silence corpus.** Whether that is met has not been checked.
 
 **Instrument count: six killed by validation gates across four phases** — T5, T7,
 S2, S4, S5, and the Phase 9 alternation screen.
+
+
+### 14.7 Amendment — 2026-08-01. Gate passed; the finding survives, the count does not.
+
+The §14.6 criterion was implemented verbatim and run. **It passed**: recovery (planted rule
+in the top 3), silence 2/364 crossings = 0.549% against the ≤ 1% criterion, reporting margin
+0.0076. Voynich alternations are therefore reportable.
+
+**But the shuffle null used to define lift is too weak, and the headline count is corrected
+downward.** A type-shuffle destroys *all* positional structure, so a shuffled lexicon has no
+consistent affixes and a rule like `ol` → `y` can almost never land on an attested form. Three
+progressively stronger nulls were added (`analysis/phase9_alternations.py::analyse_multi_null`),
+each preserving more of what the rules operate on:
+
+| null | what it preserves | rules passing its own max-T threshold (of 364) |
+|---|---|---|
+| type shuffle | lengths, character frequencies | 186 |
+| positional slot grammar | realistic prefixes and suffixes, no paired alternations | 168 |
+| character bigram | transition density only | 59 |
+| stem/affix recombination | attested stems recombined with attested heads | 38 |
+
+Every stronger-null survivor set is a **strict subset** of the weaker one, and **38 rules
+survive all four**. That is the number to report, not 186. An independent replication reached
+the same conclusion by a separate implementation and a fourth null construction, with the nine
+headline rules exceeding *every* null's per-rule maximum over 20 replicates at z = 15–38.
+
+**Corrected statement of the finding.** Voynichese has a productive word-edge alternation
+system of roughly **38 rules** that survives every null we could construct, including nulls
+that reproduce its affix inventory and its character-transition statistics. The survivors are
+the strongest rules, unchanged in rank:
+
+| rule | attested | support |
+|---|---|---|
+| suffix `ol` → `y` | 0.706 | 361 |
+| suffix `or` → `y` | 0.696 | 303 |
+| suffix `ar` → `y` | 0.676 | 373 |
+| suffix `edy` → `y` | 0.596 | 329 |
+| suffix `edy` → `ey` | 0.593 | 329 |
+| prefix `sh` → `ch` | 0.569 | 425 |
+| prefix `che` → `ch` | 0.566 | 302 |
+| prefix `qo` → `o` | 0.557 | 614 |
+| suffix `ey` → `y` | 0.556 | 516 |
+
+Replicated on IT: 13 of ZL's top 14 rules are also in IT's top 14 (§3.6 satisfied).
+
+**What this does and does not mean.** Productive alternation is produced by natural-language
+morphology *and* by systematic generators alike, so this inventory **constrains both families
+and adjudicates neither** — it is not evidence of morphology, and not evidence against it.
+Rules are also not independent: `ol`/`or`/`ar` → `y` share a target and may be one phenomenon
+counted three times, so 38 is an upper bound on the number of distinct alternations. Direction
+is not established: A→B and B→A are both screened and the statistic is symmetric.

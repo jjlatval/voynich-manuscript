@@ -20,6 +20,53 @@
   "silence_arm_passes": true,
   "PASSES_VALIDATION": true
  },
+ "multi_null": {
+  "shuffle": {
+   "thresholds": {
+    "prefix": {
+     "threshold": 0.0973
+    },
+    "suffix": {
+     "threshold": 0.1775
+    }
+   },
+   "n_passing": 186
+  },
+  "slot_grammar": {
+   "thresholds": {
+    "prefix": {
+     "threshold": 0.158
+    },
+    "suffix": {
+     "threshold": 0.1255
+    }
+   },
+   "n_passing": 168
+  },
+  "bigram": {
+   "thresholds": {
+    "prefix": {
+     "threshold": 0.3112
+    },
+    "suffix": {
+     "threshold": 0.2838
+    }
+   },
+   "n_passing": 59
+  },
+  "swap": {
+   "thresholds": {
+    "prefix": {
+     "threshold": 0.438
+    },
+    "suffix": {
+     "threshold": 0.2972
+    }
+   },
+   "n_passing": 38
+  },
+  "_survive_all_nulls": 38
+ },
  "voynich": {
   "label": "voynich_dev",
   "n_types": 5884,
@@ -43,6 +90,7 @@
     "lift": 0.6315,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.5586,
     "reportable": true
    },
@@ -58,6 +106,7 @@
     "lift": 0.6073,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.5278,
     "reportable": true
    },
@@ -73,6 +122,7 @@
     "lift": 0.6033,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.5486,
     "reportable": true
    },
@@ -88,6 +138,7 @@
     "lift": 0.5957,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.4479,
     "reportable": true
    },
@@ -103,6 +154,7 @@
     "lift": 0.5927,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.4449,
     "reportable": true
    },
@@ -118,6 +170,7 @@
     "lift": 0.5662,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.4578,
     "reportable": true
    },
@@ -133,6 +186,7 @@
     "lift": 0.557,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.4486,
     "reportable": true
    },
@@ -148,6 +202,7 @@
     "lift": 0.5539,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.461,
     "reportable": true
    },
@@ -163,6 +218,7 @@
     "lift": 0.5055,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.4084,
     "reportable": true
    },
@@ -178,6 +234,7 @@
     "lift": 0.4921,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3522,
     "reportable": true
    },
@@ -193,6 +250,7 @@
     "lift": 0.476,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3572,
     "reportable": true
    },
@@ -208,6 +266,7 @@
     "lift": 0.4706,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3228,
     "reportable": true
    },
@@ -223,6 +282,7 @@
     "lift": 0.4593,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3406,
     "reportable": true
    },
@@ -238,6 +298,7 @@
     "lift": 0.4559,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3081,
     "reportable": true
    },
@@ -253,6 +314,7 @@
     "lift": 0.4468,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3203,
     "reportable": true
    },
@@ -268,6 +330,7 @@
     "lift": 0.4405,
     "edge_placebo": 0.061,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3137,
     "reportable": true
    },
@@ -283,6 +346,7 @@
     "lift": 0.4356,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3109,
     "reportable": true
    },
@@ -298,6 +362,7 @@
     "lift": 0.4316,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3537,
     "reportable": true
    },
@@ -313,6 +378,7 @@
     "lift": 0.4283,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3458,
     "reportable": true
    },
@@ -328,6 +394,7 @@
     "lift": 0.4274,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.2954,
     "reportable": true
    },
@@ -343,6 +410,7 @@
     "lift": 0.4019,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.2806,
     "reportable": true
    },
@@ -358,6 +426,7 @@
     "lift": 0.3977,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2939,
     "reportable": true
    },
@@ -373,6 +442,7 @@
     "lift": 0.3974,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.289,
     "reportable": true
    },
@@ -388,6 +458,7 @@
     "lift": 0.386,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.2382,
     "reportable": true
    },
@@ -403,6 +474,7 @@
     "lift": 0.3846,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2842,
     "reportable": true
    }
@@ -420,6 +492,7 @@
     "lift": 0.6315,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.5586,
     "reportable": true
    },
@@ -435,6 +508,7 @@
     "lift": 0.6073,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.5278,
     "reportable": true
    },
@@ -450,6 +524,7 @@
     "lift": 0.6033,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.5486,
     "reportable": true
    },
@@ -465,6 +540,7 @@
     "lift": 0.5957,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.4479,
     "reportable": true
    },
@@ -480,6 +556,7 @@
     "lift": 0.5927,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.4449,
     "reportable": true
    },
@@ -495,6 +572,7 @@
     "lift": 0.5662,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.4578,
     "reportable": true
    },
@@ -510,6 +588,7 @@
     "lift": 0.557,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.4486,
     "reportable": true
    },
@@ -525,6 +604,7 @@
     "lift": 0.5539,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.461,
     "reportable": true
    },
@@ -540,6 +620,7 @@
     "lift": 0.5055,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.4084,
     "reportable": true
    },
@@ -555,6 +636,7 @@
     "lift": 0.4921,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3522,
     "reportable": true
    },
@@ -570,6 +652,7 @@
     "lift": 0.476,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3572,
     "reportable": true
    },
@@ -585,6 +668,7 @@
     "lift": 0.4706,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3228,
     "reportable": true
    },
@@ -600,6 +684,7 @@
     "lift": 0.4593,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3406,
     "reportable": true
    },
@@ -615,6 +700,7 @@
     "lift": 0.4559,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3081,
     "reportable": true
    },
@@ -630,6 +716,7 @@
     "lift": 0.4468,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3203,
     "reportable": true
    },
@@ -645,6 +732,7 @@
     "lift": 0.4405,
     "edge_placebo": 0.061,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3137,
     "reportable": true
    },
@@ -660,6 +748,7 @@
     "lift": 0.4356,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3109,
     "reportable": true
    },
@@ -675,6 +764,7 @@
     "lift": 0.4316,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3537,
     "reportable": true
    },
@@ -690,6 +780,7 @@
     "lift": 0.4283,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.3458,
     "reportable": true
    },
@@ -705,6 +796,7 @@
     "lift": 0.4274,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.2954,
     "reportable": true
    },
@@ -720,6 +812,7 @@
     "lift": 0.4019,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.2806,
     "reportable": true
    },
@@ -735,6 +828,7 @@
     "lift": 0.3977,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2939,
     "reportable": true
    },
@@ -750,6 +844,7 @@
     "lift": 0.3974,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.289,
     "reportable": true
    },
@@ -765,6 +860,7 @@
     "lift": 0.386,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.2382,
     "reportable": true
    },
@@ -780,6 +876,7 @@
     "lift": 0.3846,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2842,
     "reportable": true
    },
@@ -795,6 +892,7 @@
     "lift": 0.3829,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.2383,
     "reportable": true
    },
@@ -810,6 +908,7 @@
     "lift": 0.3781,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.2622,
     "reportable": true
    },
@@ -825,6 +924,7 @@
     "lift": 0.3775,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.274,
     "reportable": true
    },
@@ -840,6 +940,7 @@
     "lift": 0.3772,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.2301,
     "reportable": true
    },
@@ -855,6 +956,7 @@
     "lift": 0.3725,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.2247,
     "reportable": true
    },
@@ -870,6 +972,7 @@
     "lift": 0.3715,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2734,
     "reportable": true
    },
@@ -885,6 +988,7 @@
     "lift": 0.369,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.2921,
     "reportable": true
    },
@@ -900,6 +1004,7 @@
     "lift": 0.3683,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.2437,
     "reportable": true
    },
@@ -915,6 +1020,7 @@
     "lift": 0.3661,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.2482,
     "reportable": true
    },
@@ -930,6 +1036,7 @@
     "lift": 0.3642,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2558,
     "reportable": true
    },
@@ -945,6 +1052,7 @@
     "lift": 0.3556,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.2078,
     "reportable": true
    },
@@ -960,6 +1068,7 @@
     "lift": 0.3549,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2842,
     "reportable": true
    },
@@ -975,6 +1084,7 @@
     "lift": 0.3544,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.2289,
     "reportable": true
    },
@@ -990,6 +1100,7 @@
     "lift": 0.3543,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2459,
     "reportable": true
    },
@@ -1005,6 +1116,7 @@
     "lift": 0.3512,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2805,
     "reportable": true
    },
@@ -1020,6 +1132,7 @@
     "lift": 0.3503,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2657,
     "reportable": true
    },
@@ -1035,6 +1148,7 @@
     "lift": 0.3467,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.204,
     "reportable": true
    },
@@ -1050,6 +1164,7 @@
     "lift": 0.3447,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2583,
     "reportable": true
    },
@@ -1065,6 +1180,7 @@
     "lift": 0.343,
     "edge_placebo": 0.1238,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2609,
     "reportable": true
    },
@@ -1080,6 +1196,7 @@
     "lift": 0.3382,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.236,
     "reportable": true
    },
@@ -1095,6 +1212,7 @@
     "lift": 0.3324,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.2168,
     "reportable": true
    },
@@ -1110,6 +1228,7 @@
     "lift": 0.3273,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2294,
     "reportable": true
    },
@@ -1125,6 +1244,7 @@
     "lift": 0.3268,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.2176,
     "reportable": true
    },
@@ -1140,6 +1260,7 @@
     "lift": 0.3268,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.179,
     "reportable": true
    },
@@ -1155,6 +1276,7 @@
     "lift": 0.3245,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2916,
     "reportable": true
    },
@@ -1170,6 +1292,7 @@
     "lift": 0.3194,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2194,
     "reportable": true
    },
@@ -1185,6 +1308,7 @@
     "lift": 0.3175,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2657,
     "reportable": true
    },
@@ -1200,6 +1324,7 @@
     "lift": 0.3111,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2027,
     "reportable": true
    },
@@ -1215,6 +1340,7 @@
     "lift": 0.3079,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1995,
     "reportable": true
    },
@@ -1230,6 +1356,7 @@
     "lift": 0.3056,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.1776,
     "reportable": true
    },
@@ -1245,6 +1372,7 @@
     "lift": 0.3055,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2294,
     "reportable": true
    },
@@ -1260,6 +1388,7 @@
     "lift": 0.3027,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.2227,
     "reportable": true
    },
@@ -1275,6 +1404,7 @@
     "lift": 0.2987,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1991,
     "reportable": true
    },
@@ -1290,6 +1420,7 @@
     "lift": 0.2954,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1895,
     "reportable": true
    },
@@ -1305,6 +1436,7 @@
     "lift": 0.294,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.1623,
     "reportable": true
    },
@@ -1320,6 +1452,7 @@
     "lift": 0.2913,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": true,
     "exceedance": 0.1739,
     "reportable": true
    },
@@ -1335,6 +1468,7 @@
     "lift": 0.285,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1766,
     "reportable": true
    },
@@ -1350,6 +1484,7 @@
     "lift": 0.2827,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1349,
     "reportable": true
    },
@@ -1365,6 +1500,7 @@
     "lift": 0.2815,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1337,
     "reportable": true
    },
@@ -1380,6 +1516,7 @@
     "lift": 0.2778,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1792,
     "reportable": true
    },
@@ -1395,6 +1532,7 @@
     "lift": 0.2757,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.189,
     "reportable": true
    },
@@ -1410,6 +1548,7 @@
     "lift": 0.2743,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.174,
     "reportable": true
    },
@@ -1425,6 +1564,7 @@
     "lift": 0.2715,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1417,
     "reportable": true
    },
@@ -1440,6 +1580,7 @@
     "lift": 0.2686,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1658,
     "reportable": true
    },
@@ -1455,6 +1596,7 @@
     "lift": 0.2666,
     "edge_placebo": 0.097,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1451,
     "reportable": true
    },
@@ -1470,6 +1612,7 @@
     "lift": 0.2649,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1565,
     "reportable": true
    },
@@ -1485,6 +1628,7 @@
     "lift": 0.2629,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1337,
     "reportable": true
    },
@@ -1500,6 +1644,7 @@
     "lift": 0.2593,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.153,
     "reportable": true
    },
@@ -1515,6 +1660,7 @@
     "lift": 0.2581,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1103,
     "reportable": true
    },
@@ -1530,6 +1676,7 @@
     "lift": 0.2548,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1084,
     "reportable": true
    },
@@ -1545,6 +1692,7 @@
     "lift": 0.2548,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1216,
     "reportable": true
    },
@@ -1560,6 +1708,7 @@
     "lift": 0.254,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1575,
     "reportable": true
    },
@@ -1575,6 +1724,7 @@
     "lift": 0.2475,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1463,
     "reportable": true
    },
@@ -1590,6 +1740,7 @@
     "lift": 0.2464,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1015,
     "reportable": true
    },
@@ -1605,6 +1756,7 @@
     "lift": 0.2435,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1397,
     "reportable": true
    },
@@ -1620,6 +1772,7 @@
     "lift": 0.2427,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.146,
     "reportable": true
    },
@@ -1635,6 +1788,7 @@
     "lift": 0.2388,
     "edge_placebo": 0.0395,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1514,
     "reportable": true
    },
@@ -1650,6 +1804,7 @@
     "lift": 0.2384,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0936,
     "reportable": true
    },
@@ -1665,6 +1820,7 @@
     "lift": 0.2378,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1294,
     "reportable": true
    },
@@ -1680,6 +1836,7 @@
     "lift": 0.2372,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1432,
     "reportable": true
    },
@@ -1695,6 +1852,7 @@
     "lift": 0.2365,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.09,
     "reportable": true
    },
@@ -1710,6 +1868,7 @@
     "lift": 0.2357,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1348,
     "reportable": true
    },
@@ -1725,6 +1884,7 @@
     "lift": 0.2324,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1491,
     "reportable": true
    },
@@ -1740,6 +1900,7 @@
     "lift": 0.2302,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1397,
     "reportable": true
    },
@@ -1755,6 +1916,7 @@
     "lift": 0.2279,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1258,
     "reportable": true
    },
@@ -1770,6 +1932,7 @@
     "lift": 0.2255,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.136,
     "reportable": true
    },
@@ -1785,6 +1948,7 @@
     "lift": 0.2247,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.08,
     "reportable": true
    },
@@ -1800,6 +1964,7 @@
     "lift": 0.2199,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0721,
     "reportable": true
    },
@@ -1815,6 +1980,7 @@
     "lift": 0.2192,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1245,
     "reportable": true
    },
@@ -1830,6 +1996,7 @@
     "lift": 0.2185,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1101,
     "reportable": true
    },
@@ -1845,6 +2012,7 @@
     "lift": 0.2185,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1101,
     "reportable": true
    },
@@ -1860,6 +2028,7 @@
     "lift": 0.2156,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1089,
     "reportable": true
    },
@@ -1875,6 +2044,7 @@
     "lift": 0.2111,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1249,
     "reportable": true
    },
@@ -1890,6 +2060,7 @@
     "lift": 0.2086,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.114,
     "reportable": true
    },
@@ -1905,6 +2076,7 @@
     "lift": 0.2073,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1073,
     "reportable": true
    },
@@ -1920,6 +2092,7 @@
     "lift": 0.2071,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1146,
     "reportable": true
    },
@@ -1935,6 +2108,7 @@
     "lift": 0.2061,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1146,
     "reportable": true
    },
@@ -1950,6 +2124,7 @@
     "lift": 0.2037,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0953,
     "reportable": true
    },
@@ -1965,6 +2140,7 @@
     "lift": 0.2026,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1101,
     "reportable": true
    },
@@ -1980,6 +2156,7 @@
     "lift": 0.2023,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0956,
     "reportable": true
    },
@@ -1995,6 +2172,7 @@
     "lift": 0.2022,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0904,
     "reportable": true
    },
@@ -2010,6 +2188,7 @@
     "lift": 0.202,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0936,
     "reportable": true
    },
@@ -2025,6 +2204,7 @@
     "lift": 0.2007,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0623,
     "reportable": true
    },
@@ -2040,6 +2220,7 @@
     "lift": 0.2006,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0623,
     "reportable": true
    },
@@ -2055,6 +2236,7 @@
     "lift": 0.1995,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0608,
     "reportable": true
    },
@@ -2070,6 +2252,7 @@
     "lift": 0.1984,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0975,
     "reportable": true
    },
@@ -2085,6 +2268,7 @@
     "lift": 0.1983,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.109,
     "reportable": true
    },
@@ -2100,6 +2284,7 @@
     "lift": 0.1967,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0534,
     "reportable": true
    },
@@ -2115,6 +2300,7 @@
     "lift": 0.1938,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0939,
     "reportable": true
    },
@@ -2130,6 +2316,7 @@
     "lift": 0.1933,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0557,
     "reportable": true
    },
@@ -2145,6 +2332,7 @@
     "lift": 0.1906,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0822,
     "reportable": true
    },
@@ -2160,6 +2348,7 @@
     "lift": 0.1885,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0975,
     "reportable": true
    },
@@ -2175,6 +2364,7 @@
     "lift": 0.1872,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0865,
     "reportable": true
    },
@@ -2190,6 +2380,7 @@
     "lift": 0.1855,
     "edge_placebo": 0.1377,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0942,
     "reportable": true
    },
@@ -2205,6 +2396,7 @@
     "lift": 0.1837,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0966,
     "reportable": true
    },
@@ -2220,6 +2412,7 @@
     "lift": 0.1821,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0737,
     "reportable": true
    },
@@ -2235,6 +2428,7 @@
     "lift": 0.1821,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0737,
     "reportable": true
    },
@@ -2250,6 +2444,7 @@
     "lift": 0.1818,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0892,
     "reportable": true
    },
@@ -2265,6 +2460,7 @@
     "lift": 0.1788,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0386,
     "reportable": true
    },
@@ -2280,6 +2476,7 @@
     "lift": 0.1783,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0879,
     "reportable": true
    },
@@ -2295,6 +2492,7 @@
     "lift": 0.1768,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0771,
     "reportable": true
    },
@@ -2310,6 +2508,7 @@
     "lift": 0.1749,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0291,
     "reportable": true
    },
@@ -2325,6 +2524,7 @@
     "lift": 0.1743,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0659,
     "reportable": true
    },
@@ -2340,6 +2540,7 @@
     "lift": 0.1697,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0789,
     "reportable": true
    },
@@ -2355,6 +2556,7 @@
     "lift": 0.169,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.062,
     "reportable": true
    },
@@ -2370,6 +2572,7 @@
     "lift": 0.1687,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0689,
     "reportable": true
    },
@@ -2385,6 +2588,7 @@
     "lift": 0.1678,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0515,
     "reportable": true
    },
@@ -2400,6 +2604,7 @@
     "lift": 0.1674,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0845,
     "reportable": true
    },
@@ -2415,6 +2620,7 @@
     "lift": 0.1672,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0194,
     "reportable": true
    },
@@ -2430,6 +2636,7 @@
     "lift": 0.1626,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0731,
     "reportable": true
    },
@@ -2445,6 +2652,7 @@
     "lift": 0.1612,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0528,
     "reportable": true
    },
@@ -2460,6 +2668,7 @@
     "lift": 0.1588,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0515,
     "reportable": true
    },
@@ -2475,6 +2684,7 @@
     "lift": 0.1579,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0583,
     "reportable": true
    },
@@ -2490,6 +2700,7 @@
     "lift": 0.1579,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0178,
     "reportable": true
    },
@@ -2505,6 +2716,7 @@
     "lift": 0.1578,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1249,
     "reportable": true
    },
@@ -2520,6 +2732,7 @@
     "lift": 0.1577,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0489,
     "reportable": true
    },
@@ -2535,6 +2748,7 @@
     "lift": 0.1574,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0558,
     "reportable": true
    },
@@ -2550,6 +2764,7 @@
     "lift": 0.157,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0667,
     "reportable": true
    },
@@ -2565,6 +2780,7 @@
     "lift": 0.1568,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0509,
     "reportable": true
    },
@@ -2580,6 +2796,7 @@
     "lift": 0.1568,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0108,
     "reportable": true
    },
@@ -2595,6 +2812,7 @@
     "lift": 0.1523,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0439,
     "reportable": true
    },
@@ -2610,6 +2828,7 @@
     "lift": 0.152,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0509,
     "reportable": true
    },
@@ -2625,6 +2844,7 @@
     "lift": 0.1509,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0326,
     "reportable": true
    },
@@ -2640,6 +2860,7 @@
     "lift": 0.1508,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0112,
     "reportable": true
    },
@@ -2655,6 +2876,7 @@
     "lift": 0.1497,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0433,
     "reportable": true
    },
@@ -2670,6 +2892,7 @@
     "lift": 0.1483,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0628,
     "reportable": true
    },
@@ -2685,6 +2908,7 @@
     "lift": 0.147,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0402,
     "reportable": true
    },
@@ -2700,6 +2924,7 @@
     "lift": 0.1447,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0388,
     "reportable": true
    },
@@ -2715,6 +2940,7 @@
     "lift": 0.1441,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0555,
     "reportable": true
    },
@@ -2730,6 +2956,7 @@
     "lift": 0.1432,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.038,
     "reportable": true
    },
@@ -2745,6 +2972,7 @@
     "lift": 0.1423,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0402,
     "reportable": true
    },
@@ -2760,6 +2988,7 @@
     "lift": 0.1398,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0031,
     "reportable": false
    },
@@ -2775,6 +3004,7 @@
     "lift": 0.1386,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0211,
     "reportable": true
    },
@@ -2790,6 +3020,7 @@
     "lift": 0.1385,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0356,
     "reportable": true
    },
@@ -2805,6 +3036,7 @@
     "lift": 0.1365,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0435,
     "reportable": true
    },
@@ -2820,6 +3052,7 @@
     "lift": 0.1351,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.094,
     "reportable": true
    },
@@ -2835,6 +3068,7 @@
     "lift": 0.1337,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0141,
     "reportable": false
    },
@@ -2850,6 +3084,7 @@
     "lift": 0.1317,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0268,
     "reportable": true
    },
@@ -2865,6 +3100,7 @@
     "lift": 0.1311,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0708,
     "reportable": true
    },
@@ -2880,6 +3116,7 @@
     "lift": 0.1307,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0171,
     "reportable": false
    },
@@ -2895,6 +3132,7 @@
     "lift": 0.1305,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0434,
     "reportable": true
    },
@@ -2910,6 +3148,7 @@
     "lift": 0.1301,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0492,
     "reportable": true
    },
@@ -2925,6 +3164,7 @@
     "lift": 0.1291,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0364,
     "reportable": true
    },
@@ -2940,6 +3180,7 @@
     "lift": 0.1288,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0176,
     "reportable": false
    },
@@ -2955,6 +3196,7 @@
     "lift": 0.1256,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0173,
     "reportable": false
    },
@@ -2970,6 +3212,7 @@
     "lift": 0.1235,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.025,
     "reportable": true
    },
@@ -2985,6 +3228,7 @@
     "lift": 0.1228,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0335,
     "reportable": true
    },
@@ -3000,6 +3244,7 @@
     "lift": 0.1203,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0204,
     "reportable": false
    },
@@ -3015,6 +3260,7 @@
     "lift": 0.1201,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.02,
     "reportable": true
    },
@@ -3030,6 +3276,7 @@
     "lift": 0.1184,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0102,
     "reportable": true
    },
@@ -3045,6 +3292,7 @@
     "lift": 0.1174,
     "edge_placebo": 0.2026,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0101,
     "reportable": false
    },
@@ -3060,6 +3308,7 @@
     "lift": 0.1169,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0144,
     "reportable": true
    },
@@ -3075,6 +3324,7 @@
     "lift": 0.114,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0469,
     "reportable": true
    },
@@ -3090,6 +3340,7 @@
     "lift": 0.1119,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.016,
     "reportable": false
    },
@@ -3105,6 +3356,7 @@
     "lift": 0.1112,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0291,
     "reportable": true
    },
@@ -3120,6 +3372,7 @@
     "lift": 0.1108,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0204,
     "reportable": false
    },
@@ -3135,6 +3388,7 @@
     "lift": 0.1086,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0127,
     "reportable": true
    },
@@ -3150,6 +3404,7 @@
     "lift": 0.1084,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0173,
     "reportable": false
    },
@@ -3165,6 +3420,7 @@
     "lift": 0.1075,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0065,
     "reportable": false
    },
@@ -3180,6 +3436,7 @@
     "lift": 0.107,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0175,
     "reportable": true
    },
@@ -3195,6 +3452,7 @@
     "lift": 0.1067,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0237,
     "reportable": true
    },
@@ -3210,6 +3468,7 @@
     "lift": 0.106,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0161,
     "reportable": true
    },
@@ -3225,6 +3484,7 @@
     "lift": 0.1059,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0025,
     "reportable": false
    },
@@ -3240,6 +3500,7 @@
     "lift": 0.104,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0351,
     "reportable": true
    },
@@ -3255,6 +3516,7 @@
     "lift": 0.1037,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0058,
     "reportable": false
    },
@@ -3270,6 +3532,7 @@
     "lift": 0.1037,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0042,
     "reportable": false
    },
@@ -3285,6 +3548,7 @@
     "lift": 0.1037,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0359,
     "reportable": false
    },
@@ -3300,6 +3564,7 @@
     "lift": 0.1021,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0346,
     "reportable": false
    },
@@ -3315,6 +3580,7 @@
     "lift": 0.1004,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0085,
     "reportable": true
    },
@@ -3330,6 +3596,7 @@
     "lift": 0.0994,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0098,
     "reportable": true
    },
@@ -3345,6 +3612,7 @@
     "lift": 0.0994,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0472,
     "reportable": false
    },
@@ -3360,6 +3628,7 @@
     "lift": 0.0987,
     "edge_placebo": 0.3693,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.024,
     "reportable": false
    },
@@ -3375,6 +3644,7 @@
     "lift": 0.0978,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.005,
     "reportable": false
    },
@@ -3390,6 +3660,7 @@
     "lift": 0.0978,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0469,
     "reportable": true
    },
@@ -3405,6 +3676,7 @@
     "lift": 0.0954,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0051,
     "reportable": false
    },
@@ -3420,6 +3692,7 @@
     "lift": 0.0942,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0126,
     "reportable": false
    },
@@ -3435,6 +3708,7 @@
     "lift": 0.0938,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.1175,
     "reportable": true
    },
@@ -3450,6 +3724,7 @@
     "lift": 0.0884,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0129,
     "reportable": false
    },
@@ -3465,6 +3740,7 @@
     "lift": 0.0876,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0067,
     "reportable": false
    },
@@ -3480,6 +3756,7 @@
     "lift": 0.0866,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0035,
     "reportable": false
    },
@@ -3495,6 +3772,7 @@
     "lift": 0.0856,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0608,
     "reportable": false
    },
@@ -3510,6 +3788,7 @@
     "lift": 0.0846,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0223,
     "reportable": false
    },
@@ -3525,6 +3804,7 @@
     "lift": 0.0846,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0141,
     "reportable": false
    },
@@ -3540,6 +3820,7 @@
     "lift": 0.0832,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0541,
     "reportable": false
    },
@@ -3555,6 +3836,7 @@
     "lift": 0.0819,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0655,
     "reportable": false
    },
@@ -3570,6 +3852,7 @@
     "lift": 0.0814,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.027,
     "reportable": false
    },
@@ -3585,6 +3868,7 @@
     "lift": 0.0806,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0672,
     "reportable": false
    },
@@ -3600,6 +3884,7 @@
     "lift": 0.0798,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0286,
     "reportable": false
    },
@@ -3615,6 +3900,7 @@
     "lift": 0.0786,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0023,
     "reportable": false
    },
@@ -3630,6 +3916,7 @@
     "lift": 0.0758,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0003,
     "reportable": false
    },
@@ -3645,6 +3932,7 @@
     "lift": 0.0748,
     "edge_placebo": 0.2929,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0114,
     "reportable": false
    },
@@ -3660,6 +3948,7 @@
     "lift": 0.0741,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0737,
     "reportable": false
    },
@@ -3675,6 +3964,7 @@
     "lift": 0.0735,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0034,
     "reportable": false
    },
@@ -3690,6 +3980,7 @@
     "lift": 0.0728,
     "edge_placebo": 0.0692,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0187,
     "reportable": false
    },
@@ -3705,6 +3996,7 @@
     "lift": 0.0724,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0583,
     "reportable": true
    },
@@ -3720,6 +4012,7 @@
     "lift": 0.0719,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0759,
     "reportable": false
    },
@@ -3735,6 +4028,7 @@
     "lift": 0.0717,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0367,
     "reportable": false
    },
@@ -3750,6 +4044,7 @@
     "lift": 0.0702,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0335,
     "reportable": false
    },
@@ -3765,6 +4060,7 @@
     "lift": 0.07,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0384,
     "reportable": false
    },
@@ -3780,6 +4076,7 @@
     "lift": 0.0694,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0034,
     "reportable": false
    },
@@ -3795,6 +4092,7 @@
     "lift": 0.0668,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0357,
     "reportable": false
    },
@@ -3810,6 +4108,7 @@
     "lift": 0.0668,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0416,
     "reportable": false
    },
@@ -3825,6 +4124,7 @@
     "lift": 0.0658,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0713,
     "reportable": false
    },
@@ -3840,6 +4140,7 @@
     "lift": 0.0616,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0838,
     "reportable": false
    },
@@ -3855,6 +4156,7 @@
     "lift": 0.0608,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0857,
     "reportable": false
    },
@@ -3870,6 +4172,7 @@
     "lift": 0.0608,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.087,
     "reportable": false
    },
@@ -3885,6 +4188,7 @@
     "lift": 0.06,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0442,
     "reportable": false
    },
@@ -3900,6 +4204,7 @@
     "lift": 0.0599,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0314,
     "reportable": false
    },
@@ -3915,6 +4220,7 @@
     "lift": 0.0563,
     "edge_placebo": 0.0897,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0786,
     "reportable": false
    },
@@ -3930,6 +4236,7 @@
     "lift": 0.0552,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0847,
     "reportable": false
    },
@@ -3945,6 +4252,7 @@
     "lift": 0.055,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0422,
     "reportable": false
    },
@@ -3960,6 +4268,7 @@
     "lift": 0.0547,
     "edge_placebo": null,
     "passes_familywise": true,
+    "survives_all_nulls": false,
     "exceedance": 0.0092,
     "reportable": true
    },
@@ -3975,6 +4284,7 @@
     "lift": 0.0542,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0256,
     "reportable": false
    },
@@ -3990,6 +4300,7 @@
     "lift": 0.0536,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0942,
     "reportable": false
    },
@@ -4005,6 +4316,7 @@
     "lift": 0.0532,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0671,
     "reportable": false
    },
@@ -4020,6 +4332,7 @@
     "lift": 0.0528,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0486,
     "reportable": false
    },
@@ -4035,6 +4348,7 @@
     "lift": 0.0488,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0224,
     "reportable": false
    },
@@ -4050,6 +4364,7 @@
     "lift": 0.0485,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0553,
     "reportable": false
    },
@@ -4065,6 +4380,7 @@
     "lift": 0.0476,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.038,
     "reportable": false
    },
@@ -4080,6 +4396,7 @@
     "lift": 0.0472,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0975,
     "reportable": false
    },
@@ -4095,6 +4412,7 @@
     "lift": 0.0442,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0343,
     "reportable": false
    },
@@ -4110,6 +4428,7 @@
     "lift": 0.044,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0596,
     "reportable": false
    },
@@ -4125,6 +4444,7 @@
     "lift": 0.0436,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1042,
     "reportable": false
    },
@@ -4140,6 +4460,7 @@
     "lift": 0.0435,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0459,
     "reportable": false
    },
@@ -4155,6 +4476,7 @@
     "lift": 0.0427,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0949,
     "reportable": false
    },
@@ -4170,6 +4492,7 @@
     "lift": 0.04,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1016,
     "reportable": false
    },
@@ -4185,6 +4508,7 @@
     "lift": 0.0395,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0622,
     "reportable": false
    },
@@ -4200,6 +4524,7 @@
     "lift": 0.039,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.059,
     "reportable": false
    },
@@ -4215,6 +4540,7 @@
     "lift": 0.0367,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1089,
     "reportable": false
    },
@@ -4230,6 +4556,7 @@
     "lift": 0.0365,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1113,
     "reportable": false
    },
@@ -4245,6 +4572,7 @@
     "lift": 0.0337,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1027,
     "reportable": false
    },
@@ -4260,6 +4588,7 @@
     "lift": 0.0335,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1089,
     "reportable": false
    },
@@ -4275,6 +4604,7 @@
     "lift": 0.0334,
     "edge_placebo": 0.4615,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0474,
     "reportable": false
    },
@@ -4290,6 +4620,7 @@
     "lift": 0.0321,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0532,
     "reportable": false
    },
@@ -4305,6 +4636,7 @@
     "lift": 0.0308,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0692,
     "reportable": false
    },
@@ -4320,6 +4652,7 @@
     "lift": 0.0308,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.117,
     "reportable": false
    },
@@ -4335,6 +4668,7 @@
     "lift": 0.0305,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1173,
     "reportable": false
    },
@@ -4350,6 +4684,7 @@
     "lift": 0.0305,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0459,
     "reportable": false
    },
@@ -4365,6 +4700,7 @@
     "lift": 0.0298,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0753,
     "reportable": false
    },
@@ -4380,6 +4716,7 @@
     "lift": 0.0295,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1146,
     "reportable": false
    },
@@ -4395,6 +4732,7 @@
     "lift": 0.0293,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1185,
     "reportable": false
    },
@@ -4410,6 +4748,7 @@
     "lift": 0.029,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1061,
     "reportable": false
    },
@@ -4425,6 +4764,7 @@
     "lift": 0.0262,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.12,
     "reportable": false
    },
@@ -4440,6 +4780,7 @@
     "lift": 0.0261,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1217,
     "reportable": false
    },
@@ -4455,6 +4796,7 @@
     "lift": 0.0249,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1229,
     "reportable": false
    },
@@ -4470,6 +4812,7 @@
     "lift": 0.0229,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0935,
     "reportable": false
    },
@@ -4485,6 +4828,7 @@
     "lift": 0.0213,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1265,
     "reportable": false
    },
@@ -4500,6 +4844,7 @@
     "lift": 0.0203,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1245,
     "reportable": false
    },
@@ -4515,6 +4860,7 @@
     "lift": 0.0196,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1282,
     "reportable": false
    },
@@ -4530,6 +4876,7 @@
     "lift": 0.0195,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.111,
     "reportable": false
    },
@@ -4545,6 +4892,7 @@
     "lift": 0.0194,
     "edge_placebo": 0.2598,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1083,
     "reportable": false
    },
@@ -4560,6 +4908,7 @@
     "lift": 0.0185,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1264,
     "reportable": false
    },
@@ -4575,6 +4924,7 @@
     "lift": 0.0182,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1253,
     "reportable": false
    },
@@ -4590,6 +4940,7 @@
     "lift": 0.0173,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1181,
     "reportable": false
    },
@@ -4605,6 +4956,7 @@
     "lift": 0.0166,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1304,
     "reportable": false
    },
@@ -4620,6 +4972,7 @@
     "lift": 0.0161,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1278,
     "reportable": false
    },
@@ -4635,6 +4988,7 @@
     "lift": 0.016,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1314,
     "reportable": false
    },
@@ -4650,6 +5004,7 @@
     "lift": 0.0156,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1278,
     "reportable": false
    },
@@ -4665,6 +5020,7 @@
     "lift": 0.0155,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1245,
     "reportable": false
    },
@@ -4680,6 +5036,7 @@
     "lift": 0.0153,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1325,
     "reportable": false
    },
@@ -4695,6 +5052,7 @@
     "lift": 0.0153,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0647,
     "reportable": false
    },
@@ -4710,6 +5068,7 @@
     "lift": 0.0152,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1269,
     "reportable": false
    },
@@ -4725,6 +5084,7 @@
     "lift": 0.0151,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1176,
     "reportable": false
    },
@@ -4740,6 +5100,7 @@
     "lift": 0.0143,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.128,
     "reportable": false
    },
@@ -4755,6 +5116,7 @@
     "lift": 0.0134,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1286,
     "reportable": false
    },
@@ -4770,6 +5132,7 @@
     "lift": 0.013,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1336,
     "reportable": false
    },
@@ -4785,6 +5148,7 @@
     "lift": 0.0117,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1361,
     "reportable": false
    },
@@ -4800,6 +5164,7 @@
     "lift": 0.009,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1367,
     "reportable": false
    },
@@ -4815,6 +5180,7 @@
     "lift": 0.0088,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.139,
     "reportable": false
    },
@@ -4830,6 +5196,7 @@
     "lift": 0.0085,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0706,
     "reportable": false
    },
@@ -4845,6 +5212,7 @@
     "lift": 0.0083,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1389,
     "reportable": false
    },
@@ -4860,6 +5228,7 @@
     "lift": 0.008,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1398,
     "reportable": false
    },
@@ -4875,6 +5244,7 @@
     "lift": 0.0074,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1344,
     "reportable": false
    },
@@ -4890,6 +5260,7 @@
     "lift": 0.0071,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1264,
     "reportable": false
    },
@@ -4905,6 +5276,7 @@
     "lift": 0.007,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1379,
     "reportable": false
    },
@@ -4920,6 +5292,7 @@
     "lift": 0.0069,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.14,
     "reportable": false
    },
@@ -4935,6 +5308,7 @@
     "lift": 0.0069,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.14,
     "reportable": false
    },
@@ -4950,6 +5324,7 @@
     "lift": 0.0061,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1417,
     "reportable": false
    },
@@ -4965,6 +5340,7 @@
     "lift": 0.0059,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1419,
     "reportable": false
    },
@@ -4980,6 +5356,7 @@
     "lift": 0.0052,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0653,
     "reportable": false
    },
@@ -4995,6 +5372,7 @@
     "lift": 0.0048,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1416,
     "reportable": false
    },
@@ -5010,6 +5388,7 @@
     "lift": 0.0044,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1434,
     "reportable": false
    },
@@ -5025,6 +5404,7 @@
     "lift": 0.0042,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.142,
     "reportable": false
    },
@@ -5040,6 +5420,7 @@
     "lift": 0.0033,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1051,
     "reportable": false
    },
@@ -5055,6 +5436,7 @@
     "lift": 0.0029,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1449,
     "reportable": false
    },
@@ -5070,6 +5452,7 @@
     "lift": 0.0026,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1452,
     "reportable": false
    },
@@ -5085,6 +5468,7 @@
     "lift": 0.0026,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1452,
     "reportable": false
    },
@@ -5100,6 +5484,7 @@
     "lift": 0.0025,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1442,
     "reportable": false
    },
@@ -5115,6 +5500,7 @@
     "lift": 0.0024,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.106,
     "reportable": false
    },
@@ -5130,6 +5516,7 @@
     "lift": 0.0024,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1409,
     "reportable": false
    },
@@ -5145,6 +5532,7 @@
     "lift": 0.0022,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1038,
     "reportable": false
    },
@@ -5160,6 +5548,7 @@
     "lift": 0.0022,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1456,
     "reportable": false
    },
@@ -5175,6 +5564,7 @@
     "lift": 0.0019,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1459,
     "reportable": false
    },
@@ -5190,6 +5580,7 @@
     "lift": 0.0016,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1068,
     "reportable": false
    },
@@ -5205,6 +5596,7 @@
     "lift": 0.0014,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1061,
     "reportable": false
    },
@@ -5220,6 +5612,7 @@
     "lift": 0.001,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1051,
     "reportable": false
    },
@@ -5235,6 +5628,7 @@
     "lift": 0.0009,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1074,
     "reportable": false
    },
@@ -5250,6 +5644,7 @@
     "lift": 0.0008,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1074,
     "reportable": false
    },
@@ -5265,6 +5660,7 @@
     "lift": 0.0007,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1074,
     "reportable": false
    },
@@ -5280,6 +5676,7 @@
     "lift": 0.0002,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1074,
     "reportable": false
    },
@@ -5295,6 +5692,7 @@
     "lift": 0.0001,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1074,
     "reportable": false
    },
@@ -5310,6 +5708,7 @@
     "lift": 0.0001,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.145,
     "reportable": false
    },
@@ -5325,6 +5724,7 @@
     "lift": 0.0,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1084,
     "reportable": false
    },
@@ -5340,6 +5740,7 @@
     "lift": 0.0,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1084,
     "reportable": false
    },
@@ -5355,6 +5756,7 @@
     "lift": 0.0,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1084,
     "reportable": false
    },
@@ -5370,6 +5772,7 @@
     "lift": 0.0,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1478,
     "reportable": false
    },
@@ -5385,6 +5788,7 @@
     "lift": 0.0,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1478,
     "reportable": false
    },
@@ -5400,6 +5804,7 @@
     "lift": 0.0,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1437,
     "reportable": false
    },
@@ -5415,6 +5820,7 @@
     "lift": 0.0,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1478,
     "reportable": false
    },
@@ -5430,6 +5836,7 @@
     "lift": 0.0,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1478,
     "reportable": false
    },
@@ -5445,6 +5852,7 @@
     "lift": 0.0,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1478,
     "reportable": false
    },
@@ -5460,6 +5868,7 @@
     "lift": 0.0,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1478,
     "reportable": false
    },
@@ -5475,6 +5884,7 @@
     "lift": 0.0,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1478,
     "reportable": false
    },
@@ -5490,6 +5900,7 @@
     "lift": -0.0001,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1084,
     "reportable": false
    },
@@ -5505,6 +5916,7 @@
     "lift": -0.0002,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1075,
     "reportable": false
    },
@@ -5520,6 +5932,7 @@
     "lift": -0.0002,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1464,
     "reportable": false
    },
@@ -5535,6 +5948,7 @@
     "lift": -0.0003,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1464,
     "reportable": false
    },
@@ -5550,6 +5964,7 @@
     "lift": -0.0003,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1452,
     "reportable": false
    },
@@ -5565,6 +5980,7 @@
     "lift": -0.0004,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1478,
     "reportable": false
    },
@@ -5580,6 +5996,7 @@
     "lift": -0.0004,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1478,
     "reportable": false
    },
@@ -5595,6 +6012,7 @@
     "lift": -0.0006,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1063,
     "reportable": false
    },
@@ -5610,6 +6028,7 @@
     "lift": -0.0006,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1084,
     "reportable": false
    },
@@ -5625,6 +6044,7 @@
     "lift": -0.0006,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1478,
     "reportable": false
    },
@@ -5640,6 +6060,7 @@
     "lift": -0.0009,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1478,
     "reportable": false
    },
@@ -5655,6 +6076,7 @@
     "lift": -0.001,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1074,
     "reportable": false
    },
@@ -5670,6 +6092,7 @@
     "lift": -0.001,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1459,
     "reportable": false
    },
@@ -5685,6 +6108,7 @@
     "lift": -0.0011,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1074,
     "reportable": false
    },
@@ -5700,6 +6124,7 @@
     "lift": -0.0011,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1379,
     "reportable": false
    },
@@ -5715,6 +6140,7 @@
     "lift": -0.0012,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1084,
     "reportable": false
    },
@@ -5730,6 +6156,7 @@
     "lift": -0.0013,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1084,
     "reportable": false
    },
@@ -5745,6 +6172,7 @@
     "lift": -0.0016,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1464,
     "reportable": false
    },
@@ -5760,6 +6188,7 @@
     "lift": -0.0018,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1084,
     "reportable": false
    },
@@ -5775,6 +6204,7 @@
     "lift": -0.0018,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1478,
     "reportable": false
    },
@@ -5790,6 +6220,7 @@
     "lift": -0.0019,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1478,
     "reportable": false
    },
@@ -5805,6 +6236,7 @@
     "lift": -0.0019,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.0979,
     "reportable": false
    },
@@ -5820,6 +6252,7 @@
     "lift": -0.0021,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.145,
     "reportable": false
    },
@@ -5835,6 +6268,7 @@
     "lift": -0.0022,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1071,
     "reportable": false
    },
@@ -5850,6 +6284,7 @@
     "lift": -0.0029,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1478,
     "reportable": false
    },
@@ -5865,6 +6300,7 @@
     "lift": -0.006,
     "edge_placebo": null,
     "passes_familywise": false,
+    "survives_all_nulls": false,
     "exceedance": -0.1452,
     "reportable": false
    }

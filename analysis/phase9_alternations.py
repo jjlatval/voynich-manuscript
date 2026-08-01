@@ -81,6 +81,83 @@ def score_rules(types, freqs, edge, affs):
     return out
 
 
+def slot_grammar_lexicon(types, freqs, rng):
+    """Null preserving POSITIONAL structure: sample a lexicon of the same size and
+    length profile from a slot grammar fitted to the real types. Realistic prefixes
+    and suffixes, but no PAIRED alternations."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from phase6_models import PositionalSlotGrammar
+    g = PositionalSlotGrammar("types").fit((tuple(t), 1) for t in types)
+    alpha = [c for c in g.alphabet if c != "#"]
+    wl = Counter(len(t) for t in types)
+    k = list(wl)
+    pr = np.array([wl[i] for i in k], float)
+    pr /= pr.sum()
+    out, seen = [], set()
+    guard = 0
+    while len(out) < len(types) and guard < 40 * len(types):
+        guard += 1
+        L = int(rng.choice(k, p=pr))
+        syms = []
+        for i in range(L):
+            cf, cp, cv = g._contexts(tuple(syms + ["x"] * (L - i)), i)
+            l1, l2, l3, l4, l5 = g.LAMBDAS
+            ps = []
+            for sym in alpha:
+                q = l5 / g.V + l4 * g.uni.get(sym, 0) / g.uniN
+                if g.prevN.get(cv):
+                    q += l3 * g.prevc.get((cv, sym), 0) / g.prevN[cv]
+                if g.pairN.get(cp):
+                    q += l2 * g.pair.get((cp, sym), 0) / g.pairN[cp]
+                if g.fullN.get(cf):
+                    q += l1 * g.full.get((cf, sym), 0) / g.fullN[cf]
+                ps.append(q)
+            ps = np.array(ps)
+            ps /= ps.sum()
+            syms.append(alpha[rng.choice(len(alpha), p=ps)])
+        w = "".join(syms)
+        if w not in seen:
+            seen.add(w)
+            out.append(w)
+    return out
+
+
+def bigram_lexicon(types, rng):
+    """Null preserving character-transition statistics only (memoryless bigram)."""
+    bi, start = Counter(), Counter()
+    for t in types:
+        start[t[0]] += 1
+        for a, b in zip(t, t[1:]):
+            bi[(a, b)] += 1
+    ctx = Counter()
+    for (a, _), c in bi.items():
+        ctx[a] += c
+    alpha = sorted({c for t in types for c in t})
+    wl = Counter(len(t) for t in types)
+    k = list(wl)
+    pr = np.array([wl[i] for i in k], float)
+    pr /= pr.sum()
+    sk = list(start)
+    sp = np.array([start[c] for c in sk], float)
+    sp /= sp.sum()
+    out, seen = [], set()
+    guard = 0
+    while len(out) < len(types) and guard < 40 * len(types):
+        guard += 1
+        L = int(rng.choice(k, p=pr))
+        w = [sk[rng.choice(len(sk), p=sp)]]
+        for _ in range(L - 1):
+            prev = w[-1]
+            ps = np.array([bi.get((prev, c), 0) + 1e-9 for c in alpha])
+            ps /= ps.sum()
+            w.append(alpha[rng.choice(len(alpha), p=ps)])
+        v = "".join(w)
+        if v not in seen:
+            seen.add(v)
+            out.append(v)
+    return out
+
+
 def type_shuffle(tokens, seed=SEED):
     r = random.Random(seed)
     perm, out = {}, []
@@ -91,6 +168,61 @@ def type_shuffle(tokens, seed=SEED):
             perm[w] = "".join(ch)
         out.append(perm[w])
     return out
+
+
+def analyse_multi_null(tokens, label, n_null=20):
+    """§14.7: score the same rules against progressively stronger nulls.
+
+    shuffle       anagram of each type — destroys ALL positional structure
+    slot_grammar  positional slot grammar — realistic affixes, no paired alternations
+    bigram        memoryless character bigram — transition density only
+    swap          stem/affix recombination — the strongest available null
+
+    A rule is reported only if it exceeds EVERY null's max-T threshold. The
+    single-null count is not reported as the headline: the shuffle null is too weak
+    because it destroys the very affix structure the rules operate on.
+    """
+    freqs = Counter(tokens)
+    types = list(freqs)
+    rng = np.random.default_rng(SEED)
+    survivors = None
+    per_null = {}
+    for null_name in ("shuffle", "slot_grammar", "bigram", "swap"):
+        passing = set()
+        info = {}
+        for edge in ("prefix", "suffix"):
+            affs = affixes(types, edge)
+            real = score_rules(types, freqs, edge, affs)
+            maxes, runs = [], []
+            for rep in range(n_null):
+                if null_name == "shuffle":
+                    lex = list(Counter(type_shuffle(tokens, seed=SEED + 977 * (rep + 1))))
+                elif null_name == "slot_grammar":
+                    lex = slot_grammar_lexicon(types, freqs, np.random.default_rng(SEED + rep))
+                elif null_name == "bigram":
+                    lex = bigram_lexicon(types, np.random.default_rng(SEED + rep))
+                else:
+                    r = random.Random(SEED + rep)
+                    stems = [t[1:] for t in types if len(t) > 1]
+                    heads = [t[0] for t in types]
+                    r.shuffle(stems)
+                    lex = list({h + st for h, st in zip(heads, stems)})
+                lf = Counter({w: 1 for w in lex})
+                nr = score_rules(lex, lf, edge, affs)
+                runs.append(nr)
+                maxes.append(max((v["attested"] for v in nr.values()), default=0.0))
+            thr = float(np.percentile(maxes, 95)) if maxes else 0.0
+            info[edge] = {"threshold": round(thr, 4)}
+            for kk, v in real.items():
+                vals = [r[kk]["attested"] for r in runs if kk in r]
+                base = float(np.mean(vals)) if vals else 0.0
+                v.setdefault("nulls", {})[null_name] = round(base, 4)
+                if v["attested"] > thr:
+                    passing.add(kk)
+        per_null[null_name] = {"thresholds": info, "n_passing": len(passing)}
+        survivors = passing if survivors is None else (survivors & passing)
+    per_null["_survive_all_nulls"] = len(survivors)
+    return per_null, survivors
 
 
 def analyse(tokens, label, n_null=20):
@@ -263,6 +395,11 @@ def main():
         return
 
     v = analyse(zl, "voynich_dev")
+    # §14.7: the shuffle null alone is too weak; require survival against all nulls
+    multi, survivors = analyse_multi_null(zl, "voynich_dev")
+    out["multi_null"] = multi
+    for d in v["all_rules"]:
+        d["survives_all_nulls"] = bool((d["edge"], d["from"], d["to"]) in survivors)
     margin = out["validation_gate"]["sim_noalt_max_exceedance"]
     for d in v["all_rules"]:
         thr = v["familywise_threshold"][d["edge"]]
@@ -271,17 +408,16 @@ def main():
     v["reporting_margin"] = margin
     v["n_reportable"] = sum(1 for d in v["all_rules"] if d["reportable"])
     out["voynich"] = v
-    print(f"\\nVOYNICH: {v['n_types']} types, {v['n_rules_screened']} rules screened, "
+    print(f"\nVOYNICH: {v['n_types']} types, {v['n_rules_screened']} rules screened, "
           f"familywise thresholds {v['familywise_threshold']}")
     print("top productive alternations (attested share | shuffle null | lift | support):")
     for d in sorted(v["all_rules"], key=lambda x: -x["exceedance"])[:14]:
-        flag = "*" if d.get("reportable") else " "
+        flag = "*" if d.get("survives_all_nulls") else " "
         pl = f" placebo {d['edge_placebo']}" if d.get("edge_placebo") is not None else ""
         print(f" {flag} {d['edge'][:3]} {d['from']:>3s} -> {d['to']:<3s} "
               f"{d['attested']:.3f} | {d['null_shuffle']:.3f} | "
               f"{d['lift']:+.3f} | n={d['support']}{pl}")
-    n_pass = sum(1 for d in v["all_rules"] if d["passes_familywise"])
-    print(f"\\n{n_pass} of {len(v['all_rules'])} rules pass the familywise threshold")
+
 
     # §3.6 replication on IT
     from corpus import load_dev_clean_text as ldc
@@ -292,6 +428,11 @@ def main():
     zl_top = {(d["edge"], d["from"], d["to"]) for d in v["top_rules"][:14]}
     it_top = {(d["edge"], d["from"], d["to"]) for d in vi["top_rules"][:14]}
     out["IT_replication"]["overlap_with_ZL_top14"] = len(zl_top & it_top)
+    print("\nnull-strength ladder (rules passing each null's max-T threshold):")
+    for k in ("shuffle", "slot_grammar", "bigram", "swap"):
+        print(f"  {k:14s} {multi[k]['n_passing']:4d} / {len(v['all_rules'])}")
+    print(f"  SURVIVE ALL FOUR: {multi['_survive_all_nulls']} — the headline number "
+          f"(* marks them above)")
     print(f"IT replication: {len(zl_top & it_top)}/14 of ZL's top rules also in "
           f"IT's top 14")
 

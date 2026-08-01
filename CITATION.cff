@@ -1,0 +1,71 @@
+cff-version: 1.2.0
+message: >-
+  If you use this repository, please cite it as below. Please also cite the
+  underlying transliteration separately: it is the work of Rene Zandbergen and
+  Gabriel Landini and is not covered by this repository's license. See README
+  section 7 and https://www.voynich.nu/.
+title: >-
+  Beinecke MS 408: a pre-registered computational study of the Voynich
+  manuscript text
+type: software
+authors:
+  - family-names: Latvala
+    given-names: Joni
+    # orcid: add here if/when one is available; deliberately omitted rather than guessed
+abstract: >-
+  A pre-registered, held-out-validated statistical study of the text of Beinecke
+  MS 408 (the Voynich manuscript), based on the Zandbergen-Landini ZL3b
+  transliteration and replicated on the Takahashi (IT) and Claston (GC/v101)
+  transliterations. The study makes no decipherment claim and proposes no
+  reading. Its principal results are: (1) the manuscript's anomalously low
+  second-order character entropy is an artifact of EVA-granularity tokenization,
+  with the Voynichese and Latin h2 curves crossing at a learned vocabulary of
+  V = 58; (2) at its description-length optimum Voynichese shows a joint
+  signature - interior MDL minimum, ~2.5-symbol words, 21 percent type/token
+  ratio - that no control in the battery reproduces, including deterministic,
+  homophonic and null-inserting verbose ciphers and two shuffle nulls; (3) every
+  registered generative model fails the frozen posterior-predictive battery on
+  every core statistic, so held-out likelihood and generative adequacy come apart
+  sharply on this corpus; (4) a large inventory of productive word-edge
+  alternations is recovered by an attestation-based discovery screen and
+  replicates across transliterations. Methodologically the project is governed by
+  an append-only pre-registration protocol, a checksummed frozen validator
+  battery, a stratified sheet-level hold-out that remains sealed at 0 of 8
+  budgeted evaluations, and a binding rule that no directional test may be
+  registered until it has been validated against a simulation of its own
+  alternative - a rule that has killed six of the project's own instruments.
+keywords:
+  - Voynich manuscript
+  - Beinecke MS 408
+  - historical cryptography
+  - computational philology
+  - quantitative linguistics
+  - pre-registration
+  - reproducible research
+  - tokenization
+  - minimum description length
+  - conditional entropy
+  - held-out validation
+  - undeciphered writing systems
+license: MIT
+repository-code: 'https://github.com/jjlatval/voynich-manuscript'
+url: 'https://github.com/jjlatval/voynich-manuscript'
+commit: fa08e50964bba18da2f5681ed18fe5d191a3dc56
+date-released: '2026-08-01'
+references:
+  - type: data
+    title: >-
+      ZL3b-n: the Zandbergen-Landini transliteration of the Voynich manuscript,
+      version 3b, IVTFF 2.0, basic EVA alphabet
+    authors:
+      - family-names: Zandbergen
+        given-names: Rene
+      - family-names: Landini
+        given-names: Gabriel
+    date-released: '2025-05-13'
+    url: 'https://www.voynich.nu/data/'
+    notes: >-
+      Primary data for this study, together with the IT (Takahashi) and GC
+      (Claston v101) transliterations from the same source. Freely available for
+      research; cite Zandbergen, Landini and the EVMT project. Not covered by
+      this repository's MIT license.
