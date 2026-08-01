@@ -97,9 +97,81 @@ farthest: astronomical|biological. Full matrix in `battery_dev.json`.
 4. Vault coverage gaps acknowledged in §7.9 (no H5, three sections dev-only).
 5. All character-level statistics are EVA-alphabet-dependent (pre-registered caveat).
 
-## Next session (Phase 1/2 continuation)
+---
 
-- Pull IT and GC transliterations from voynich.nu; parity goldens across
-  transliterations (conclusions that flip = transcription artifacts).
-- Replicate Zandbergen's exact entropy pipeline (closes §7.10).
-- Register per-hypothesis priors table (§7.5) before any Phase 4 scoring.
+# Phase 1 addendum — corpus triangulation (2026-08-01, second session)
+
+## 1. The h2 = 1.836 gap is closed (§7.10 resolved)
+
+Zandbergen's convention, recovered from voynich.nu/extra/sol_ent.html: all registers
+and all words (with `?` and `@nnn;` *characters* stripped, not whole words dropped),
+within-word pairs, spaces uncounted, and "conditional entropy" defined as
+H(pairs) − H(all-character unigrams) — not the bigram-prefix-marginal conditional our
+h2 uses. Under his convention, our ZL3b full corpus gives **h1 = 3.8654 /
+conditional = 1.8425** vs his published **3.862 / 1.836** (Δ ≤ 0.007 bits; residual
+consistent with his older ZL file: 188,862 vs our 193,118 characters). The
+convention is now a battery statistic and dev golden (`zandbergen_conditional`,
+dev = 1.8525).
+
+## 2. Three-transliteration triangulation (dev scope)
+
+| Statistic | ZL (EVA) | IT (EVA, Takahashi) | GC (v101, Claston) |
+|---|---|---|---|
+| Folio sides present | 227 | 225 (no f116v, fRos) | 226 (no f116v) |
+| Tokens, all (full corpus) | 39,001 | 37,919 | 40,700 |
+| Alphabet size (dev clean text) | 24 | 21 | **69** |
+| h1 within-word | 3.864 | 3.864 | 4.156 |
+| h2 within-word | 2.045 | 2.084 | **2.606** |
+| Zandbergen conditional | 1.853 | 1.880 | 2.362 |
+| Word length mean / mode | 4.96 / 5 | 5.07 / 5 | **3.88 / 4** |
+| Zipf slope r1–1000 | −1.032 | −1.014 | −0.994 |
+| Line mean length init/med/final | 5.42/4.93/4.72 | 5.51/5.05/4.72 | 4.29/3.82/3.87 |
+| Paragraph-initial gallows | 82.5% | 81.7% | n/a (v101 glyph names) |
+| A/B JSD (equalized) / self-floor | 0.480 / 0.286 | 0.493 / 0.306 | 0.499 / 0.331 |
+| Scribe h2 ordering | 2 < 3 < 5 < 1 < 4 | 2 < 3 < 5 < 1 < 4 | 2 < 5 < 3 < 1 < 4 |
+
+Note: IT's full-corpus token count (37,919) matches Reddy & Knight 2011's published
+count *exactly*, confirming their corpus was Takahashi's.
+
+**Conclusions robust across transliterations (manuscript facts, not transcription
+artifacts):** every word-level invariant — Zipf slope, word-length shape,
+line-position effects, paragraph gallows, the A/B lexical split (far above its noise
+floor in all three), and the scribe structure (hand 2 minimal-entropy, hand 4
+maximal, in all three; hands 2/3 lexical convergence in both EVA files).
+
+**Alphabet-dependent, as pre-registered:** all character-level entropies. GC's
+69-symbol alphabet — which composes glyph groups EVA decomposes (v101 `m` = EVA
+`iin`) — raises h2 from 2.05 to 2.61, closing roughly half the gap to Latin (~3.2)
+while shortening words (mean 3.88, mode 4). Direction and size are exactly what the
+verbose-cipher family (H2/H3) predicts, and this is the motivating observation for
+Phase 3's learned tokenization: *the alphabet is the experiment.*
+
+## 3. Priors registered (HYPOTHESES.md §8)
+
+17 hypotheses registered with explicit priors before any Phase 4 scoring: H5
+structured-meaninglessness family at 0.35 (T&S self-citation 0.20 as the strong
+null), H2 verbose-cipher family at 0.25 across 8 language variants, H3 Latin
+abbreviation 0.12, H6 meaningful/filler mixture 0.10, H4 constructed language 0.08,
+H0 honesty reserve 0.095, H1 monoalphabetic 0.005 (pipeline test).
+
+## 4. Verification
+
+- **Blind recomputation (IT):** an independent agent, barred from `analysis/` and
+  `results/`, re-derived every dev-scope IT statistic from the raw TSVs: h1
+  3.864405, h2 2.084120, word length 5.070755/mode 5, Zipf −1.013641, gallows
+  0.817323 (519/635), missing folios {f116v, fRos} — all match the triangulation
+  exactly. (Its one deviating value, `zandbergen_conditional`, is a documented
+  formula misread in the agent's own method notes — it subtracted both marginals.)
+- **Blind recomputation (GC):** full agreement to 4+ decimals on all v101 numbers:
+  h1 4.155789, h2 2.606046, alphabet 69, word length 3.879349/mode 4, Zipf
+  −0.993586, A/B JSD 0.498802 (A=9,331 vs B=20,278 subsampled). Full-corpus type
+  counts (IT 8,151; GC 9,876) supplement the dev-scope table above.
+- **Priors review:** an adversarial Bayesian-methods critic found the §8 decision
+  procedure under-specified in 4 critical ways (Λ undefined in unit/kind; correction
+  mechanics absent; H0 unscoreable yet mass-bearing; H5-oth unfalsifiably broad)
+  plus 8 further issues. All adopted as the §8.0 amendment **before any scoring**:
+  Λ is now a defined total log₁₀ likelihood-ratio with CI + effect-size
+  requirements, threshold 2 + log₁₀K, three named outcomes, implementation-required
+  scoring (incl. the H5-ts approximation registration), family disjointness fixes,
+  an H2-nonrom row, explicit exclusions, daggered double-counting priors with a
+  mandatory uniform-prior sensitivity report, and commit-time prior freezing.

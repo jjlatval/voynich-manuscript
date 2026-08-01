@@ -87,6 +87,7 @@
  "h2_with_space": 2.1019,
  "h2_stream_nospace": 2.271,
  "h3_stream_nospace": 2.0135,
+ "zandbergen_conditional": 1.8525,
  "word_length_mean": 4.9636,
  "word_length_mode": 5,
  "line_mean_len": {

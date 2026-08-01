@@ -1,0 +1,130 @@
+{
+ "ZL": {
+  "tokens_all": 32793,
+  "types_all": 7286,
+  "tokens_text_clean": 28403,
+  "types_text_clean": 5884,
+  "h1_within_word": 3.8641,
+  "h2_within_word": 2.0451,
+  "alphabet_size": 24,
+  "zandbergen_h1": 3.8664,
+  "zandbergen_conditional": 1.8525,
+  "word_len_mean": 4.964,
+  "word_len_mode": 5,
+  "zipf_slope_r1_1000": -1.0324,
+  "line_mean_len": {
+   "initial": 5.416,
+   "medial": 4.928,
+   "final": 4.716
+  },
+  "para_gallows_rate": 0.8254,
+  "jsd_eq_A_vs_B": 0.4798,
+  "jsd_eq_selfsplit_A": 0.2856,
+  "scribe_h2": {
+   "1": 2.0721,
+   "2": 1.8463,
+   "3": 1.9575,
+   "4": 2.1842,
+   "5": 2.0094
+  },
+  "folios_present": 227
+ },
+ "IT": {
+  "tokens_all": 31780,
+  "types_all": 7349,
+  "tokens_text_clean": 28521,
+  "types_text_clean": 6325,
+  "h1_within_word": 3.8644,
+  "h2_within_word": 2.0841,
+  "alphabet_size": 21,
+  "zandbergen_h1": 3.862,
+  "zandbergen_conditional": 1.8802,
+  "word_len_mean": 5.071,
+  "word_len_mode": 5,
+  "zipf_slope_r1_1000": -1.0136,
+  "line_mean_len": {
+   "initial": 5.505,
+   "medial": 5.053,
+   "final": 4.716
+  },
+  "para_gallows_rate": 0.8173,
+  "jsd_eq_A_vs_B": 0.4933,
+  "jsd_eq_selfsplit_A": 0.3063,
+  "scribe_h2": {
+   "1": 2.1065,
+   "2": 1.892,
+   "3": 1.9965,
+   "4": 2.2567,
+   "5": 2.048
+  },
+  "folios_present": 225
+ },
+ "GC": {
+  "tokens_all": 34176,
+  "types_all": 8862,
+  "tokens_text_clean": 30153,
+  "types_text_clean": 7402,
+  "h1_within_word": 4.1558,
+  "h2_within_word": 2.606,
+  "alphabet_size": 69,
+  "zandbergen_h1": 4.1522,
+  "zandbergen_conditional": 2.3621,
+  "word_len_mean": 3.879,
+  "word_len_mode": 4,
+  "zipf_slope_r1_1000": -0.9936,
+  "line_mean_len": {
+   "initial": 4.289,
+   "medial": 3.817,
+   "final": 3.874
+  },
+  "jsd_eq_A_vs_B": 0.4988,
+  "jsd_eq_selfsplit_A": 0.3306,
+  "scribe_h2": {
+   "1": 2.5865,
+   "2": 2.3107,
+   "3": 2.5446,
+   "4": 2.6421,
+   "5": 2.4194
+  },
+  "folios_present": 226
+ },
+ "_alignment": {
+  "missing_vs_ZL_IT": [
+   "f116v",
+   "fRos"
+  ],
+  "missing_vs_ZL_GC": [
+   "f116v"
+  ],
+  "extra_vs_ZL_IT": [],
+  "extra_vs_ZL_GC": [],
+  "ZL_IT_folio_token_corr": 0.9996,
+  "largest_folio_diffs": [
+   {
+    "folio": "f113v",
+    "ZL": 502,
+    "IT": 482
+   },
+   {
+    "folio": "f104v",
+    "ZL": 477,
+    "IT": 458
+   },
+   {
+    "folio": "f101r",
+    "ZL": 227,
+    "IT": 209
+   },
+   {
+    "folio": "f115r",
+    "ZL": 461,
+    "IT": 444
+   },
+   {
+    "folio": "f114v",
+    "ZL": 376,
+    "IT": 362
+   }
+  ]
+ }
+}

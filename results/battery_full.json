@@ -179,6 +179,16 @@
   "h3": 2.0097,
   "n_chars": 165638
  },
+ "entropy_zandbergen_convention": {
+  "n_chars": 193118,
+  "h1": 3.8654,
+  "conditional": 1.8425,
+  "published_target": {
+   "n_chars": 188862,
+   "h1": 3.862,
+   "conditional": 1.836
+  }
+ },
  "word_length": {
   "mean": 4.9611,
   "sd": 1.7878,

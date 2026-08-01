@@ -196,9 +196,24 @@ def run_scope(words, lines, scope_name):
     R["entropy_with_space"] = cond_entropies(space_streams)
     R["entropy_with_space"]["n_lines"] = len(space_streams)
     # --- entropy: spaces removed, bigrams cross word boundaries within a line
-    # (closest to the "spaces excluded" convention of voynich.nu/extra/sol_ent.html;
-    # exact reproduction of Zandbergen's IVTT processing is an open item)
     R["entropy_stream_nospace"] = cond_entropies([s.replace(" ", "") for s in space_streams])
+    # --- entropy: Zandbergen convention (voynich.nu/extra/sol_ent.html), the
+    # HYPOTHESES.md §7.10 replication: ALL registers, ALL words (flagged included,
+    # with '?' and '@nnn;' characters stripped), pairs within words only, and
+    # "conditional entropy" = H(pairs) - H(all unigrams) — NOT the bigram-prefix
+    # marginal used by our h2. Reproduces his ZL-EVA 3.862 / 1.836 to ~0.007 bits
+    # (residual = his older ZL file version).
+    uni_z, bi_z = Counter(), Counter()
+    for w in words:
+        s = re.sub(r"@\d+;", "", w["word"]).replace("?", "")
+        uni_z.update(s)
+        bi_z.update(zip(s, s[1:]))
+    R["entropy_zandbergen_convention"] = {
+        "n_chars": sum(uni_z.values()),
+        "h1": round(entropy_bits(uni_z), 4),
+        "conditional": round(entropy_bits(bi_z) - entropy_bits(uni_z), 4),
+        "published_target": {"n_chars": 188862, "h1": 3.862, "conditional": 1.836},
+    }
 
     # --- word length
     lengths = [len(w["word"]) for w in text_clean]
@@ -324,8 +339,8 @@ def run_scope(words, lines, scope_name):
 # (HYPOTHESES.md §7.2). Everything else is dev-only to prevent vault leakage via
 # full-minus-dev subtraction.
 LIT_FULL_KEYS = ("scope", "counts", "zipf", "entropy_within_word", "entropy_with_space",
-                 "entropy_stream_nospace", "word_length", "paragraph_effects",
-                 "currier_ab")
+                 "entropy_stream_nospace", "entropy_zandbergen_convention",
+                 "word_length", "paragraph_effects", "currier_ab")
 
 
 def main():
@@ -362,6 +377,7 @@ def main():
         "h2_with_space": d["entropy_with_space"]["h2"],
         "h2_stream_nospace": d["entropy_stream_nospace"]["h2"],
         "h3_stream_nospace": d["entropy_stream_nospace"]["h3"],
+        "zandbergen_conditional": d["entropy_zandbergen_convention"]["conditional"],
         "word_length_mean": d["word_length"]["mean"],
         "word_length_mode": d["word_length"]["mode"],
         "line_mean_len": d["line_effects"]["mean_len"],

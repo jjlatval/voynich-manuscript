@@ -213,3 +213,140 @@ matches Zandbergen's ZL-EVA 3.862 exactly, but his spaces-excluded h2 = 1.836 is
 yet reproduced — his exact IVTT processing options differ from our parser. Open item:
 obtain/replicate his pipeline before treating any h2 comparison across studies as
 exact rather than band-level.
+
+**Resolved 2026-08-01 (same day):** his convention is (a) ALL registers and all
+words, with `?` and `@nnn;` *characters* stripped rather than flagged words dropped,
+(b) pairs within words only, spaces not counted, and (c) "conditional entropy" =
+H(pairs) − H(all-character unigrams), not the bigram-prefix-marginal conditional our
+h2 uses. Under that convention our full corpus gives h1 = 3.8654 / conditional =
+1.8425 vs his 3.862 / 1.836 (Δ ≤ 0.007 bits; residual consistent with his older ZL
+file — his stream is 188,862 chars vs our 193,118 on ZL3b). The convention is now
+`entropy_zandbergen_convention` in the battery (within the closed list's character-
+entropy family, as this section pre-registered) and its dev value is a golden.
+
+---
+
+## 8. Addendum v1.2 — 2026-08-01: registered hypothesis priors (pre-Phase-4)
+
+Registered per §7.5 **before any hypothesis scoring**. Priors are frozen at the
+moment of the first Phase 4 score; until then they may be revised only by dated
+amendment here with reasoning that cites no scoring results. Bayes factors will be
+reported against these priors with the §7.4/§7.5 corrections.
+
+| ID | Hypothesis | Prior | Reasoning sketch |
+|---|---|---|---|
+| H1 | Monoalphabetic substitution, any language | 0.005 | Killed repeatedly since Friedman; kept as pipeline test |
+| H2-lat | Verbose/homophonic cipher of Latin | 0.07 | Codicologically most available language |
+| H2-ita | … of Italian/Venetian | 0.05 | Carbon dating + provenance (N. Italy plausible) |
+| H2-ger | … of Middle High German | 0.04 | Marginalia hints; German-speaking provenance chain |
+| H2-heb | … of Hebrew | 0.03 | Abjad explains low h2 direction; some published claims |
+| H2-occ | … of Occitan | 0.02 | Zodiac month-name script affinity |
+| H2-tur | … of Turkic | 0.015 | Agglutinative TTR similarity (B&L) |
+| H2-ara | … of Arabic | 0.015 | Abjad, but weak provenance path |
+| H2-oth | … of another Romance variety | 0.01 | Residual for the family |
+| H3 | Latin abbreviation/shorthand system with expansion model | 0.12 | Abbreviated Latin raises h2 (B&L); scribally natural for the period |
+| H4 | Constructed language / nomenclator / numbering | 0.08 | Historically attested genre (Hildegard's lingua ignota; diplomatic nomenclators) |
+| H5-ts | Self-citation generation (Timm & Schinner), properly fitted | 0.20 | Best current quantitative account of repetition + quasi-copying |
+| H5-rg | Table-and-grille generation (Rugg), properly fitted | 0.05 | Mechanically plausible; weaker on line/paragraph effects |
+| H5-oth | Other structured meaninglessness (incl. glossolalia-like) | 0.10 | Gaskell & Bowern: human pseudo-text mimics most statistics |
+| H6 | Mixture: partly meaningful, partly filler/padding | 0.10 | Would explain labelese ≠ text register and section heterogeneity |
+| H0 | None of the registered models adequate | 0.095 | Honesty reserve |
+
+Total = 1.000. Scoring measure: held-out per-token log-loss on dev cross-validation
+folds during development; vault only per §7.3–7.4. A hypothesis family "wins" per
+§1(b) only with log₁₀ BF ≥ 2 over the best competitor after correction — not merely
+over a strawman.
+
+### 8.0 Amendment (2026-08-01, same day, after independent review of §8; adopted
+before any scoring)
+
+An adversarial review found the §8 decision procedure under-specified. The
+following definitions are adopted now and control over any looser wording above.
+
+**(a) The decision statistic.** Λ = **total** held-out log₁₀ likelihood-ratio
+between two registered families, each with parameters fitted on dev under §7.6
+accounting. "Bayes factor" in §1(b)/§7.5 is hereby *defined* as Λ (it is a
+prequential likelihood ratio, not a marginal-likelihood BF, and is named as such in
+any publication). A **WIN** requires *both*: the lower bound of the 95% BCa
+bootstrap CI of Λ (resampled over physical sheets, 10,000 draws) exceeds the
+corrected threshold in (b), *and* the per-token gap is ≥ **0.01 bits/token**
+(practical margin, so vault size cannot make the threshold vacuous).
+
+**(b) Corrections, register size, and outcomes.** N = **17** registered hypotheses
+(the 16 table rows plus H2-nonrom added below); K = the number with committed
+reference implementations at scoring time (H0 excluded; unimplemented rows
+excluded). Corrected win threshold: **log₁₀ Λ ≥ 2 + log₁₀ K**. The §7.4 Bonferroni
+budget correction applies only to the §7.3 equivalence test, not to Λ. Outcomes are
+exactly three: **WIN** (both (a) conditions met), **REGISTERED EVIDENCE** (Λ > 0,
+threshold unmet — logged in VAULT.md, one unsealing consumed, no headline claim),
+**NULL STANDS**. A revised hypothesis re-enters only as a new dated registration,
+consumes a fresh unsealing, and increments K prospectively, never retroactively.
+§3.5's "beats H5" inherits this: Λ over the **best implemented H5 member** must meet
+the corrected threshold.
+
+**(c) H0 is not likelihood-scored.** It is *declared* (mass reported as unresolved)
+iff the best-scoring family fails the §7.7 core battery or the §7.3 equivalence
+test. H0 is excluded from K; posteriors are reported both conditional on the scored
+set and with H0's reserve shown separately.
+
+**(d) Implementation requirement.** Every prior-bearing hypothesis must have a
+reference implementation committed (hash cited in VAULT.md) before it is scored; a
+row without one sits in the unscored reserve and is excluded from K. H5-oth is
+scoreable only as a specific pre-registered generator class — an n-gram-over-
+morph-slots glossolalia model with stated parameter count — frozen before any
+H5-oth score. H5-ts's copy-source likelihood is intractable exactly; its
+approximation method (particle filter or variational bound, with stated budget) is
+registered before scoring, wins over an under-approximated null are reported as
+conditional on the approximation, and a sensitivity run with increased budget must
+agree in sign before any §1(b) claim.
+
+**(e) Family disjointness.** H2-lat covers **unabbreviated** Latin plaintext only;
+all abbreviation-system plaintexts belong to H3 (whose reasoning sketch is
+corrected to: *abbreviation lowers Latin h2 into the Voynich band* — B&L). H6 is
+registered concretely as: a token/line-level latent switch between the single
+best-scoring implemented meaningful family and the single best implemented H5
+family; an H6 WIN additionally requires the fitted meaningful-component weight
+≥ 20% of tokens with bootstrap CI excluding the floor. H4 is narrowed at
+implementation time to the variant actually implemented; the remainder moves to the
+unscored reserve.
+
+**(f) Register additions and explicit exclusions.** Added row: **H2-nonrom —
+verbose/homophonic cipher of a non-Romance, non-registered language (Greek, Czech/
+West Slavic, Persian, or Stolfi's tonal-monosyllabic line), prior 0.015, taken from
+H0 (H0 → 0.080)**; N = 17, total remains 1.000. Explicit exclusions with reasons:
+polyalphabetic and columnar-transposition ciphers are excluded as codicologically
+anachronistic for 1404–1438 vellum (registerable later only as new dated
+hypotheses); vernacular shorthand currently falls to H0 unless registered.
+
+**(g) Priors are descriptive, not evidential.** Four reasoning sketches (H2-heb,
+H2-tur, H3, H5-ts) partially justify mass by fit to statistics the likelihood will
+score again (double-counting); they are hereby daggered as such. All §1(b)
+decisions are Λ-thresholded and therefore prior-free; a **uniform-prior posterior
+over scored families is a mandatory registered sensitivity report**. Priors are
+order-of-magnitude statements; differences below a factor of ~2 carry no meaning.
+
+**(h) Freeze timing.** Priors and this amendment are frozen as of the commit
+introducing this section. For freeze purposes, *any* held-out or cross-validated
+likelihood comparison between two or more registered hypotheses is a score,
+whether on dev folds or the vault.
+
+**(i) Canonical configuration (§7.5 wording fixed).** ZL is the canonical
+configuration on which Λ and all thresholds are evaluated; IT is the mandatory §3.6
+replication (same sign, threshold met); GC is sensitivity-only and never
+adjudicates.
+
+**(j) §8.1 disclosure.** Ordering: triangulation was computed before the §8 table
+was written; its full-scope entropy figures are vault-inclusive closed-list numbers
+(§7.2), and quoting them beside the priors is a documented secondary use — §7.2's
+purpose clause is amended to admit exactly this one use. Because decisions are
+prior-free per (g), this contamination cannot affect any §1(b) outcome.
+
+### 8.1 Phase 1 triangulation summary (context for the priors, not a score)
+
+All word-level invariants are transliteration-robust (ZL vs IT: per-folio token
+correlation 0.9996; identical scribe-h2 ordering; A/B split and gallows rate agree).
+Character-level statistics shift with alphabet exactly as expected: GC/v101
+(69 symbols) gives h2 = 2.61 vs ZL/EVA 2.05, i.e. composing EVA's decomposed glyph
+groups closes roughly half the gap to Latin (~3.2) — the direction H2/H3 predict and
+the motivation for Phase 3's learned tokenization. IT lacks f116v and fRos; GC lacks
+f116v; both noted for scope control. Details: `results/triangulation.json`.
