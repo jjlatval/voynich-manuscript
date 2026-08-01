@@ -213,24 +213,45 @@ def main():
     src, dst = want.split(" -> ")
     top3 = [(d["from"], d["to"]) for d in ga["top_rules"][:3]]
     recovered = any(f == src and t == dst for f, t in top3)
-    silent = not any(d["passes_familywise"] for d in gn["all_rules"])
+
+    # §14.6 REGISTERED CRITERION (fixed in advance of this run, unaltered):
+    #   silence passes if crossings <= 1% of rules screened, AND any Voynich rule
+    #   reported must exceed the null maximum by MORE than the largest exceedance
+    #   observed on the silence corpus.
+    def exceedances(res):
+        out_ = []
+        for d in res["all_rules"]:
+            thr = res["familywise_threshold"][d["edge"]]
+            if d["attested"] > thr:
+                out_.append(d["attested"] - thr)
+        return out_
+    sil_exc = exceedances(gn)
+    n_screened = len(gn["all_rules"])
+    crossing_rate = len(sil_exc) / n_screened if n_screened else 0.0
+    max_sil_exc = max(sil_exc) if sil_exc else 0.0
+    silent = bool(crossing_rate <= 0.01)
     passed = bool(recovered and silent)
     out["validation_gate"] = {
+        "criterion": "SS14.6 as registered: crossings <= 1% of rules screened; "
+                     "reported rules must exceed the null max by more than the "
+                     "largest silence-corpus exceedance",
         "planted_rule": planted["planted_rule"],
         "sim_alt_top3": [f"{f}->{t}" for f, t in top3],
         "planted_rule_in_top3": recovered,
-        "sim_noalt_rules_passing_familywise": sum(
-            1 for d in gn["all_rules"] if d["passes_familywise"]),
-        "sim_noalt_silent": silent,
+        "sim_noalt_rules_screened": n_screened,
+        "sim_noalt_crossings": len(sil_exc),
+        "sim_noalt_crossing_rate": round(crossing_rate, 5),
+        "sim_noalt_max_exceedance": round(max_sil_exc, 5),
+        "silence_arm_passes": silent,
         "PASSES_VALIDATION": passed,
     }
-    print(f"GATE: planted {planted['planted_rule']} "
+    print(f"GATE (SS14.6 as registered): planted {planted['planted_rule']} "
           f"({planted['planted_partners']} partner forms)")
-    print(f"  sim_alt top3: {[f'{f}->{t}' for f, t in top3]} -> "
-          f"recovered={recovered}")
-    print(f"  sim_noalt rules passing familywise: "
-          f"{out['validation_gate']['sim_noalt_rules_passing_familywise']} -> "
-          f"silent={silent}")
+    print(f"  recovery: top3 {[f'{f}->{t}' for f, t in top3]} -> {recovered}")
+    print(f"  silence:  {len(sil_exc)}/{n_screened} crossings = "
+          f"{crossing_rate:.3%} (criterion <= 1.000%) -> {silent}")
+    print(f"  reporting margin: rules must exceed null max by > "
+          f"{max_sil_exc:.5f}")
     print(f"  -> {'PASS' if passed else 'FAIL'}")
 
     if not passed:
@@ -242,12 +263,19 @@ def main():
         return
 
     v = analyse(zl, "voynich_dev")
+    margin = out["validation_gate"]["sim_noalt_max_exceedance"]
+    for d in v["all_rules"]:
+        thr = v["familywise_threshold"][d["edge"]]
+        d["exceedance"] = round(d["attested"] - thr, 5)
+        d["reportable"] = bool(d["exceedance"] > margin)
+    v["reporting_margin"] = margin
+    v["n_reportable"] = sum(1 for d in v["all_rules"] if d["reportable"])
     out["voynich"] = v
     print(f"\\nVOYNICH: {v['n_types']} types, {v['n_rules_screened']} rules screened, "
           f"familywise thresholds {v['familywise_threshold']}")
     print("top productive alternations (attested share | shuffle null | lift | support):")
-    for d in v["top_rules"][:14]:
-        flag = "*" if d["passes_familywise"] else " "
+    for d in sorted(v["all_rules"], key=lambda x: -x["exceedance"])[:14]:
+        flag = "*" if d.get("reportable") else " "
         pl = f" placebo {d['edge_placebo']}" if d.get("edge_placebo") is not None else ""
         print(f" {flag} {d['edge'][:3]} {d['from']:>3s} -> {d['to']:<3s} "
               f"{d['attested']:.3f} | {d['null_shuffle']:.3f} | "
