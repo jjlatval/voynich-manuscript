@@ -382,16 +382,34 @@ class SelfCitation:
                     nb[t].add(c)
         return nb
 
+    def _prep(self, words):
+        """Per-token candidate lists [(source_type, [distances...]), ...] — the
+        window walk done once; parameter evaluations reuse it."""
+        window = []
+        prep = []
+        for w in words:
+            cands = defaultdict(list)
+            for dist, s in enumerate(reversed(window)):
+                if s == w or s in self.nb.get(w, ()):
+                    cands[s].append(dist)
+            prep.append((w, list(cands.items())))
+            window.append(w)
+            if len(window) > self.W:
+                window.pop(0)
+        return prep
+
     def fit(self, train_sheets):
         types = {w for _, ws in train_sheets for w in ws}
         self.nb = self._neighbors(types, self.MAXED)
         self.V = len({s for w in types for s in w}) + 1
+        self.bg_cache = {}
+        preps = [self._prep(ws) for _, ws in train_sheets]
         grids = {"lam": [0.15, 0.3, 0.45, 0.6], "delta": [0.985, 0.995],
                  "a": [0.03, 0.08], "b": [0.05, 0.12], "eta": [0.05, 0.12]}
         params = {k: v[0] for k, v in grids.items()}
         cache = {}
         def train_ll(p):
-            return sum(self._sheet_ll(ws, p, cache) for _, ws in train_sheets)
+            return sum(self._prep_ll(pr, p, cache) for pr in preps)
         for _ in range(2):  # coordinate descent passes
             for key, vals in grids.items():
                 best = None
@@ -405,30 +423,26 @@ class SelfCitation:
         self.params = params
         self.cache = cache
 
-    def _sheet_ll(self, words, p, cache):
+    def _bg_logp(self, w):
+        if w not in self.bg_cache:
+            self.bg_cache[w] = self.bg.logp_word(w)
+        return self.bg_cache[w]
+
+    def _prep_ll(self, prep, p, cache):
         lam, delta, a, b, eta = (p["lam"], p["delta"], p["a"], p["b"], p["eta"])
-        window = []
         ll = 0.0
-        for w in words:
-            cands = defaultdict(float)
-            wt = 1.0
-            for s in reversed(window):
-                if s == w or s in self.nb.get(w, ()):
-                    cands[s] += wt
-                wt *= delta
+        for w, cands in prep:
             p_copy = 0.0
             if cands:
-                z = sum(cands.values())
-                for s, weight in cands.items():
+                weights = [sum(delta ** d for d in dists) for _, dists in cands]
+                z = sum(weights)
+                for (s, _), weight in zip(cands, weights):
                     p_copy += (weight / z) * 2 ** _edit_channel_logp(
                         w, s, a, b, eta, self.V, cache)
-            p_bg = 2 ** self.bg.logp_word(w)
+            p_bg = 2 ** self._bg_logp(w)
             mix = lam * p_copy + (1 - lam) * p_bg
             ll += math.log2(mix) if mix > 0 else -1e9
-            window.append(w)
-            if len(window) > self.W:
-                window.pop(0)
         return ll
 
     def logp_sheet(self, words):
-        return self._sheet_ll(words, self.params, self.cache)
+        return self._prep_ll(self._prep(words), self.params, self.cache)
