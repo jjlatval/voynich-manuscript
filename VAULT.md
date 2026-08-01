@@ -90,3 +90,5 @@ statistic. Lifetime budget: 8 evaluations — HYPOTHESES.md §7.4.)*
   20576a3 per §11.7.6, repeating the §9.6.8 correction): includes the LAM_GRID and
   line-tuner fairness fixes and the §11.7 `LineConditionedGrammar`. Result JSONs
   committed with it. Vault remains sealed (0 of 8 evaluations used).
+- **2026-08-01, commit `ba4851b`** — Phase 8 scoring-time hash (§13.6). Three
+  instruments, three failed gates, no verdict; vault sealed (0 of 8 used).
