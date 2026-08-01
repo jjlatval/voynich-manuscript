@@ -77,3 +77,8 @@ statistic. Lifetime budget: 8 evaluations — HYPOTHESES.md §7.4.)*
   (`SlotHMM`), baselines B0/B1, harness (`analysis/phase4_tournament.py`).
   Protocol: HYPOTHESES.md §9. Scope: dev 5-fold CV only; the vault remains sealed
   (0 of 8 evaluations used).
+- **2026-08-01, commit `a6d8f6b`** — scoring-time hash for the corrected round-1
+  rerun (per §9.6.8: supersedes 5a109d0, which predated the H5-ts perf change, the
+  a-z Latin LM fix, the H2 normalization fix, ablation models, and the Latin corpus
+  cleanup). The first run's results (H2 improper-likelihood variant) are retained in
+  git history only; results/phase4_cv.json from this commit forward is canonical.
