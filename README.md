@@ -302,7 +302,7 @@ Negative results here are bounded quantitatively, not asserted.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/scribe-entropy-dark.svg">
-  <img alt="Conditional character entropy by scribal hand against the medieval Latin band" src="docs/figures/scribe-entropy-light.svg" width="100%">
+  <img alt="Conditional character entropy by scribal hand against the medieval Latin band" src="docs/figures/scribe-entropy-light.svg" width="58%">
 </picture>
 
 <sub>The low-entropy anomaly survives every one of Lisa Fagin Davis's five hands (1.85–2.18 bits), so it is not one scribe's habit. Hand 4 is data-poor — read with care.</sub>
