@@ -735,3 +735,94 @@ tests that do not reduce to form similarity.
 Any future model must hit: paragraph-initial gallows 0.82, line-final `m` 0.16,
 TTR 0.21, and the line-initial > medial > final length gradient. Those four
 numbers are now the bar.
+
+
+---
+
+# Phase 8 addendum — the layout-layer decomposition (2026-08-01, eighth session)
+
+*Protocol §13, registered before implementation; §13.6 amendment after adversarial
+review. Dev only; **vault sealed, 0 of 8 used**. Commit `ba4851b`.*
+
+## Outcome: three instruments, three failed gates, no verdict
+
+The hypothesis was that Voynichese = content layer + position-conditional layout
+overlay, motivated by Phase 7's finding that our models under-produce
+paragraph-initial gallows sevenfold. Registered rewrites: R1 (line-final `m`→`iin`,
+`g`→`y`), R2 (strip paragraph-initial gallows), R3 (strip line-initial `s`).
+
+| instrument | outcome |
+|---|---|
+| **S2** flat vs normalised+flags MDL (registered) | **failed** — could not detect a *planted* overlay (+0.41% vs 1.0% threshold) |
+| **S4** in-sample per-class vs shared+rewrite | **failed** — favoured "overlay" on all three corpora *including the flat one*: k grammars cost k× the parameters, so it measured parsimony |
+| **S5** the same, scored held-out | **failed on review** — model B was not a decodable code |
+
+S5 initially looked like the round's success: it passed a two-sided gate (+0.0221
+where an overlay was planted, −0.1942 where content genuinely differed) and returned
+a clean Voynich verdict of −0.2928, "distinct content per position". Review found
+that model B strips a paragraph-initial gallows while charging only a binary flag —
+**the decoder cannot know which of `p/t/k/f/cph` to restore.** Charging the ~1.63
+bits per firing that invertibility requires moves the planted-overlay arm to
+**−0.0119**. The gate fails and **the −0.2928 verdict is withdrawn.**
+
+Even had the accounting held, the verdict was unsafe. S5 was validated on corpora
+scoring ~16.9 bits/token and applied at 10.63. On a Voynich-matched base, an overlay
+planted at exactly the observed rates reads "distinct"; the detection floor is 2–4×
+those rates. Planting a real overlay *on dev Voynich itself* moves the statistic
+only from −0.293 to −0.266. **A corpus that provably contains the layout layer is
+indistinguishable from Voynich under this instrument** — so "distinct" could never
+have meant "no layout layer".
+
+Also fixed: a reporting-gate bug (`passed = passed or ok5`) that let one passing
+instrument unlock the Voynich block for *all* of them, including S4, whose number
+carries the opposite verdict; and a planting bug that made R1 fire 6× weaker than
+registered. Both are recorded in §13.6.
+
+## What the round does establish
+
+The one instrument that needed no gate — a direct lexical check — gave the most
+informative result of the phase. **Does a rewrite land on forms the text actually
+uses elsewhere?** Share of rewritten tokens attested as line-medial types, against
+the 0.7012 baseline for line-final tokens:
+
+| rewrite | n | before | after | lift |
+|---|---|---|---|---|
+| `m` → `iin` (line-final) | 535 | 0.538 | **0.701** | +0.163 |
+| `g` → `y` (line-final) | 80 | 0.200 | 0.563 | +0.363 |
+| strip paragraph-initial gallows | 502 | 0.325 | **0.693** | +0.369 |
+| strip line-initial `s` | 480 | 0.733 | 0.615 | **−0.119** |
+
+`m` → `iin` lands *exactly* on the baseline (0.7009 against 0.7012), and
+gallows-stripping nearly so: both behave like genuine rewrites of forms the text
+uses medially, which is what Currier and Bowern & Lindemann proposed. **Stripping
+line-initial `s` goes the wrong way** and is not supported — so the three registered
+rules are not one phenomenon.
+
+And a hard ceiling: line-final `m` occurs at 15.80% while line-medial `iin`-final
+occurs at only 10.88%, so even converting *every* `iin`-final word at the medial
+rate explains at most **68.8%** of line-final `m`. Any `iin`→`m` account is
+necessarily partial.
+
+Descriptive characterisation (replicated on IT by review: gallows 0.816 vs 0.819,
+line-final `m` 0.170 vs 0.158, line-initial `s` 0.174 vs 0.176):
+
+| position | n | gallows-initial | `m`-final | `s`-initial | mean len |
+|---|---|---|---|---|---|
+| paragraph-initial | 613 | **0.819** | 0.010 | 0.026 | 6.27 |
+| line-initial | 2,801 | 0.089 | 0.004 | **0.176** | 5.24 |
+| line-medial | 22,113 | 0.089 | 0.009 | 0.126 | 4.93 |
+| line-final | 3,387 | 0.079 | **0.158** | 0.081 | 4.73 |
+
+## The honest bottom line
+
+The bounded statement Phase 8 supports: *the registered rewrites do not reduce the
+position classes to a shared content model, but the instrument cannot detect an
+overlay of the posited strength, so nothing follows about whether a layout layer
+exists.* The attestation evidence points the other way from the MDL evidence — and
+the attestation test is the one that isn't structurally biased against expansion
+rules, so I weight it higher.
+
+Four instruments have now been killed by validation gates across three phases (T5,
+T7, S2/S4/S5). That rate is itself the finding: **statistics that look decisive on
+Voynichese routinely turn out to be non-diagnostic when run against a simulation of
+their own alternative.** The gates are expensive and they are earning it.
