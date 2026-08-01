@@ -111,8 +111,9 @@ def latin_bigram_lm():
     for w in words:
         seq = EOW + w + EOW
         bi.update(zip(seq, seq[1:]))
-    letters = sorted({c for w in words for c in w})
-    states = letters + [EOW]
+    # full a-z so any injective 24-char map is scoreable; unused letters get only
+    # smoothing mass and are avoided by the hill-climb
+    states = list("abcdefghijklmnopqrstuvwxyz") + [EOW]
     idx = {c: i for i, c in enumerate(states)}
     T = np.full((len(states), len(states)), 0.5)
     for (a, b), c in bi.items():
