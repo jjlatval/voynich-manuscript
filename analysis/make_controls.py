@@ -45,7 +45,7 @@ def clean_gutenberg(path, start_re, max_chars=300_000):
     m = re.search(r"\*\*\* END OF (?:THE|THIS) PROJECT GUTENBERG", t)
     if m:
         t = t[:m.start()]
-    m = re.search(start_re, t)
+    m = re.search(start_re, t, re.IGNORECASE)
     if m:
         t = t[m.start():]
     t = t.lower()

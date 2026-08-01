@@ -191,7 +191,7 @@ def sample_h5ts(model, n, rng):
     alphabet = sorted({s for w in model.nb for s in w}) or ["a"]
     out_seg = []
     window = []
-    pyrng = random.Random(408)
+    pyrng = random.Random(int(rng.integers(2 ** 31)))  # per-replicate seed
     while len(out_seg) < n:
         if window and pyrng.random() < p["lam"]:
             weights = [p["delta"] ** d for d in range(len(window))]

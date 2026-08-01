@@ -134,8 +134,8 @@ def main():
     print(f"{len(order)} dev sheets, {sum(len(v) for v in sheets.values())} tokens; "
           f"fold sizes: {Counter(folds.values())}")
 
-    model_names = ["B1_bigram", "B0_lexicon", "H1_mono", "H2lat_v01",
-                   "H5oth_hmm", "H5ts_selfcite"]
+    model_names = ["B1_bigram", "B0_lexicon", "B0_cache", "H1_mono", "H2lat_v01",
+                   "H5oth_hmm", "H5ts_selfcite", "H5ts_cache_abl", "H5ts_freq_abl"]
     per_sheet = {m: {} for m in model_names}
     fold_info = {}
 
@@ -159,10 +159,14 @@ def main():
         models = {}
         b1 = M.SymbolBigram(); b1.fit(train_sheets); models["B1_bigram"] = b1
         b0 = M.LexiconUnigram(); b0.fit(train_sheets); models["B0_lexicon"] = b0
+        b0c = M.LexiconCache(); b0c.fit(train_sheets); models["B0_cache"] = b0c
         h1 = M.MonoSubstitution(); h1.fit(train_sheets); models["H1_mono"] = h1
         h2 = M.VerboseCipherLatin(); h2.fit(train_sheets); models["H2lat_v01"] = h2
         h5o = M.SlotHMM(); h5o.fit(train_sheets); models["H5oth_hmm"] = h5o
         h5t = M.SelfCitation(h5o); h5t.fit(train_sheets); models["H5ts_selfcite"] = h5t
+        h5c = M.SelfCitationCache(h5o); h5c.fit(train_sheets); models["H5ts_cache_abl"] = h5c
+        h5f = M.SelfCitationFreq(h5o); h5f.fit(train_sheets); models["H5ts_freq_abl"] = h5f
+        fold_info[f]["param_counts"] = {n: M.param_count(m) for n, m in models.items()}
 
         for name, model in models.items():
             for u, ws in test_sheets:
@@ -194,7 +198,9 @@ def main():
                 "per_token_bits": round(diffs.sum() / N, 4),
             }
 
-    out = {"protocol": "HYPOTHESES.md SS9; dev 5-fold CV; no vault access",
+    out = {"protocol": "HYPOTHESES.md SS9 + SS9.6; dev 5-fold CV; no vault access",
+           "floor_hits": {"H2lat": M.VerboseCipherLatin.floor_hits,
+                          "SlotHMM": M.SlotHMM.floor_hits},
            "n_sheets": len(order), "n_tokens": N, "folds": fold_info,
            "summary_bits_per_token": summary, "lambda_pairs_log10": lambdas,
            "per_sheet_bits": {m: {u: round(v, 2) for u, v in d.items()}

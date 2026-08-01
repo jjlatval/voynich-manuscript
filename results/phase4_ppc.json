@@ -1,0 +1,327 @@
+{
+ "dev": {
+  "h2_within_word": 2.0451,
+  "len_dist": {
+   "6": 0.1953314790691124,
+   "4": 0.18019223321480124,
+   "2": 0.06569728549801078,
+   "5": 0.24860049994718866,
+   "1": 0.033095095588494175,
+   "3": 0.09481392810618597,
+   "7": 0.11368517410132732,
+   "9": 0.016441925148751892,
+   "8": 0.04488962433545752,
+   "10": 0.0049994718867725245,
+   "11": 0.0014435094884343203,
+   "12": 0.00045769813047917475,
+   "13": 0.00028166038798718446,
+   "14": 7.041509699679612e-05
+  },
+  "ttr": 0.2072,
+  "top10_mass": 0.1282,
+  "n_tokens": 28403
+ },
+ "criteria_note": "central-band check per SS9.4; M below SS7.7 spec, declared",
+ "families": {
+  "H1_mono": {
+   "h2_within_word": {
+    "median": 3.0895,
+    "min": 3.0827,
+    "max": 3.0937
+   },
+   "ttr": {
+    "median": 0.5622,
+    "min": 0.5558,
+    "max": 0.5673
+   },
+   "top10_mass": {
+    "median": 0.1463,
+    "min": 0.1415,
+    "max": 0.15
+   },
+   "len_tv_vs_dev": {
+    "median": 0.4122,
+    "min": 0.4066,
+    "max": 0.418
+   },
+   "dev_inside_band": {
+    "h2": false,
+    "ttr": false,
+    "top10": false
+   },
+   "trajectory": {
+    "interior_minimum_count": 6,
+    "of": 6,
+    "runs": [
+     {
+      "min_step": 0,
+      "depth": 0.0,
+      "rise": 0.1303,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 0,
+      "depth": 0.0,
+      "rise": 0.1292,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 0,
+      "depth": 0.0,
+      "rise": 0.1291,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 0,
+      "depth": 0.0,
+      "rise": 0.1292,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 0,
+      "depth": 0.0,
+      "rise": 0.1265,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 0,
+      "depth": 0.0,
+      "rise": 0.1282,
+      "interior_minimum": true,
+      "n_steps": 150
+     }
+    ]
+   }
+  },
+  "H2lat_v01": {
+   "h2_within_word": {
+    "median": 2.6276,
+    "min": 2.6208,
+    "max": 2.6326
+   },
+   "ttr": {
+    "median": 0.7483,
+    "min": 0.7421,
+    "max": 0.7533
+   },
+   "top10_mass": {
+    "median": 0.0698,
+    "min": 0.0673,
+    "max": 0.0732
+   },
+   "len_tv_vs_dev": {
+    "median": 0.5094,
+    "min": 0.5051,
+    "max": 0.5145
+   },
+   "dev_inside_band": {
+    "h2": false,
+    "ttr": false,
+    "top10": false
+   },
+   "trajectory": {
+    "interior_minimum_count": 6,
+    "of": 6,
+    "runs": [
+     {
+      "min_step": 23,
+      "depth": -0.0457,
+      "rise": 0.0918,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 25,
+      "depth": -0.0451,
+      "rise": 0.093,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 24,
+      "depth": -0.0458,
+      "rise": 0.0914,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 25,
+      "depth": -0.0455,
+      "rise": 0.0928,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 23,
+      "depth": -0.0455,
+      "rise": 0.0926,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 25,
+      "depth": -0.0455,
+      "rise": 0.0914,
+      "interior_minimum": true,
+      "n_steps": 150
+     }
+    ]
+   }
+  },
+  "H5oth_hmm": {
+   "h2_within_word": {
+    "median": 2.3072,
+    "min": 2.2998,
+    "max": 2.313
+   },
+   "ttr": {
+    "median": 0.2984,
+    "min": 0.293,
+    "max": 0.3019
+   },
+   "top10_mass": {
+    "median": 0.139,
+    "min": 0.1349,
+    "max": 0.1422
+   },
+   "len_tv_vs_dev": {
+    "median": 0.1236,
+    "min": 0.1194,
+    "max": 0.1269
+   },
+   "dev_inside_band": {
+    "h2": false,
+    "ttr": false,
+    "top10": false
+   },
+   "trajectory": {
+    "interior_minimum_count": 6,
+    "of": 6,
+    "runs": [
+     {
+      "min_step": 30,
+      "depth": -0.0608,
+      "rise": 0.0505,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 30,
+      "depth": -0.06,
+      "rise": 0.0528,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 30,
+      "depth": -0.0598,
+      "rise": 0.0507,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 30,
+      "depth": -0.0593,
+      "rise": 0.0514,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 30,
+      "depth": -0.0575,
+      "rise": 0.0511,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 30,
+      "depth": -0.0581,
+      "rise": 0.0514,
+      "interior_minimum": true,
+      "n_steps": 150
+     }
+    ]
+   }
+  },
+  "H5ts_selfcite": {
+   "h2_within_word": {
+    "median": 2.9673,
+    "min": 2.9473,
+    "max": 2.984
+   },
+   "ttr": {
+    "median": 0.5365,
+    "min": 0.5315,
+    "max": 0.5455
+   },
+   "top10_mass": {
+    "median": 0.0857,
+    "min": 0.081,
+    "max": 0.0896
+   },
+   "len_tv_vs_dev": {
+    "median": 0.2601,
+    "min": 0.2492,
+    "max": 0.2659
+   },
+   "dev_inside_band": {
+    "h2": false,
+    "ttr": false,
+    "top10": false
+   },
+   "trajectory": {
+    "interior_minimum_count": 6,
+    "of": 6,
+    "runs": [
+     {
+      "min_step": 18,
+      "depth": -0.0234,
+      "rise": 0.0556,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 18,
+      "depth": -0.0224,
+      "rise": 0.0549,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 18,
+      "depth": -0.023,
+      "rise": 0.0558,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 18,
+      "depth": -0.022,
+      "rise": 0.0568,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 18,
+      "depth": -0.0215,
+      "rise": 0.0549,
+      "interior_minimum": true,
+      "n_steps": 150
+     },
+     {
+      "min_step": 18,
+      "depth": -0.0239,
+      "rise": 0.0559,
+      "interior_minimum": true,
+      "n_steps": 150
+     }
+    ]
+   }
+  }
+ }
+}

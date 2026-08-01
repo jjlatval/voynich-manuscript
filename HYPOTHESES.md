@@ -422,3 +422,43 @@ Development evidence only: rankings and Λ values inform which families earn
 upgraded implementations; no posterior over the register is claimed (decisions
 remain Λ-thresholded and prior-free per SS8.0(g)); any public statement uses the
 SS8.0(b) vocabulary only after a future vault unsealing under the budget.
+
+
+### 9.6 Round-1 amendment — 2026-08-01, after validity check + adversarial review,
+before the corrected scoring run
+
+1. **Reporting rule:** every Λ table leads with bits/token and includes both
+   baselines. No family may be described as "leading"/"winning" while any baseline
+   outscores it; the gap to the best baseline is reported as the model-inadequacy
+   margin. Round-1 conclusions are engineering guidance only (§9.5).
+2. **H2-lat normalization defect fixed:** v0.1's interior-transition renormalization
+   made it an improper (mass-divergent) distribution, biasing IN H2's FAVOR; caught
+   by an independent enumeration check and corrected before the rerun. H2 also gets
+   5 EM restarts (parity with H5-oth). Its remaining structural handicap — the
+   one-letter-per-symbol channel forces hidden Latin to Voynich word lengths
+   (2.5 vs 6.0) — is acknowledged; Λ values against H2-lat v0.1 must not steer
+   family triage until the variable-length channel (registered for round 2) runs.
+3. **Attribution ablations registered and scored with the rerun:** (a) pure cache
+   (delta=1, W=sheet), (b) frequency-weighted static-lexicon copy source,
+   (c) cache-augmented B0. The label "self-citation" may be attached to an H5-ts
+   margin only if recency-weighted copying beats all three held-out.
+4. **Sentinel floors:** numerical-zero events score the declared worst case
+   (uniform over (V+1)^(len+1)), never -1e9; floor-hit counts are reported and
+   must be zero or disclosed.
+5. **§7.6 parameter accounting** is emitted per model per fold in phase4_cv.json.
+6. **Fold assignment** is imbalanced (23/20/14/12/12; singleton strata all test in
+   fold 0). Kept unchanged for the round-1 rerun (only the H2 fix + additions
+   change); round 2 uses hash-offset round-robin, registered here.
+7. **Latin corpus:** round 1 used classical Caesar with (now removed) Gutenberg
+   boilerplate contamination; the cleaner is fixed and controls regenerated.
+   Round 2 registers a medieval/late Latin source (Vulgate) as primary with the
+   classical corpus as sensitivity.
+8. **Implementation-hash correction:** VAULT.md's cited hash 5a109d0 predates two
+   pre-scoring code changes (H5-ts candidate precomputation — perf only; Latin LM
+   over full a-z — substantive). The scoring-time commit for the corrected rerun
+   is cited in VAULT.md, and results JSONs are committed with it.
+9. **PPC:** sampler seed bug (shared copy-decision stream across replicates) fixed
+   before the §9.4 rerun; the §7.7 core line/paragraph statistics are unassessable
+   for all current samplers (none generates line structure) — **therefore no
+   family can currently pass §7.7 core, and the §8.0(c) H0-declaration clause
+   remains live.**
