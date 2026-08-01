@@ -314,3 +314,83 @@ everything and is uninformative).
   ciphers don't produce this shape" to the joint-signature form above; curated
   merge lists were replaced by the classified audit; the §7.4 protocol slip
   (scripts bypassing `corpus.py`) was fixed and logged in VAULT.md.
+
+
+---
+
+# Phase 4 addendum — hypothesis tournament, round 1 (2026-08-01, fourth session)
+
+*Protocol: HYPOTHESES.md §9 + §9.6, registered before scoring. Implementations
+committed pre-scoring (VAULT.md hashes; scoring-time commit `a6d8f6b` after the
+§9.6 fixes). Dev 5-fold CV over 81 physical sheets, 28,403 tokens; canonical
+per-fold BPE segmentation shared by all symbol-level models; **the vault remains
+sealed (0 of 8 evaluations used)**. Zero sentinel-floor hits; §7.6 parameter
+counts in `results/phase4_cv.json`.*
+
+## The table (per §9.6.1: bits/token first, baselines included)
+
+| Model | bits/token | class |
+|---|---|---|
+| **H5ts_freq ablation** (lexicon + edit-channel variation, no recency) | **10.72** | ablation |
+| B0_cache (lexicon + within-sheet cache) | 11.41 | baseline |
+| B0 (lexicon unigram + char backoff) | 11.49 | baseline |
+| H5ts_cache ablation (whole-sheet cache copy) | 11.77 | ablation |
+| B1 (symbol bigram) | 11.98 | baseline |
+| **H5-ts v0.1** (recency-weighted self-citation) | 11.99 | registered |
+| **H5-oth v0.1** (slot-HMM glossolalia) | 12.83 | registered |
+| **H2-lat v0.1** (verbose/homophonic channel, Latin) | 14.44 | registered |
+| **H1** (monoalphabetic, Latin) | 21.67 | registered |
+
+Pairwise Λ among registered families (log₁₀, 95% BCa CIs all excluding 0 by wide
+margins): H5-ts over H5-oth +7,202 [5,587, 9,257] (0.84 bits/token); H5-ts over
+H2-lat +20,983; everything over H1 by ~7–10 bits/token.
+
+## Findings
+
+1. **H1 is re-killed** (pipeline test passed): 21.7 bits/token, ~10 bits behind
+   everything — model-class failure, not optimizer failure (verified separately).
+2. **The H5-ts > H5-oth margin is NOT self-citation.** Per the §9.6.3 rule, the
+   label required recency-weighted copying to beat all three ablations; instead
+   the no-recency frequency-source variant beats it by 1.27 bits/token and the
+   whole-sheet cache beats it by 0.22. The margin was repetition + edit-similarity
+   structure; within-sheet recency adds nothing at this scale.
+3. **The field's best model of Voynichese** is the ablation: a frequent-word
+   lexicon whose tokens are generated as edit-channel variations of lexicon words
+   over a slot-HMM background (10.72 bits/token, 0.77 ahead of pure lexicon
+   memorization). Voynichese tokens are best explained as *morphic variations on a
+   core lexicon* — consistent with the chedy/shedy/qokeedy family structure and
+   with the spirit (not the sequential letter) of Timm & Schinner. This defines
+   round 2's target: promote a properly registered "lexicon + variation" generator
+   (H5 family upgrade or H6 component) and re-derive T&S's *local* copying claim
+   as a testable increment over it.
+4. **H2-lat v0.1 loses (14.44) but this must not steer triage** (§9.6.2): its
+   fixed-length channel forces hidden Latin words to 2.5-symbol Voynich lengths
+   (real Latin: 6.0) — a structural handicap; its normalization defect (which had
+   *favored* it) was caught by an independent enumeration check and fixed. The
+   variable-length channel is registered for round 2.
+5. **Posterior-predictive (§9.4):** all four registered families reproduce the
+   Phase 3 interior minimum (6/6 each — expected: all are symbol-level models),
+   and **all four fail every cheap-statistic band** (h2, TTR, top-10 mass).
+   Closest generator: H5-oth (h2 2.31 vs dev 2.05; TTR 0.30 vs 0.21; length TV
+   0.12). H2-lat generates 75% TTR — the same vocabulary explosion as the Phase 3
+   homophonic control, which the manuscript lacks. §7.7's core line/paragraph
+   statistics are unassessable for every current sampler, so **no family can pass
+   §7.7 core and the §8.0(c) H0 clause stays live.**
+
+## Verification
+
+Validity agent: edit channel proper (enumeration to 1e-6), SlotHMM proper, CV
+folds disjoint, no vault access path, Λ arithmetic reproduced to 0.1 — and it
+**caught H2-lat v0.1's improper likelihood** (mass-divergent; inflated in H2's
+favor), fixed before the canonical rerun. Adversarial critic: 2 critical + 4 major
++ 5 minor — all adopted as §9.6 (reporting rule, attribution ablations, parameter
+accounting, fold-offset registration for round 2, sentinel floors, corpus
+registration, hash-chain correction). The ablations then *overturned the round's
+provisional headline* — the strongest possible argument for the protocol.
+
+## Round 2 registrations (from §9.6 + findings)
+
+Variable-length H2 channel; medieval Latin (Vulgate) source; hash-offset folds;
+"lexicon + variation" generator as a prior-bearing registration; line/paragraph
+structure in samplers so §7.7 core becomes assessable; H5-ts edit≤3/W=400
+sensitivity alongside; external timestamping before any vault unsealing.
