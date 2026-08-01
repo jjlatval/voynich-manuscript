@@ -1,0 +1,1005 @@
+<title>Voynich MS 408 — Phase 2 Statistical Fingerprint</title>
+<style>
+  :root {
+    color-scheme: light;
+    --s3: #1baf7a; --s4: #eda100;
+    --page: #f7f6f3;
+    --surface: #fcfcfb;
+    --ink: #181613;
+    --ink-2: #52514e;
+    --muted: #898781;
+    --grid: #e1e0d9;
+    --baseline: #c3c2b7;
+    --border: rgba(11,11,11,0.10);
+    --s1: #2a78d6;  /* series blue */
+    --s2: #eb6834;  /* series orange */
+    --good: #0ca30c;
+    --good-text: #006300;
+    --wash: rgba(137,135,129,0.14);
+    --seq-100:#cde2fb; --seq-200:#9ec5f4; --seq-300:#6da7ec; --seq-400:#3987e5;
+    --seq-500:#256abf; --seq-600:#184f95; --seq-700:#0d366b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page: #0d0d0d; --surface: #1a1a19;
+      --ink: #f4f2ec; --ink-2: #c3c2b7; --muted: #898781;
+      --grid: #2c2c2a; --baseline: #383835; --border: rgba(255,255,255,0.10);
+      --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --good-text: #0ca30c;
+      --wash: rgba(137,135,129,0.18);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19;
+    --ink: #f4f2ec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --baseline: #383835; --border: rgba(255,255,255,0.10);
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --good-text: #0ca30c;
+    --wash: rgba(137,135,129,0.18);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 40px 24px 72px; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 10px;
+  }
+  h1 {
+    font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+    font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; margin: 0 0 10px;
+    text-wrap: balance; font-weight: 600;
+  }
+  .sub { color: var(--ink-2); max-width: 62ch; margin: 0 0 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; padding: 4px 11px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+  }
+  .chip b { color: var(--ink); font-weight: 600; }
+  .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); }
+  .chip code { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; color: var(--ink); }
+  h2 {
+    font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+    font-size: 21px; font-weight: 600; margin: 44px 0 6px;
+  }
+  .sect-note { color: var(--ink-2); font-size: 13.5px; margin: 0 0 16px; max-width: 78ch; }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 10px; margin-top: 22px;
+  }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 13px 15px 11px;
+  }
+  .kpi .label { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+  .kpi .value { font-size: 25px; font-weight: 600; line-height: 1.15; }
+  .kpi .note { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 18px 12px; min-width: 0;
+  }
+  .card.wide { grid-column: 1 / -1; }
+  .card h3 { margin: 0 0 2px; font-size: 15.5px; font-weight: 600; }
+  .card .desc { font-size: 12.5px; color: var(--ink-2); margin: 0 0 10px; max-width: 72ch; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--ink-2); margin: 2px 0 4px; flex-wrap: wrap; }
+  .legend .key { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .sw.line { width: 14px; height: 3px; border-radius: 2px; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font: 11px system-ui, -apple-system, sans-serif; fill: var(--muted); }
+  svg .vlab { fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+  svg .vlab.strong { fill: var(--ink); font-weight: 600; }
+  svg .gridln { stroke: var(--grid); stroke-width: 1; }
+  svg .axis { stroke: var(--baseline); stroke-width: 1; }
+  .mark { cursor: default; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mark { transition: opacity 0.12s; }
+  }
+  .tip {
+    position: fixed; z-index: 10; pointer-events: none; display: none;
+    background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 11px; font-size: 12.5px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.13); max-width: 260px;
+  }
+  .tip b { font-weight: 600; }
+  .tip .t2 { color: var(--ink-2); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .tablewrap { overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 12px 7px 0; vertical-align: top; border-bottom: 1px solid var(--grid); }
+  th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td .ok { color: var(--good-text); font-weight: 600; }
+  .verify { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+  .vcard { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .vcard .vh { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 5px; }
+  .vcard p { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .foot { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--grid); font-size: 12.5px; color: var(--muted); max-width: 80ch; }
+  a { color: var(--s1); }
+  :focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Voynich MS 408 · Beinecke Library · ZL / IT / GC transliterations</p>
+  <h1>Phases 0–9 — what nine rounds of pre-registered analysis establish</h1>
+  <p class="sub">Every known quantitative anomaly of Voynichese, reproduced from the
+  Zandbergen–Landini corpus, cross-checked against the Takahashi (IT) and Claston
+  v101 (GC) transliterations, and frozen as a golden validator battery. All
+  fine-grained numbers are computed on the <b>dev set only</b> — 18 of 101 physical
+  sheets (15.9% of tokens) are sealed in a pre-registered vault that no model may
+  fit on. 17 hypotheses registered with priors and a fully specified decision rule
+  before any scoring. Phase 3 treats the alphabet itself as a learnable latent
+  variable — with controls that changed our own headline claim.</p>
+  <div class="chips">
+    <span class="chip"><span class="dot"></span><b>7/7</b>&nbsp;blind + robustness checks agree</span>
+    <span class="chip"><span class="dot"></span><b>6/6</b>&nbsp;vault audit checks pass</span>
+    <span class="chip"><span class="dot"></span><b>66</b>&nbsp;adversarial-review findings closed</span>
+    <span class="chip"><span class="dot"></span><b>6</b>&nbsp;instruments killed by their own validation gates</span>
+    <span class="chip">freeze&nbsp;<code>2ea22993</code>&nbsp;→&nbsp;<code>789cb7e</code></span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="label">Word tokens (full)</div><div class="value">39,001</div><div class="note">8,112 types · lit: 37,919/8,114</div></div>
+    <div class="kpi"><div class="label">Conditional entropy h₂</div><div class="value">2.05<span style="font-size:14px;color:var(--muted)"> bits</span></div><div class="note">EVA · 3.82 at learned alphabet ≈ Latin</div></div>
+    <div class="kpi"><div class="label">Zipf slope, r 1–1000</div><div class="value">−1.03</div><div class="note">R² 0.98 · novel number</div></div>
+    <div class="kpi"><div class="label">Word-length mode</div><div class="value">5</div><div class="note">mean 4.96, near-symmetric</div></div>
+    <div class="kpi"><div class="label">Paragraphs starting with gallows</div><div class="value">82.5%</div><div class="note">published ≈ 85%</div></div>
+    <div class="kpi"><div class="label">A ↔ B lexical JSD</div><div class="value">0.48</div><div class="note">noise floor 0.19–0.26</div></div>
+  </div>
+
+  <h2>The four core anomalies</h2>
+  <p class="sect-note">Any decipherment hypothesis must generatively reproduce all of
+  these (HYPOTHESES.md §7.7). Hover any mark for exact values.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Zipf rank–frequency (log–log)</h3>
+      <p class="desc">Dev clean text, 5,884 types. Natural-language-like slope ≈ −1
+      over ranks 1–1000, with the famously flat head (−0.64 over ranks 1–100).</p>
+      <div class="legend">
+        <span class="key"><span class="sw line" style="background:var(--s1)"></span>observed</span>
+        <span class="key"><span class="sw line" style="background:var(--s2)"></span>fit, ranks 1–1000 (slope −1.03)</span>
+      </div>
+      <div id="zipf"></div>
+    </div>
+
+    <div class="card">
+      <h3>Word-length distribution</h3>
+      <p class="desc">Token lengths peak at 5 and fall off near-symmetrically — the
+      binomial-like shape Stolfi described. ML fit: 1 + Binomial(19, 0.21).</p>
+      <div class="legend">
+        <span class="key"><span class="sw" style="background:var(--s1)"></span>observed tokens</span>
+        <span class="key"><span class="sw line" style="background:var(--s2)"></span>binomial fit</span>
+      </div>
+      <div id="wl"></div>
+    </div>
+
+    <div class="card">
+      <h3>Conditional character entropy by scribe</h3>
+      <p class="desc">h₂ = H(next char | previous char), within words. The anomaly —
+      roughly one bit below every natural language — holds in all five of Lisa Fagin
+      Davis's hands. Structure is not one scribe's habit.</p>
+      <div id="scribeH2"></div>
+    </div>
+
+    <div class="card">
+      <h3>The line is a functional unit</h3>
+      <p class="desc">Line-initial words run longer; line-final words shorter, and
+      word-final <b>m</b> concentrates overwhelmingly at line end (71% of all
+      m-final tokens, vs an 11% baseline).</p>
+      <div id="linefx"></div>
+    </div>
+
+    <div class="card wide">
+      <h3>Currier A vs B — signature vocabulary (per 1,000 tokens, log scale)</h3>
+      <p class="desc">The two "languages" share a grammar but swap lexicons:
+      <b>daiin/chol/chor</b> carry A; <b>chedy/shedy/qok-</b> words carry B —
+      <b>qokeedy</b> never occurs in A at all. Equalized Jensen–Shannon divergence
+      0.48 against a self-split noise floor of 0.19–0.26; the split survives inside
+      the herbal section alone (0.58).</p>
+      <div class="legend">
+        <span class="key"><span class="sw" style="background:var(--s1);border-radius:50%"></span>Currier A (9,531 tokens)</span>
+        <span class="key"><span class="sw" style="background:var(--s2);border-radius:50%"></span>Currier B (20,117 tokens)</span>
+      </div>
+      <div id="ab"></div>
+    </div>
+
+    <div class="card wide">
+      <h3>The alphabet is the experiment — h₂ across three transliterations</h3>
+      <p class="desc">The same manuscript, transliterated three ways. ZL and IT both
+      use decomposed EVA and agree (2.05 / 2.08). GC's v101 alphabet composes the
+      glyph groups EVA spells out (v101 <b>m</b> = EVA <b>iin</b>): 69 symbols
+      instead of 24, and h₂ rises to 2.61 — closing roughly half the gap to Latin
+      while word length falls to mean 3.9. Alphabet choice moves the famous anomaly
+      exactly the way the verbose-cipher family predicts, which is why Phase 3
+      treats tokenization as a learnable latent variable. Word-level invariants
+      (Zipf, A/B split, scribe ordering) are unchanged in all three.</p>
+      <div id="translit"></div>
+    </div>
+
+    <div class="card wide">
+      <h3>Phase 3 — the merge dividend: description length vs. learned merges</h3>
+      <p class="desc">Frequency-BPE over within-word glyph streams, two-part MDL
+      (with end-of-word events) tracked at every merge, identical pipeline for
+      twelve corpora. Natural language (Latin) keeps compressing for 400+ merges —
+      digraphs, syllables, morphs all pay. A <b>deterministic verbose-ciphered
+      Latin</b> starts Voynich-like (h₂ 1.93) but the pipeline inverts the cipher
+      (boundary precision 0.99) and then compresses like plain Latin.
+      <b>Voynichese bottoms out at ~32 merges and then rises</b> (V=55, where h₂ =
+      3.82 ≈ Latin's 3.90 at the same alphabet size — the famous entropy anomaly is
+      a tokenization-granularity artifact; the h₂ curves cross at V≈58). A
+      <b>homophonic</b> cipher also produces an interior minimum — but explodes the
+      vocabulary (75% type/token ratio vs Voynichese's language-like 21%) and
+      leaves words long (5.9 vs 2.5 symbols at optimum). No control reproduces the
+      joint signature: <i>interior minimum ∧ 2.5-symbol words ∧ 21% TTR ∧ slot
+      grammar</i>. Sharpest null (not plotted): ZL's own tokens with type-consistently
+      scrambled spellings compress monotonically — real Voynichese rises because
+      its glyph grammar already explains its words better than memorizing them.</p>
+      <div class="legend">
+        <span class="key"><span class="sw line" style="background:var(--s1)"></span>Voynichese (ZL)</span>
+        <span class="key"><span class="sw line" style="background:var(--s2)"></span>Latin</span>
+        <span class="key"><span class="sw line" style="background:var(--s3, #1baf7a)"></span>verbose cipher (deterministic)</span>
+        <span class="key"><span class="sw line" style="background:var(--s4, #eda100)"></span>verbose cipher (homophonic)</span>
+      </div>
+      <div id="mdl"></div>
+    </div>
+
+    <div class="card wide">
+      <h3>Phase 4 — hypothesis tournament, round 1 (dev cross-validation; vault sealed, 0/8 used)</h3>
+      <p class="desc">Each registered hypothesis implemented as a generative model
+      (committed before scoring), scored by held-out bits/token on 5-fold CV over 81
+      dev sheets. <b>H1 monoalphabetic is re-killed</b> (21.7, ~10 bits behind).
+      <b>H2-lat v0.1 loses but is structurally handicapped</b> (its fixed-length
+      channel forces Latin into 2.5-symbol words) — no triage from it. The registered
+      review rule required recency-weighted "self-citation" to beat its own
+      ablations; it didn't: <b>a no-recency lexicon + edit-variation model is the
+      best in the field</b> (10.72) — Voynichese tokens read as morphic variations
+      on a core lexicon, not recent-line copying. All families fail the
+      posterior-predictive bands; none can yet model line structure, so the
+      "no registered model adequate" clause stays live.</p>
+      <div class="legend">
+        <span class="key"><span class="sw" style="background:var(--s1)"></span>registered hypothesis</span>
+        <span class="key"><span class="sw" style="background:var(--s2)"></span>attribution ablation</span>
+        <span class="key"><span class="sw" style="background:var(--muted)"></span>baseline</span>
+      </div>
+      <div id="p4"></div>
+    </div>
+
+    <div class="card wide">
+      <h3>Phase 5 — the label cribs: what the pictures' names can tell us</h3>
+      <p class="desc">The only multimodal anchor available without images is the
+      IVTFF taxonomy recording <i>what kind of drawn thing</i> each label names. Two
+      results. <b>The zodiac crib returns a decisive negative:</b> 264 nymph labels
+      across 10 dev pages yield 230 distinct types, 205 of them appearing exactly
+      once — a repeating ~30-name day cycle would need a type/token ratio near 0.11,
+      the observed is 0.87. A ring-aware, rotation-invariant redo (each page has 2–3
+      concentric label rings with clock angles in the raw IVTFF — the first pass
+      flattened them, which review caught) finds no positional structure either.
+      Distinct-name readings — each nymph bearing its own star or degree name —
+      remain fully consistent and untouched. <b>Second: label vocabulary is partly
+      disjoint from running-text vocabulary.</b> Six of seven label types fall below
+      a held-out coverage baseline, container labels extremely so: 89% of them never
+      occur in running text at all.</p>
+      <div class="legend">
+        <span class="key"><span class="sw" style="background:var(--s1)"></span>share of label tokens found in running text</span>
+        <span class="key"><span class="sw" style="background:var(--muted)"></span>held-out coverage baseline (95% CI)</span>
+      </div>
+      <div id="p5"></div>
+    </div>
+
+    <div class="card wide">
+      <h3>Phase 6 — H4, the line, and a test that couldn't work</h3>
+      <p class="desc">I recommended the nomenclator/codebook reading (H4) after
+      Phase 5, then registered a test for it: fit the word grammar on <i>types</i>
+      (a codebook makes a lexicon) versus <i>tokens</i> (a process makes text).
+      Token-fitting won decisively — which looked like evidence against H4 until an
+      independent reviewer ran the same statistic on a corpus generated
+      <b>under H4's own story</b>, where token-fitting also won. Token-fitting is
+      simply the maximum-likelihood estimator for a frequency-weighted test set; it
+      wins on every corpus with non-uniform word frequencies, including every
+      codebook ever written. <b>The test was unsatisfiable by design and is
+      withdrawn</b>, along with two other interpretations. New binding rule: no
+      directional test may be registered until it is validated against a simulation
+      of its own alternative. The round's real result came from fixing my own
+      broken line model: conditioning the <b>grammar</b> on line position (not, as
+      I first built it, a class-conditional lexicon) gains 0.205 bits/token and is
+      the best model yet. The line conditions word <i>form</i>, not word
+      <i>identity</i>.</p>
+      <div class="legend">
+        <span class="key"><span class="sw" style="background:var(--s2)"></span>Δ bits/token favouring token-fitting (all positive = no discrimination)</span>
+      </div>
+      <div id="p6"></div>
+    </div>
+
+    <div class="card wide">
+      <h3>Phase 7 — the model that wins at prediction can't write Voynichese</h3>
+      <p class="desc">The deferred generative check finally ran. Both models were
+      sampled into full line-structured corpora and measured against the frozen
+      core statistics. <b>Both fail every one.</b> The Phase 6 winner —
+      best-in-field on held-out bits/token — under-produces paragraph-initial
+      gallows by about sevenfold, under-produces line-final <b>m</b> by four to
+      sixteenfold, inverts the line-initial/medial length gradient, and invents
+      roughly twice too many distinct words. Held-out likelihood and generative
+      adequacy come apart sharply, so no hypothesis may be preferred on likelihood
+      alone, and the "no registered model is adequate" clause stays live — now
+      demonstrated rather than merely unaddressed. These four numbers are the bar
+      any future model has to clear.</p>
+      <div class="legend">
+        <span class="key"><span class="sw" style="background:var(--s1)"></span>observed (dev)</span>
+        <span class="key"><span class="sw" style="background:var(--s2)"></span>generated by the Phase 6 winner (24 corpora)</span>
+        <span class="key"><span class="sw" style="background:var(--muted)"></span>generated without line conditioning</span>
+      </div>
+      <div id="p7"></div>
+    </div>
+
+    <div class="card wide">
+      <h3>Phase 8 — the layout layer: three instruments, three failed gates</h3>
+      <p class="desc">Phase 7 showed our models under-produce paragraph-initial
+      gallows sevenfold, which looks like a formatting overlay rather than anything
+      a plaintext would produce. Three instruments were built to test it; all three
+      failed their validation gates. The third looked like a clean success — it
+      passed a two-sided gate and returned a tidy verdict — until review found its
+      model was <b>not a decodable code</b> (it strips a gallows without recording
+      which one), and charging the missing bits flipped the gate. The verdict was
+      withdrawn. What survives needed no gate: a direct lexical check of whether
+      each rewrite lands on forms the text uses elsewhere. <b>m→iin lands exactly on
+      the baseline</b> and gallows-stripping nearly so — both behave like real
+      rewrites — while stripping line-initial <b>s</b> goes backwards. The three
+      registered rules are not one phenomenon.</p>
+      <div class="legend">
+        <span class="key"><span class="sw" style="background:var(--muted)"></span>before rewrite</span>
+        <span class="key"><span class="sw" style="background:var(--s1)"></span>after rewrite</span>
+        <span class="key"><span class="sw line" style="background:var(--s2)"></span>baseline for line-final tokens (0.701)</span>
+      </div>
+      <div id="p8"></div>
+    </div>
+
+    <div class="card wide">
+      <h3>Phase 9 — a productive alternation system, measured against four nulls</h3>
+      <p class="desc">The attestation approach, generalised from three hand-picked rules to a
+      screen over 364 candidate word-edge rewrites: does applying rule A→B land on a word the
+      manuscript actually uses? The validation gate passed — the procedure recovers a planted
+      alternation and stays silent on structureless text — so for the first time in four
+      phases a result is reportable. But the weakest null flatters it: a type-shuffle destroys
+      the very affixes the rules operate on. Against progressively stronger nulls the count
+      falls from 186 to <b>38 rules that survive all four</b>, each survivor set a strict
+      subset of the last. The survivors are the alternations Voynich researchers have
+      described informally for decades — <b>sh~ch</b>, the <b>qo-</b> prefix, the
+      <b>-y/-dy/-edy</b> suffix family — now quantified at z = 15–38 and replicated on a
+      second transliteration (13 of the top 14). Productive alternation is generated by
+      natural-language morphology <i>and</i> by systematic generators alike, so this
+      constrains both families and adjudicates neither.</p>
+      <div class="legend">
+        <span class="key"><span class="sw" style="background:var(--s1)"></span>attested in the manuscript</span>
+        <span class="key"><span class="sw" style="background:var(--muted)"></span>strongest null (stem/affix recombination)</span>
+      </div>
+      <div id="p9"></div>
+    </div>
+
+    <div class="card wide">
+      <h3>Scribe-versus-scribe lexical divergence (equalized JSD)</h3>
+      <p class="desc">Hands 2 and 3 — different physical handwriting — are lexically
+      indistinguishable (0.28 ≈ noise floor): two scribes producing one system. Hand 1
+      differs from every B-hand because it writes Currier A, so language, not scribal
+      identity, drives the lexicon. Hand 4 is data-poor (526 tokens) — read with care.</p>
+      <div id="jsd"></div>
+    </div>
+  </div>
+
+  <h2>Three-layer verification</h2>
+  <div class="verify">
+    <div class="vcard"><div class="vh"><span class="chip" style="padding:2px 9px"><span class="dot"></span>pass</span> Blind recomputation</div>
+      <p>Five independent agents — pure-stdlib Python, awk/shell, pandas, plus one
+      per IT and GC corpus — re-derived 50+ statistics from the raw TSVs without
+      access to the battery code or results. Every value agreed to the last digit.</p></div>
+    <div class="vcard"><div class="vh"><span class="chip" style="padding:2px 9px"><span class="dot"></span>pass</span> Vault audit</div>
+      <p>Disjointness &amp; completeness, physical-sheet integrity, proportions,
+      stratification, byte-identical deterministic re-run, and documented checksums:
+      six of six checks verified by direct recomputation.</p></div>
+    <div class="vcard"><div class="vh"><span class="chip" style="padding:2px 9px"><span class="dot"></span>fixed</span> Adversarial pre-registration review</div>
+      <p>Three critic rounds found 37 findings across the ground rules (unenforceable
+      freeze, vault leakage), the priors registration (Λ undefined, unscoreable H0),
+      and the Phase 3 methods — where review-demanded controls (homophonic cipher,
+      end-of-word coding fix) materially changed a headline claim. All closed the
+      same day, before any modeling or scoring.</p></div>
+  </div>
+
+  <h2>Against the published record</h2>
+  <p class="sect-note">Full citations in results/REPORT.md. "Novel" = no published
+  numeric value exists to replicate; ours becomes the reference number.</p>
+  <div class="tablewrap card" style="padding:6px 18px 10px">
+  <table>
+    <tr><th>Invariant</th><th>This corpus</th><th>Published</th><th>Verdict</th></tr>
+    <tr><td>Tokens / word types</td><td class="num">39,001 / 8,112</td><td>37,919 / 8,114 — Reddy &amp; Knight 2011, Currier transcription</td><td class="num"><span class="ok">✓ consistent</span></td></tr>
+    <tr><td>daiin share of Currier A</td><td class="num">4.53%</td><td>4.5% — Bowern &amp; Lindemann 2021</td><td class="num"><span class="ok">✓ exact</span></td></tr>
+    <tr><td>chedy share of Currier B</td><td class="num">2.15%</td><td>2.1% — Bowern &amp; Lindemann 2021</td><td class="num"><span class="ok">✓ exact</span></td></tr>
+    <tr><td>h₁ character entropy (no-space stream)</td><td class="num">3.865 bits</td><td>3.862 — Zandbergen, ZL-EVA, voynich.nu</td><td class="num"><span class="ok">✓ exact</span></td></tr>
+    <tr><td>h₂ conditional entropy</td><td class="num">2.05–2.27 (3 conventions)</td><td>1.836 (Zandbergen ZL-EVA) · 2.22 (Bennett 1976) · Latin 3.13–3.27; below all 250 languages sampled by B&amp;L</td><td class="num"><span class="ok">✓ band</span></td></tr>
+    <tr><td>Zandbergen's exact convention (H(pairs)−H(unigrams), all registers, ?/@ stripped)</td><td class="num">1.8425 (h₁ 3.8654)</td><td>1.836 (h₁ 3.862) — voynich.nu; Δ ≤ 0.007, his older ZL file</td><td class="num"><span class="ok">✓ replicated</span></td></tr>
+    <tr><td>IT full-corpus token count</td><td class="num">37,919</td><td>37,919 — Reddy &amp; Knight 2011 (confirms their corpus was Takahashi's)</td><td class="num"><span class="ok">✓ exact</span></td></tr>
+    <tr><td>Zipf slope (ranks 1–1000)</td><td class="num">−1.03, R² 0.98</td><td>only qualitative ("~inverse", Landini 2001)</td><td class="num"><b>novel</b></td></tr>
+    <tr><td>Heaps' law β</td><td class="num">0.72</td><td>none published; hapax ≈ half of types</td><td class="num"><b>novel</b></td></tr>
+    <tr><td>Word length</td><td class="num">mode 5, mean 4.96</td><td>narrow binomial, common words 4–5 letters — R&amp;K 2011; Stolfi's 1+B(9,½) is over types in his glyphification</td><td class="num"><span class="ok">✓</span></td></tr>
+    <tr><td>Paragraph-initial gallows</td><td class="num">82.5% dev · 83.7% full</td><td>≈85% — Bowern &amp; Lindemann 2021</td><td class="num"><span class="ok">✓</span></td></tr>
+    <tr><td>p/f concentration, paragraph-initial lines</td><td class="num">15× other lines</td><td>"90–95% in first lines" — Currier 1976</td><td class="num"><span class="ok">✓</span></td></tr>
+    <tr><td>m-final tokens at line end</td><td class="num">71.3%</td><td>85% — Currier 1976, his transliteration</td><td class="num"><span class="ok">✓ band</span></td></tr>
+    <tr><td>Scribes ↔ languages</td><td class="num">H1=A; H2,3,5=B</td><td>scribe 1 writes A, scribes 2–5 write B — Davis 2020 / B&amp;L 2021</td><td class="num"><span class="ok">✓</span></td></tr>
+  </table>
+  </div>
+
+  <p class="foot">Dev scope = 187 folio sides / 28,403 clean running-text tokens
+  (ZL); vault = 40 sides sealed before any fitting (VAULT.md, unsealing budget: 8).
+  Character statistics are alphabet-dependent by pre-registered caveat — Phase 3
+  treats tokenization as a latent variable. 17 hypotheses registered with priors and
+  a Λ-thresholded, prior-free decision rule (HYPOTHESES.md §8) before any scoring.
+  Sources: Zandbergen (voynich.nu), Bennett 1976, Currier 1976, Stolfi 2000, Landini
+  2001, Reddy &amp; Knight 2011, Davis 2020, Bowern &amp; Lindemann 2021,
+  arXiv:2604.25979. Corpora: Zandbergen–Landini ZL3b, Takahashi IT2a, Claston GC2a
+  (v101) — all courtesy R. Zandbergen &amp; the EVMT project.</p>
+</div>
+
+<div class="tip" id="tip"></div>
+
+<script>
+(function () {
+  const ZIPF = [[1,666],[2,439],[3,403],[4,377],[5,347],[6,305],[7,301],[8,286],[9,263],[10,254],[12,241],[13,239],[15,230],[16,229],[18,210],[21,177],[23,160],[26,148],[29,133],[33,120],[37,115],[42,106],[48,94],[54,84],[61,79],[69,71],[78,61],[88,53],[99,49],[112,42],[127,38],[144,32],[162,28],[184,25],[208,21],[235,19],[266,16],[301,14],[341,12],[385,11],[436,9],[494,8],[559,7],[632,6],[716,5],[810,4],[917,4],[1038,3],[1175,3],[1330,2],[1505,2],[1703,2],[1928,2],[2183,1],[2471,1],[2797,1],[3166,1],[3584,1],[4057,1],[4592,1],[5198,1],[5884,1]];
+  const ZFIT = { slope: -1.0324, icpt: 3.6697 };
+  const WL = {1:940,2:1866,3:2693,4:5118,5:7061,6:5548,7:3229,8:1275,9:467,10:142,11:41,12:13,13:8,14:2};
+  const WLFIT = {1:333.3,2:1669.4,3:3960.2,4:5915.2,5:6236.6,6:4931.6,7:3033.1,8:1484.7,9:587.0,10:189.1,11:49.8,12:10.7,13:1.9,14:0.3};
+  const H2 = {1:2.0721,2:1.8463,3:1.9575,4:2.1842,5:2.0094};
+  const TOK = {1:8283,2:9108,3:9192,4:526,5:838};
+  const JSD = {"1_2":0.5166,"1_3":0.511,"1_4":0.6707,"1_5":0.6671,"2_3":0.2845,"2_4":0.6623,"2_5":0.527,"3_4":0.6751,"3_5":0.5834,"4_5":0.6663};
+  const SIG = [["daiin",45.03,13.15],["chol",24.18,4.19],["s",17.63,4.56],["chor",14.97,1.11],["shol",11.31,2.17],["dy",10.54,4.93],["cthy",7.43,0.27],["ol",10.31,18.25],["aiin",8.21,15.65],["qokain",0.44,13.1],["qokeedy",0,12.68],["chedy",0.11,21.27],["shedy",0.22,18.25]];
+  const LINE = { len: [["initial",5.416],["medial",4.928],["final",4.716]],
+                 m: [["initial",0.43],["medial",0.88],["final",16.09]] };
+
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const tip = document.getElementById('tip');
+  function hover(el, html) {
+    el.classList.add('mark');
+    el.addEventListener('mousemove', e => {
+      tip.innerHTML = html; tip.style.display = 'block';
+      const w = tip.offsetWidth, x = Math.min(e.clientX + 14, innerWidth - w - 10);
+      tip.style.left = x + 'px'; tip.style.top = (e.clientY + 16) + 'px';
+    });
+    el.addEventListener('mouseleave', () => tip.style.display = 'none');
+  }
+  const S = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs, parent) {
+    const el = document.createElementNS(S, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+  function chart(id, w, h) {
+    const svg = svgEl('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img' });
+    document.getElementById(id).appendChild(svg);
+    return svg;
+  }
+  const fmt = n => n.toLocaleString('en-US');
+
+  function renderAll() {
+  for (const id of ['zipf', 'wl', 'scribeH2', 'linefx', 'ab', 'translit', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'jsd'])
+    document.getElementById(id).replaceChildren();
+
+  /* ---- Zipf log-log ---- */
+  (function () {
+    const W = 480, H = 300, L = 44, R = 14, T = 12, B = 34;
+    const svg = chart('zipf', W, H);
+    const xmax = Math.log10(6000), ymax = Math.log10(700);
+    const X = v => L + Math.log10(v) / xmax * (W - L - R);
+    const Y = v => T + (1 - Math.log10(v) / ymax) * (H - T - B);
+    for (const d of [1, 10, 100, 1000]) {
+      svgEl('line', { x1: X(d), x2: X(d), y1: T, y2: H - B, class: 'gridln' }, svg);
+      svgEl('text', { x: X(d), y: H - B + 16, 'text-anchor': 'middle' }, svg).textContent = fmt(d);
+    }
+    for (const d of [1, 10, 100]) {
+      svgEl('line', { x1: L, x2: W - R, y1: Y(d), y2: Y(d), class: 'gridln' }, svg);
+      svgEl('text', { x: L - 6, y: Y(d) + 4, 'text-anchor': 'end' }, svg).textContent = fmt(d);
+    }
+    svgEl('line', { x1: L, x2: W - R, y1: H - B, y2: H - B, class: 'axis' }, svg);
+    svgEl('text', { x: (L + W - R) / 2, y: H - 4, 'text-anchor': 'middle' }, svg).textContent = 'rank';
+    svgEl('text', { x: 12, y: T + 10 }, svg).textContent = 'freq';
+    const fy = r => Math.pow(10, ZFIT.icpt + ZFIT.slope * Math.log10(r));
+    const r0 = Math.pow(10, (ZFIT.icpt - Math.log10(650)) / -ZFIT.slope); // clamp fit to plot top
+    svgEl('line', { x1: X(r0), y1: Y(fy(r0)), x2: X(1000), y2: Y(fy(1000)),
+      stroke: css('--s2'), 'stroke-width': 2, 'stroke-dasharray': '6 5', 'stroke-linecap': 'round' }, svg);
+    svgEl('polyline', { points: ZIPF.map(p => `${X(p[0])},${Y(p[1])}`).join(' '),
+      fill: 'none', stroke: css('--s1'), 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+    for (const [r, f] of ZIPF) {
+      const g = svgEl('circle', { cx: X(r), cy: Y(f), r: 7, fill: 'transparent' }, svg);
+      hover(g, `<b>rank ${fmt(r)}</b> · freq ${fmt(f)}<div class="t2">fit predicts ${fy(r).toFixed(1)}</div>`);
+    }
+  })();
+
+  /* ---- word length ---- */
+  (function () {
+    const W = 480, H = 300, L = 46, R = 12, T = 14, B = 34;
+    const svg = chart('wl', W, H);
+    const ks = Object.keys(WL).map(Number), ymax = 7500;
+    const bw = (W - L - R) / ks.length;
+    const X = k => L + (k - 1) * bw, Y = v => T + (1 - v / ymax) * (H - T - B);
+    for (const d of [0, 2500, 5000, 7500]) {
+      svgEl('line', { x1: L, x2: W - R, y1: Y(d), y2: Y(d), class: d ? 'gridln' : 'axis' }, svg);
+      if (d) svgEl('text', { x: L - 6, y: Y(d) + 4, 'text-anchor': 'end' }, svg).textContent = fmt(d);
+    }
+    for (const k of ks) {
+      const v = WL[k], barw = Math.min(bw - 2, 24), x = X(k) + (bw - barw) / 2, y = Y(v);
+      const bh = H - B - y;
+      const rr = Math.min(4, bh);
+      const bar = svgEl('path', { d: `M${x},${H - B} v${-(bh - rr)} q0,${-rr} ${rr},${-rr} h${barw - 2 * rr} q${rr},0 ${rr},${rr} v${bh - rr} z`,
+        fill: css('--s1') }, svg);
+      hover(bar, `<b>length ${k}</b> · ${fmt(v)} tokens<div class="t2">${(100 * v / 28403).toFixed(1)}% · fit ${fmt(Math.round(WLFIT[k]))}</div>`);
+      svgEl('text', { x: X(k) + bw / 2, y: H - B + 16, 'text-anchor': 'middle' }, svg).textContent = k;
+    }
+    svgEl('polyline', { points: ks.map(k => `${X(k) + bw / 2},${Y(WLFIT[k])}`).join(' '),
+      fill: 'none', stroke: css('--s2'), 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+    for (const k of ks) {
+      svgEl('circle', { cx: X(k) + bw / 2, cy: Y(WLFIT[k]), r: 4, fill: css('--s2'),
+        stroke: css('--surface'), 'stroke-width': 2 }, svg);
+    }
+    svgEl('text', { x: (L + W - R) / 2, y: H - 4, 'text-anchor': 'middle' }, svg).textContent = 'word length (EVA characters)';
+  })();
+
+  /* ---- scribe h2 ---- */
+  (function () {
+    const W = 480, H = 300, L = 40, R = 14, T = 16, B = 46;
+    const svg = chart('scribeH2', W, H);
+    const ymax = 3.6;
+    const Y = v => T + (1 - v / ymax) * (H - T - B);
+    // Latin reference band 3.13–3.27
+    svgEl('rect', { x: L, y: Y(3.27), width: W - L - R, height: Y(3.13) - Y(3.27), fill: css('--wash') }, svg);
+    svgEl('text', { x: W - R - 4, y: Y(3.27) - 5, 'text-anchor': 'end' }, svg).textContent = 'medieval Latin h₂ ≈ 3.1–3.3';
+    for (const d of [0, 1, 2, 3]) {
+      svgEl('line', { x1: L, x2: W - R, y1: Y(d), y2: Y(d), class: d ? 'gridln' : 'axis' }, svg);
+      if (d) svgEl('text', { x: L - 6, y: Y(d) + 4, 'text-anchor': 'end' }, svg).textContent = d.toFixed(1);
+    }
+    const hands = Object.keys(H2);
+    const bw = (W - L - R) / hands.length;
+    hands.forEach((h, i) => {
+      const v = H2[h], barw = 24, x = L + i * bw + (bw - barw) / 2, y = Y(v);
+      const bh = H - B - y, rr = 4;
+      const bar = svgEl('path', { d: `M${x},${H - B} v${-(bh - rr)} q0,${-rr} ${rr},${-rr} h${barw - 2 * rr} q${rr},0 ${rr},${rr} v${bh - rr} z`,
+        fill: css('--s1') }, svg);
+      hover(bar, `<b>Hand ${h}</b> · h₂ = ${v.toFixed(2)} bits<div class="t2">${fmt(TOK[h])} clean text tokens${h === '4' ? ' — data-poor' : ''}</div>`);
+      svgEl('text', { x: x + barw / 2, y: y - 6, 'text-anchor': 'middle', class: 'vlab strong' }, svg).textContent = v.toFixed(2);
+      svgEl('text', { x: L + i * bw + bw / 2, y: H - B + 16, 'text-anchor': 'middle' }, svg).textContent = 'Hand ' + h;
+      svgEl('text', { x: L + i * bw + bw / 2, y: H - B + 30, 'text-anchor': 'middle' }, svg).textContent = h === '1' ? 'lang A' : (h === '4' ? 'unassigned' : 'lang B');
+    });
+    svgEl('text', { x: 10, y: T + 2 }, svg).textContent = 'bits';
+  })();
+
+  /* ---- line effects ---- */
+  (function () {
+    const W = 480, H = 300, midgap = 40;
+    const svg = chart('linefx', W, H);
+    const half = (W - midgap) / 2;
+    function panel(x0, data, ymax, title, unit, fmtv) {
+      const L = x0 + 36, R = x0 + half - 6, T = 34, B = 46;
+      svgEl('text', { x: x0 + 36, y: 16, class: 'vlab' }, svg).textContent = title;
+      svgEl('line', { x1: L, x2: R, y1: H - B, y2: H - B, class: 'axis' }, svg);
+      const Y = v => T + (1 - v / ymax) * (H - T - B);
+      const bw = (R - L) / data.length;
+      data.forEach(([k, v], i) => {
+        const barw = 24, x = L + i * bw + (bw - barw) / 2, y = Y(v);
+        const bh = H - B - y, rr = Math.min(4, bh);
+        const bar = svgEl('path', { d: `M${x},${H - B} v${-(bh - rr)} q0,${-rr} ${rr},${-rr} h${barw - 2 * rr} q${rr},0 ${rr},${rr} v${bh - rr} z`,
+          fill: css('--s1') }, svg);
+        hover(bar, `<b>${k}</b> · ${fmtv(v)}`);
+        svgEl('text', { x: x + barw / 2, y: y - 6, 'text-anchor': 'middle', class: 'vlab strong' }, svg).textContent = fmtv(v);
+        svgEl('text', { x: L + i * bw + bw / 2, y: H - B + 16, 'text-anchor': 'middle' }, svg).textContent = k;
+      });
+      svgEl('text', { x: x0 + 36, y: 29, class: '' }, svg).textContent = unit;
+    }
+    panel(0, LINE.len, 6.5, 'mean word length', 'by position in line', v => v.toFixed(2));
+    panel(half + midgap, LINE.m, 18, 'words ending in “m”', '% by position in line', v => v.toFixed(1) + '%');
+  })();
+
+  /* ---- A/B dumbbells ---- */
+  (function () {
+    const rows = SIG.slice().sort((a, b) => (Math.log10((b[1]+0.05)/(b[2]+0.05))) - (Math.log10((a[1]+0.05)/(a[2]+0.05))));
+    const W = 960, rh = 30, L = 82, R = 30, T = 26, B = 34;
+    const H = T + B + rows.length * rh;
+    const svg = chart('ab', W, H);
+    const xmin = Math.log10(0.06), xmax = Math.log10(60);
+    const X = v => L + (Math.log10(Math.max(v, 0.06)) - xmin) / (xmax - xmin) * (W - L - R);
+    for (const d of [0.1, 1, 10, 50]) {
+      svgEl('line', { x1: X(d), x2: X(d), y1: T - 8, y2: H - B, class: 'gridln' }, svg);
+      svgEl('text', { x: X(d), y: H - B + 16, 'text-anchor': 'middle' }, svg).textContent = d;
+    }
+    svgEl('text', { x: (L + W - R) / 2, y: H - 2, 'text-anchor': 'middle' }, svg).textContent = 'occurrences per 1,000 tokens (log scale)';
+    rows.forEach(([w, a, b], i) => {
+      const y = T + i * rh + rh / 2;
+      svgEl('text', { x: L - 10, y: y + 4, 'text-anchor': 'end', class: 'vlab', 'font-family': 'ui-monospace, Menlo, monospace' }, svg).textContent = w;
+      svgEl('line', { x1: X(a), x2: X(b), y1: y, y2: y, stroke: css('--baseline'), 'stroke-width': 2 }, svg);
+      const da = svgEl('circle', { cx: X(a), cy: y, r: 6, stroke: css('--surface'), 'stroke-width': 2,
+        fill: a === 0 ? 'transparent' : css('--s1') }, svg);
+      if (a === 0) {
+        da.setAttribute('stroke', css('--s1'));
+        const lab = svgEl('text', { x: X(a) + 12, y: y + 4, class: 'vlab',
+          stroke: css('--surface'), 'stroke-width': 4, 'paint-order': 'stroke' }, svg);
+        lab.textContent = 'absent in A';
+      }
+      const db = svgEl('circle', { cx: X(b), cy: y, r: 6, fill: css('--s2'), stroke: css('--surface'), 'stroke-width': 2 }, svg);
+      hover(da, `<b>${w}</b> in Currier A: ${a === 0 ? '<b>absent</b>' : a.toFixed(2) + ' / 1000'}`);
+      hover(db, `<b>${w}</b> in Currier B: ${b.toFixed(2)} / 1000`);
+    });
+  })();
+
+
+  /* ---- MDL trajectories ---- */
+  (function () {
+    const T3 = {
+      "Voynichese (ZL)": ["--s1", [[0,1.0],[2,0.9827],[4,0.9636],[6,0.9616],[8,0.9555],[10,0.9508],[15,0.9402],[20,0.9403],[25,0.9389],[32,0.9253],[40,0.9283],[50,0.9286],[60,0.9298],[80,0.9335],[100,0.9394],[120,0.9434],[160,0.9523],[200,0.9572],[240,0.9638],[280,0.9688],[320,0.9731],[360,0.9772],[400,0.9809]]],
+      "Latin": ["--s2", [[0,1.0],[2,0.9855],[4,0.9718],[6,0.9657],[8,0.96],[10,0.9489],[15,0.9318],[20,0.918],[25,0.9039],[32,0.8901],[40,0.8743],[50,0.8558],[60,0.8421],[80,0.8166],[100,0.8011],[120,0.7881],[160,0.7675],[200,0.7506],[240,0.7419],[280,0.7323],[320,0.726],[360,0.7191],[400,0.7121]]],
+      "verbose cipher": ["--s3", [[0,1.0],[2,0.9499],[4,0.9251],[6,0.8782],[8,0.8427],[10,0.7952],[15,0.746],[20,0.7138],[25,0.6999],[32,0.6799],[40,0.6651],[50,0.6457],[60,0.6325],[80,0.6085],[100,0.5915],[120,0.5793],[160,0.5617],[200,0.5481],[240,0.5389],[280,0.5327],[320,0.5267],[360,0.5214],[400,0.5168]]],
+      "homophonic": ["--s4", [[0,1.0],[2,0.9723],[4,0.9477],[6,0.9225],[8,0.9012],[10,0.8868],[15,0.8682],[20,0.8396],[25,0.8164],[32,0.8035],[40,0.7782],[50,0.7652],[60,0.7656],[80,0.7667],[100,0.7731],[120,0.7785],[160,0.7851],[200,0.7907],[240,0.7963],[280,0.8033],[320,0.8087],[360,0.8125],[400,0.8155]]],
+    };
+    const W = 960, H = 340, L = 46, R = 128, T = 16, B = 40;
+    const svg = chart('mdl', W, H);
+    const X = v => L + v / 400 * (W - L - R);
+    const Y = v => T + (1.02 - v) / (1.02 - 0.50) * (H - T - B);
+    for (const d of [0.5, 0.6, 0.7, 0.8, 0.9, 1.0]) {
+      svgEl('line', { x1: L, x2: W - R, y1: Y(d), y2: Y(d), class: d === 1.0 ? 'axis' : 'gridln' }, svg);
+      svgEl('text', { x: L - 6, y: Y(d) + 4, 'text-anchor': 'end' }, svg).textContent = d.toFixed(1);
+    }
+    for (const d of [0, 100, 200, 300, 400]) {
+      svgEl('text', { x: X(d), y: H - B + 16, 'text-anchor': 'middle' }, svg).textContent = d;
+    }
+    svgEl('text', { x: (L + W - R) / 2, y: H - 4, 'text-anchor': 'middle' }, svg).textContent = 'BPE merges learned';
+    svgEl('text', { x: 10, y: T + 2 }, svg).textContent = 'DL / DL0';
+    for (const [name, [tok, pts]] of Object.entries(T3)) {
+      svgEl('polyline', { points: pts.map(p => `${X(p[0])},${Y(p[1])}`).join(' '),
+        fill: 'none', stroke: css(tok), 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+      const last = pts[pts.length - 1];
+      svgEl('text', { x: X(last[0]) + 8, y: Y(last[1]) + 4, class: 'vlab' }, svg).textContent = name;
+      for (const [x, v] of pts) {
+        const g = svgEl('circle', { cx: X(x), cy: Y(v), r: 7, fill: 'transparent' }, svg);
+        hover(g, `<b>${name}</b> · ${x} merges<div class="t2">DL = ${(100 * v).toFixed(1)}% of start</div>`);
+      }
+    }
+    const zmin = [32, 0.9253];
+    svgEl('circle', { cx: X(zmin[0]), cy: Y(zmin[1]), r: 5, fill: css('--s1'),
+      stroke: css('--surface'), 'stroke-width': 2 }, svg);
+    svgEl('text', { x: X(zmin[0]) + 8, y: Y(zmin[1]) + 16, class: 'vlab strong' }, svg)
+      .textContent = 'interior minimum, then +6%';
+  })();
+
+  /* ---- transliteration h2 comparison ---- */
+  (function () {
+    const DATA = [
+      ["ZL — basic EVA", 2.045, "24 symbols · Zandbergen–Landini 3b · word len 4.96"],
+      ["IT — basic EVA", 2.084, "21 symbols · Takahashi · word len 5.07"],
+      ["GC — v101", 2.606, "69 symbols · Claston, composed glyphs · word len 3.88"],
+    ];
+    const W = 960, H = 240, L = 40, R = 16, T = 16, B = 40;
+    const svg = chart('translit', W, H);
+    const ymax = 3.6;
+    const Y = v => T + (1 - v / ymax) * (H - T - B);
+    svgEl('rect', { x: L, y: Y(3.27), width: W - L - R, height: Y(3.13) - Y(3.27), fill: css('--wash') }, svg);
+    svgEl('text', { x: W - R - 4, y: Y(3.27) - 5, 'text-anchor': 'end' }, svg).textContent = 'medieval Latin h₂ ≈ 3.1–3.3';
+    for (const d of [0, 1, 2, 3]) {
+      svgEl('line', { x1: L, x2: W - R, y1: Y(d), y2: Y(d), class: d ? 'gridln' : 'axis' }, svg);
+      if (d) svgEl('text', { x: L - 6, y: Y(d) + 4, 'text-anchor': 'end' }, svg).textContent = d.toFixed(1);
+    }
+    const bw = (W - L - R) / DATA.length;
+    DATA.forEach(([name, v, note], i) => {
+      const barw = 24, x = L + i * bw + (bw - barw) / 2, y = Y(v);
+      const bh = H - B - y, rr = 4;
+      const bar = svgEl('path', { d: `M${x},${H - B} v${-(bh - rr)} q0,${-rr} ${rr},${-rr} h${barw - 2 * rr} q${rr},0 ${rr},${rr} v${bh - rr} z`,
+        fill: i === 2 ? css('--s2') : css('--s1') }, svg);
+      hover(bar, `<b>${name}</b> · h₂ = ${v.toFixed(2)} bits<div class="t2">${note}</div>`);
+      svgEl('text', { x: x + barw / 2, y: y - 6, 'text-anchor': 'middle', class: 'vlab strong' }, svg).textContent = v.toFixed(2);
+      svgEl('text', { x: L + i * bw + bw / 2, y: H - B + 16, 'text-anchor': 'middle' }, svg).textContent = name;
+      svgEl('text', { x: L + i * bw + bw / 2, y: H - B + 30, 'text-anchor': 'middle' }, svg).textContent = note.split(' · ')[0];
+    });
+    svgEl('text', { x: 10, y: T + 2 }, svg).textContent = 'bits';
+  })();
+
+
+  /* ---- Phase 4 bits/token ---- */
+  (function () {
+    const DATA = [
+      ["lexicon + edit-variation (no recency)", 10.72, "abl", "best in field"],
+      ["lexicon + sheet cache", 11.41, "base", ""],
+      ["lexicon unigram (B0)", 11.49, "base", ""],
+      ["whole-sheet cache copy", 11.77, "abl", ""],
+      ["symbol bigram (B1)", 11.98, "base", ""],
+      ["H5-ts self-citation v0.1", 11.99, "reg", ""],
+      ["H5-oth slot-HMM v0.1", 12.83, "reg", ""],
+      ["H2-lat verbose cipher v0.1", 14.44, "reg", "handicapped"],
+      ["H1 monoalphabetic", 21.67, "reg", "re-killed"],
+    ];
+    const W = 960, rh = 30, L = 250, R = 90, T = 10, B = 36;
+    const H = T + B + DATA.length * rh;
+    const svg = chart('p4', W, H);
+    const X = v => L + (v - 10) / (22.5 - 10) * (W - L - R);
+    for (const d of [10, 14, 18, 22]) {
+      svgEl('line', { x1: X(d), x2: X(d), y1: T, y2: H - B, class: 'gridln' }, svg);
+      svgEl('text', { x: X(d), y: H - B + 16, 'text-anchor': 'middle' }, svg).textContent = d;
+    }
+    svgEl('text', { x: (L + W - R) / 2, y: H - 2, 'text-anchor': 'middle' }, svg)
+      .textContent = 'held-out bits per token (lower is better)';
+    const color = c => c === 'reg' ? css('--s1') : c === 'abl' ? css('--s2') : css('--muted');
+    DATA.forEach(([name, v, cls, note], i) => {
+      const y = T + i * rh + 4, bh = rh - 8;
+      const bar = svgEl('path', { d: `M${X(10)},${y} h${X(v) - X(10) - 4} q4,0 4,4 v${bh - 8} q0,4 -4,4 h${-(X(v) - X(10) - 4)} z`,
+        fill: color(cls) }, svg);
+      hover(bar, `<b>${name}</b> · ${v.toFixed(2)} bits/token${note ? '<div class="t2">' + note + '</div>' : ''}`);
+      svgEl('text', { x: L - 8, y: y + bh / 2 + 4, 'text-anchor': 'end', class: 'vlab' }, svg).textContent = name;
+      svgEl('text', { x: X(v) + 6, y: y + bh / 2 + 4, class: 'vlab strong' }, svg)
+        .textContent = v.toFixed(2) + (note ? ' · ' + note : '');
+    });
+  })();
+
+
+  /* ---- Phase 5 label lexicon disjointness ---- */
+  (function () {
+    const DATA = [
+      ["Lc  container (pharma)", 0.11, 0.61, 0.44, 0.78],
+      ["Lf  herb fragment", 0.56, 0.77, 0.72, 0.82],
+      ["Lz  zodiac element", 0.58, 0.77, 0.73, 0.81],
+      ["Ls  star", 0.60, 0.74, 0.65, 0.82],
+      ["L0  no clear element", 0.64, 0.83, 0.80, 0.86],
+      ["Lt  tube / tub", 0.65, 0.79, 0.70, 0.89],
+      ["Ln  nymph", 0.79, 0.83, 0.75, 0.92],
+    ];
+    const W = 960, rh = 34, L = 190, R = 60, T = 12, B = 38;
+    const H = T + B + DATA.length * rh;
+    const svg = chart('p5', W, H);
+    const X = v => L + v * (W - L - R);
+    for (const d of [0, 0.25, 0.5, 0.75, 1.0]) {
+      svgEl('line', { x1: X(d), x2: X(d), y1: T, y2: H - B, class: d ? 'gridln' : 'axis' }, svg);
+      svgEl('text', { x: X(d), y: H - B + 16, 'text-anchor': 'middle' }, svg)
+        .textContent = (d * 100) + '%';
+    }
+    svgEl('text', { x: (L + W - R) / 2, y: H - 2, 'text-anchor': 'middle' }, svg)
+      .textContent = 'share of label tokens that occur anywhere in running text';
+    DATA.forEach(([name, obs, base, lo, hi], i) => {
+      const y = T + i * rh + rh / 2;
+      svgEl('line', { x1: X(lo), x2: X(hi), y1: y, y2: y,
+        stroke: css('--muted'), 'stroke-width': 6, 'stroke-linecap': 'round',
+        opacity: 0.35 }, svg);
+      const bm = svgEl('circle', { cx: X(base), cy: y, r: 5, fill: css('--muted'),
+        stroke: css('--surface'), 'stroke-width': 2 }, svg);
+      hover(bm, `<b>${name.trim()}</b><div class="t2">baseline ${(base*100).toFixed(0)}% (95% CI ${(lo*100).toFixed(0)}–${(hi*100).toFixed(0)}%)</div>`);
+      const om = svgEl('circle', { cx: X(obs), cy: y, r: 7, fill: css('--s1'),
+        stroke: css('--surface'), 'stroke-width': 2 }, svg);
+      const below = obs < lo;
+      hover(om, `<b>${name.trim()}</b> · observed ${(obs*100).toFixed(0)}%<div class="t2">${below ? 'below baseline — distinct lexicon' : 'within baseline'}</div>`);
+      if (below) svgEl('line', { x1: X(obs) + 9, x2: X(lo) - 8, y1: y, y2: y,
+        stroke: css('--s1'), 'stroke-width': 1.5, 'stroke-dasharray': '3 3' }, svg);
+      svgEl('text', { x: L - 10, y: y + 4, 'text-anchor': 'end', class: 'vlab' }, svg)
+        .textContent = name;
+    });
+  })();
+
+
+  /* ---- Phase 6: T5 non-diagnosticity ---- */
+  (function () {
+    const DATA = [
+      ["Voynichese", 0.954, "the observation"],
+      ["Simulated H4 codebook (rank-matched)", 0.704, "H4's OWN story"],
+      ["Simulated H4 codebook (random)", 0.658, "H4's OWN story"],
+      ["Italian (Dante)", 0.911, "natural language"],
+      ["Latin (Caesar)", 0.693, "natural language"],
+      ["Type-shuffled Voynichese", 1.588, "null control"],
+      ["Shuffled Voynichese", 0.233, "null control"],
+      ["Homophonic cipher", 0.069, "cipher control"],
+    ];
+    const W = 960, rh = 30, L = 250, R = 130, T = 10, B = 38;
+    const H = T + B + DATA.length * rh;
+    const svg = chart('p6', W, H);
+    const X = v => L + v / 1.75 * (W - L - R);
+    for (const d of [0, 0.5, 1.0, 1.5]) {
+      svgEl('line', { x1: X(d), x2: X(d), y1: T, y2: H - B, class: d ? 'gridln' : 'axis' }, svg);
+      svgEl('text', { x: X(d), y: H - B + 16, 'text-anchor': 'middle' }, svg)
+        .textContent = '+' + d.toFixed(1);
+    }
+    svgEl('text', { x: (L + W - R) / 2, y: H - 2, 'text-anchor': 'middle' }, svg)
+      .textContent = 'Δ bits/token favouring token-fitting — every corpus is positive, so the test discriminates nothing';
+    DATA.forEach(([name, v, kind], i) => {
+      const y = T + i * rh + 5, bh = rh - 10, rr = 4;
+      const isV = kind === 'the observation';
+      const isH4 = kind === "H4's OWN story";
+      const bar = svgEl('path', { d: `M${X(0)},${y} h${X(v) - X(0) - rr} q${rr},0 ${rr},${rr} v${bh - 2*rr} q0,${rr} ${-rr},${rr} h${-(X(v) - X(0) - rr)} z`,
+        fill: isV ? css('--s1') : isH4 ? css('--s2') : css('--muted'),
+        opacity: isV || isH4 ? 1 : 0.55 }, svg);
+      hover(bar, `<b>${name}</b> · +${v.toFixed(3)} bits/token<div class="t2">${kind}</div>`);
+      svgEl('text', { x: L - 10, y: y + bh / 2 + 4, 'text-anchor': 'end', class: 'vlab' }, svg)
+        .textContent = name;
+      svgEl('text', { x: X(v) + 7, y: y + bh / 2 + 4, class: isV || isH4 ? 'vlab strong' : 'vlab' }, svg)
+        .textContent = '+' + v.toFixed(2);
+    });
+  })();
+
+
+  /* ---- Phase 7: generative adequacy failure ---- */
+  (function () {
+    const DATA = [
+      ["paragraph-initial gallows", 0.819, [0.088, 0.149], [0.060, 0.098], 1.0],
+      ["word-final m, line-final", 0.160, [0.032, 0.044], [0.009, 0.017], 0.25],
+      ["type/token ratio", 0.211, [0.394, 0.402], [0.391, 0.403], 0.55],
+    ];
+    const W = 960, rh = 62, L = 210, R = 60, T = 14, B = 34;
+    const H = T + B + DATA.length * rh;
+    const svg = chart('p7', W, H);
+    DATA.forEach(([name, dev, lg, gg, scale], i) => {
+      const y0 = T + i * rh;
+      const X = v => L + (v / scale) * (W - L - R);
+      svgEl('line', { x1: L, x2: W - R, y1: y0 + rh - 14, y2: y0 + rh - 14, class: 'axis' }, svg);
+      for (const t of [0, scale * 0.25, scale * 0.5, scale * 0.75, scale]) {
+        svgEl('text', { x: X(t), y: y0 + rh - 2, 'text-anchor': 'middle' }, svg)
+          .textContent = t.toFixed(2);
+      }
+      svgEl('text', { x: L - 10, y: y0 + 24, 'text-anchor': 'end', class: 'vlab strong' }, svg)
+        .textContent = name;
+      // generated bands
+      [[gg, css('--muted'), 'without line conditioning', y0 + 30],
+       [lg, css('--s2'), 'Phase 6 winner', y0 + 18]].forEach(([band, col, lab, yy]) => {
+        const r = svgEl('rect', { x: X(band[0]), y: yy - 5, width: Math.max(3, X(band[1]) - X(band[0])),
+          height: 10, rx: 3, fill: col, opacity: 0.85 }, svg);
+        hover(r, `<b>${lab}</b><div class="t2">${name}: generated ${band[0]}–${band[1]}</div>`);
+      });
+      // observed marker
+      const m = svgEl('circle', { cx: X(dev), cy: y0 + 24, r: 7, fill: css('--s1'),
+        stroke: css('--surface'), 'stroke-width': 2 }, svg);
+      hover(m, `<b>observed (dev)</b><div class="t2">${name}: ${dev}</div>`);
+      // place the label on the side away from the generated bands, and connect
+      // from whichever band edge is nearer the observed value
+      const devRight = dev > (lg[0] + lg[1]) / 2;
+      svgEl('text', { x: X(dev) + (devRight ? 12 : -12), y: y0 + 28,
+        'text-anchor': devRight ? 'start' : 'end', class: 'vlab strong' }, svg)
+        .textContent = dev.toFixed(3) + ' observed';
+      const edge = devRight ? Math.max(lg[1], gg[1]) : Math.min(lg[0], gg[0]);
+      svgEl('line', { x1: X(edge) + (devRight ? 2 : -2), x2: X(dev) + (devRight ? -9 : 9),
+        y1: y0 + 24, y2: y0 + 24,
+        stroke: css('--s1'), 'stroke-width': 1.5, 'stroke-dasharray': '3 3' }, svg);
+    });
+  })();
+
+
+  /* ---- Phase 8: attestation lift ---- */
+  (function () {
+    const DATA = [
+      ["m → iin  (line-final)", 535, 0.538, 0.701, true],
+      ["strip paragraph gallows", 502, 0.325, 0.693, true],
+      ["g → y  (line-final)", 80, 0.200, 0.563, false],
+      ["strip line-initial s", 480, 0.733, 0.615, false],
+    ];
+    const BASE = 0.7012;
+    const W = 960, rh = 40, L = 230, R = 110, T = 16, B = 40;
+    const H = T + B + DATA.length * rh;
+    const svg = chart('p8', W, H);
+    const X = v => L + v * (W - L - R);
+    for (const d of [0, 0.25, 0.5, 0.75, 1.0]) {
+      svgEl('line', { x1: X(d), x2: X(d), y1: T, y2: H - B, class: d ? 'gridln' : 'axis' }, svg);
+      svgEl('text', { x: X(d), y: H - B + 16, 'text-anchor': 'middle' }, svg)
+        .textContent = (d * 100) + '%';
+    }
+    svgEl('line', { x1: X(BASE), x2: X(BASE), y1: T - 4, y2: H - B + 2,
+      stroke: css('--s2'), 'stroke-width': 2, 'stroke-dasharray': '5 4' }, svg);
+    svgEl('text', { x: X(BASE), y: T - 7, 'text-anchor': 'middle', class: 'vlab strong' }, svg)
+      .textContent = 'baseline 70.1%';
+    svgEl('text', { x: (L + W - R) / 2, y: H - 3, 'text-anchor': 'middle' }, svg)
+      .textContent = 'share of rewritten tokens attested as line-medial word types';
+    DATA.forEach(([name, n, before, after, good], i) => {
+      const y = T + i * rh + rh / 2;
+      svgEl('line', { x1: X(Math.min(before, after)), x2: X(Math.max(before, after)),
+        y1: y, y2: y, stroke: css('--baseline'), 'stroke-width': 2 }, svg);
+      const b = svgEl('circle', { cx: X(before), cy: y, r: 6, fill: css('--muted'),
+        stroke: css('--surface'), 'stroke-width': 2 }, svg);
+      hover(b, `<b>${name}</b> · before ${(before*100).toFixed(1)}% (n=${n})`);
+      const a = svgEl('circle', { cx: X(after), cy: y, r: 7, fill: css('--s1'),
+        stroke: css('--surface'), 'stroke-width': 2 }, svg);
+      hover(a, `<b>${name}</b> · after ${(after*100).toFixed(1)}%<div class="t2">lift ${((after-before)*100).toFixed(1)} points — ${good ? 'reaches the baseline' : (after < before ? 'moves AWAY from the baseline' : 'falls short of the baseline')}</div>`);
+      svgEl('text', { x: L - 10, y: y + 4, 'text-anchor': 'end', class: 'vlab' }, svg)
+        .textContent = name;
+      svgEl('text', { x: W - R + 10, y: y + 4, class: 'vlab' }, svg)
+        .textContent = ((after - before) >= 0 ? '+' : '') + ((after-before)*100).toFixed(1) + ' pts';
+    });
+  })();
+
+
+  /* ---- Phase 9: alternation inventory ---- */
+  (function () {
+    const DATA = [
+      ["suffix  ol → y", 0.706, 0.251, 361],
+      ["suffix  or → y", 0.696, 0.245, 303],
+      ["suffix  ar → y", 0.676, 0.251, 373],
+      ["suffix  edy → y", 0.596, 0.266, 329],
+      ["suffix  edy → ey", 0.593, 0.224, 329],
+      ["prefix  sh → ch", 0.569, 0.246, 425],
+      ["prefix  che → ch", 0.566, 0.283, 302],
+      ["prefix  qo → o", 0.557, 0.294, 614],
+      ["suffix  ey → y", 0.556, 0.233, 516],
+    ];
+    const LADDER = [["type shuffle", 186], ["slot grammar", 168],
+                    ["char bigram", 59], ["stem/affix swap", 38]];
+    const W = 960, rh = 32, L = 190, R = 250, T = 14, B = 38;
+    const H = T + B + DATA.length * rh;
+    const svg = chart('p9', W, H);
+    const PW = W - L - R;
+    const X = v => L + v * PW;
+    for (const d of [0, 0.25, 0.5, 0.75]) {
+      svgEl('line', { x1: X(d), x2: X(d), y1: T, y2: H - B, class: d ? 'gridln' : 'axis' }, svg);
+      svgEl('text', { x: X(d), y: H - B + 16, 'text-anchor': 'middle' }, svg)
+        .textContent = (d * 100) + '%';
+    }
+    svgEl('text', { x: L + PW / 2, y: H - 3, 'text-anchor': 'middle' }, svg)
+      .textContent = 'share of applications landing on an attested word type';
+    DATA.forEach(([name, real, nul, n], i) => {
+      const y = T + i * rh + rh / 2;
+      svgEl('line', { x1: X(nul), x2: X(real), y1: y, y2: y,
+        stroke: css('--baseline'), 'stroke-width': 2 }, svg);
+      const nm = svgEl('circle', { cx: X(nul), cy: y, r: 6, fill: css('--muted'),
+        stroke: css('--surface'), 'stroke-width': 2 }, svg);
+      hover(nm, `<b>${name.trim()}</b><div class="t2">strongest null ${(nul*100).toFixed(1)}%</div>`);
+      const rm = svgEl('circle', { cx: X(real), cy: y, r: 7, fill: css('--s1'),
+        stroke: css('--surface'), 'stroke-width': 2 }, svg);
+      hover(rm, `<b>${name.trim()}</b> · ${(real*100).toFixed(1)}% attested<div class="t2">n=${n} applicable types · clears every null</div>`);
+      svgEl('text', { x: L - 10, y: y + 4, 'text-anchor': 'end', class: 'vlab',
+        'font-family': 'ui-monospace, Menlo, monospace' }, svg).textContent = name;
+    });
+    // null-strength ladder, right margin
+    const lx = W - R + 24;
+    svgEl('text', { x: lx, y: T + 12, class: 'vlab strong' }, svg)
+      .textContent = 'rules surviving each null';
+    LADDER.forEach(([nm, cnt], i) => {
+      const y = T + 34 + i * 26;
+      const bw = (cnt / 186) * 150;
+      const r = svgEl('rect', { x: lx, y: y - 9, width: Math.max(3, bw), height: 12, rx: 3,
+        fill: i === LADDER.length - 1 ? css('--s1') : css('--muted'),
+        opacity: i === LADDER.length - 1 ? 1 : 0.5 }, svg);
+      hover(r, `<b>${nm}</b><div class="t2">${cnt} of 364 rules pass</div>`);
+      svgEl('text', { x: lx + Math.max(3, bw) + 8, y: y + 1, class: i === LADDER.length - 1 ? 'vlab strong' : 'vlab' }, svg)
+        .textContent = cnt;
+      svgEl('text', { x: lx, y: y + 13, class: '' }, svg).textContent = nm;
+    });
+  })();
+
+  /* ---- scribe JSD heatmap ---- */
+  (function () {
+    const hands = ['1', '2', '3', '4', '5'];
+    const cell = 64, L = 96, T = 34, GAP = 2;
+    const W = 960, H = T + hands.length * cell + 16;
+    const svg = chart('jsd', W, H);
+    const ramp = ['--seq-100', '--seq-200', '--seq-300', '--seq-400', '--seq-500', '--seq-600', '--seq-700'];
+    const color = v => css(ramp[Math.min(ramp.length - 1, Math.floor((v - 0.2) / 0.5 * ramp.length))]);
+    const lum = hex => { const n = parseInt(hex.slice(1), 16); return (0.299*(n>>16&255)+0.587*(n>>8&255)+0.114*(n&255))/255; };
+    hands.forEach((h, j) => {
+      svgEl('text', { x: L + j * cell + cell / 2, y: T - 10, 'text-anchor': 'middle' }, svg).textContent = 'Hand ' + h;
+      svgEl('text', { x: L - 12, y: T + j * cell + cell / 2 + 4, 'text-anchor': 'end' }, svg).textContent = 'Hand ' + h;
+    });
+    hands.forEach((a, i) => hands.forEach((b, j) => {
+      const x = L + j * cell, y = T + i * cell;
+      if (i === j) {
+        svgEl('rect', { x: x + GAP/2, y: y + GAP/2, width: cell - GAP, height: cell - GAP, rx: 6, fill: css('--wash') }, svg);
+        return;
+      }
+      const key = i < j ? `${a}_${b}` : `${b}_${a}`;
+      const v = JSD[key], c = color(v);
+      const r = svgEl('rect', { x: x + GAP/2, y: y + GAP/2, width: cell - GAP, height: cell - GAP, rx: 6, fill: c }, svg);
+      const t = svgEl('text', { x: x + cell / 2, y: y + cell / 2 + 4, 'text-anchor': 'middle',
+        'font-variant-numeric': 'tabular-nums' }, svg);
+      t.textContent = v.toFixed(2);
+      t.setAttribute('fill', lum(c) > 0.55 ? '#181613' : '#ffffff');
+      if (key === '2_3') t.setAttribute('font-weight', '700');
+      hover(r, `<b>Hand ${a} vs Hand ${b}</b> · JSD ${v.toFixed(3)}<div class="t2">${key === '2_3' ? 'at the noise floor — lexically indistinguishable' : 'noise floor: 0.19–0.26'}</div>`);
+    }));
+    svgEl('text', { x: L + 5 * cell + 18, y: T + 12 }, svg).textContent = 'darker = more divergent';
+    svgEl('text', { x: L + 5 * cell + 18, y: T + 28 }, svg).textContent = 'self-split noise floor 0.19–0.26';
+  })();
+  }
+
+  renderAll();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll);
+  new MutationObserver(renderAll).observe(document.documentElement,
+    { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script>
