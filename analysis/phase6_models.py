@@ -109,7 +109,7 @@ class CodebookH4:
     held-out slice of the training sheets, never on test.
     """
 
-    LAM_GRID = (0.3, 0.5, 0.65, 0.8, 0.9, 0.95)
+    LAM_GRID = (0.0, 0.15, 0.3, 0.5, 0.65, 0.8, 0.9, 0.95)
 
     def __init__(self, fit_on="types"):
         self.fit_on = fit_on
@@ -202,17 +202,23 @@ class LineConditioned:
         for i, w in enumerate(line):
             yield ("initial" if i == 0 else "final" if i == n - 1 else "medial"), w
 
+    @staticmethod
+    def _class_counts(sheets):
+        cls = defaultdict(Counter)
+        for _, lines in sheets:
+            for line in lines:
+                for c, w in LineConditioned._classify(line):
+                    cls[c][w] += 1
+        return cls, {c: sum(v.values()) for c, v in cls.items()}
+
     def fit(self, train_sheets):
         self.base.fit(train_sheets)
-        cls = defaultdict(Counter)
-        for _, lines in train_sheets:
-            for line in lines:
-                for c, w in self._classify(line):
-                    cls[c][w] += 1
-        self.cls = cls
-        self.clsN = {c: sum(v.values()) for c, v in cls.items()}
+        # tune `a` on a genuinely held-out slice: class counts from HEAD only,
+        # evaluated on TAIL (previously both came from all training sheets, which
+        # biased `a` upward and made line conditioning look harmful)
         cut = max(1, int(0.9 * len(train_sheets)))
-        tail = train_sheets[cut:] or train_sheets
+        head, tail = train_sheets[:cut], train_sheets[cut:] or train_sheets
+        h_cls, h_N = self._class_counts(head)
         best = None
         for a in self.A_GRID:
             ll = 0.0
@@ -220,12 +226,13 @@ class LineConditioned:
                 for line in lines:
                     for c, w in self._classify(line):
                         pb = 2 ** self.base.logp_word(w)
-                        pc = self.cls[c].get(w, 0) / self.clsN[c] if self.clsN.get(c) else 0.0
+                        pc = h_cls[c].get(w, 0) / h_N[c] if h_N.get(c) else 0.0
                         p = a * pc + (1 - a) * pb
                         ll += math.log2(p) if p > 0 else -50
             if best is None or ll > best[0]:
                 best = (ll, a)
         self.a = best[1]
+        self.cls, self.clsN = self._class_counts(train_sheets)
         return self
 
     def logp_sheet(self, lines):
@@ -248,7 +255,7 @@ class LexiconBaseline:
     """B0 re-expressed on line-structured sheets: word unigram + slot-grammar
     backoff fitted on TOKENS. Serves as the §9.6.1 baseline for this round."""
 
-    LAM_GRID = (0.3, 0.5, 0.65, 0.8, 0.9, 0.95)
+    LAM_GRID = (0.0, 0.15, 0.3, 0.5, 0.65, 0.8, 0.9, 0.95)
 
     def fit(self, train_sheets):
         words = [w for _, lines in train_sheets for w in _flat(lines)]
