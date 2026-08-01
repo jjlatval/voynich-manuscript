@@ -94,3 +94,64 @@ statistic. Lifetime budget: 8 evaluations — HYPOTHESES.md §7.4.)*
   instruments, three failed gates, no verdict; vault sealed (0 of 8 used).
 - **2026-08-01, commit `d0a32df`** — Phase 9 (§14). Discovery screen failed its
   §14.4 gate; no Voynich result reported. Vault sealed (0 of 8 used).
+
+
+---
+
+## History rewrite — 2026-08-01
+
+The git history was rewritten once, after publication, for two reasons:
+
+1. `data/vulgate_raw.txt` (6 MB, unreferenced by any script, staged only for a
+   registered future round) was purged from every commit. Repository size fell from
+   8.0 MB to 3.3 MB.
+2. One commit message stated an alternation count of 189 that §14.7 later corrected
+   to 38; the message now says so.
+
+**No file content other than that one deletion was altered, and no result changed.**
+Because this project cites scoring-time commit hashes as provenance, the full
+old → new mapping is recorded here so every citation elsewhere in the repository
+remains checkable.
+
+| pre-rewrite | post-rewrite |
+|---|---|
+| `2ea22993` | `2ea2299` |
+| `fff4226` | `fff4226` |
+| `da42543` | `da42543` |
+| `7293cf6` | `7293cf6` |
+| `994db60` | `b15de44` |
+| `5a109d0` | `31a07c4` |
+| `11f9c87` | `cbb6a44` |
+| `75146b5` | `4aff34d` |
+| `7adcf87` | `4f58671` |
+| `a6d8f6b` | `1344146` |
+| `02bebcc` | `b761a70` |
+| `d8c3b57` | `f4b23a9` |
+| `fdb46d0` | `0004ede` |
+| `19be5a3` | `cbd6ac1` |
+| `7c54cba` | `c36cc77` |
+| `4fc37a3` | `a5a1660` |
+| `20576a3` | `54da02c` |
+| `c4d5fbb` | `a112166` |
+| `2f4d834` | `13abe6f` |
+| `a8ed626` | `12d79bb` |
+| `817cbec` | `15758d4` |
+| `76a2164` | `7e89a54` |
+| `134185b` | `5d3efcc` |
+| `3d14fc3` | `40f7d7c` |
+| `4ac9c76` | `835008e` |
+| `ba4851b` | `92c5677` |
+| `cf9e507` | `7cb9cf2` |
+| `0d03dba` | `5e6f406` |
+| `71d749f` | `f262df6` |
+| `d0a32df` | `ec42b08` |
+| `b1f95ce` | `68e206d` |
+| `f8eccd1` | `7c5abe4` |
+| `fa08e50` | `34055dc` |
+| `789cb7e` | `b1954cb` |
+| `e2613ed` | `cb5832e` |
+| `3c79e12` | `6308dac` |
+| `3399d85` | `de7295a` |
+
+Hashes cited in `HYPOTHESES.md`, `README.md` and `results/REPORT.md` are
+**pre-rewrite** hashes; use this table to resolve them.
