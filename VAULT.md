@@ -92,3 +92,5 @@ statistic. Lifetime budget: 8 evaluations — HYPOTHESES.md §7.4.)*
   committed with it. Vault remains sealed (0 of 8 evaluations used).
 - **2026-08-01, commit `ba4851b`** — Phase 8 scoring-time hash (§13.6). Three
   instruments, three failed gates, no verdict; vault sealed (0 of 8 used).
+- **2026-08-01, commit `d0a32df`** — Phase 9 (§14). Discovery screen failed its
+  §14.4 gate; no Voynich result reported. Vault sealed (0 of 8 used).
