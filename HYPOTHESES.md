@@ -350,3 +350,75 @@ Character-level statistics shift with alphabet exactly as expected: GC/v101
 groups closes roughly half the gap to Latin (~3.2) — the direction H2/H3 predict and
 the motivation for Phase 3's learned tokenization. IT lacks f116v and fRos; GC lacks
 f116v; both noted for scope control. Details: `results/triangulation.json`.
+
+
+---
+
+## 9. Phase 4 round 1 registration — 2026-08-01, before any scoring run
+
+### 9.1 Scope and K
+
+Implemented and scored this round (reference implementations committed; hashes
+cited in VAULT.md before the first scoring run): **H1** (monoalphabetic
+substitution of Latin), **H2-lat v0.1** (verbose/homophonic cipher of Latin),
+**H5-ts v0.1** (self-citation), **H5-oth v0.1** (slot-HMM glossolalia). **K = 4.**
+H3, H4, H5-rg, H6, and all other H2 language rows remain in the unscored reserve
+this round. Two calibration baselines (B0 lexicon-unigram, B1 symbol-bigram) are
+scored for context; they are not registered hypotheses and no verdict cites them.
+
+### 9.2 Observation space and CV protocol
+
+- Observations: dev-scope clean running-text tokens (register P, flag-free, EVA)
+  in reading order, grouped by physical sheet. All models score the same events:
+  P(token string | context) with explicit end-of-word, via the fold's canonical
+  BPE segmentation (learned on training sheets only, DL-optimal step, cap 60
+  merges). Canonical segmentation makes every model's likelihood a lower bound of
+  its string likelihood; shared across models within a fold, so Λ comparisons are
+  like-for-like.
+- 5-fold CV over dev physical sheets, stratified by (section × hand), assigned
+  deterministically by SHA256("MS408-cv5:" + unit) rank round-robin. **No vault
+  access anywhere in this round**; these are development scores under §8, not
+  §8.0(b) vault verdicts — no WIN can be declared from them.
+- Reported: per-sheet held-out log2-loss; per-token bits; pairwise Λ (total log10
+  LR) among the four implemented families with 95% BCa bootstrap CIs over sheets
+  (10,000 draws).
+
+### 9.3 Model definitions and declared approximations (v0.1)
+
+- **H1**: bijective map EVA chars → Latin letters, hill-climbed (20 restarts) to
+  maximize a Latin letter-bigram LM (trained on data/controls/latin.txt) over the
+  mapped corpus; held-out loss = mapped-corpus LM loss under the trained map.
+- **H2-lat v0.1**: proper noisy channel: hidden Latin letter sequence from the
+  letter-bigram LM (with word boundaries); each letter emits exactly one observed
+  BPE symbol; emission matrix learned by EM (30 iters) on training sheets.
+  Declared simplifications: bigram (not trigram) source; symbol-level (not
+  variable-length character-level) emissions; both to be upgraded before any
+  vault use. Unconstrained emissions make this a *generous* H2 variant
+  (homophony allowed), biasing in H2's favor.
+- **H5-ts v0.1**: P(w_t | history) = lambda * sum over candidate sources s (word
+  tokens in the previous W=200 tokens, history reset per sheet, recency-decayed
+  by delta) of a normalized probabilistic edit channel P_edit(w | s) (parameters:
+  insert a, delete b, substitute eta; proper PFST, DP-computed), plus
+  (1 - lambda) * background (the fold's H5-oth HMM). Candidate truncation to
+  edit-distance <= 2 neighbors **biases against H5-ts** (dropped sources are
+  dropped mass); declared. Sensitivity requirement: any claim citing H5-ts must
+  agree in sign under edit-distance <= 3, W=400.
+- **H5-oth v0.1**: the SS8.0(d)-registered generator class: HMM (k=8, EM, 5
+  restarts, 60 iters) over BPE symbols with explicit end-of-word symbol; tokens
+  i.i.d. given the word model.
+
+### 9.4 Posterior-predictive battery (SS7.7 adapted, declared before running)
+
+From each family fitted on all dev: generate M=24 corpora matched to dev token
+count for cheap statistics (within-word h2 on raw EVA chars, word-length TV vs
+dev, type/token ratio, top-10 token mass) and M=6 corpora for the Phase 3
+trajectory-shape test (interior-minimum criterion of the robustness run).
+Deviations from SS7.7's M=200 are compute-driven, declared here, and must be
+raised to spec before any vault unsealing cites these checks.
+
+### 9.5 Interpretation rules for this round
+
+Development evidence only: rankings and Λ values inform which families earn
+upgraded implementations; no posterior over the register is claimed (decisions
+remain Λ-thresholded and prior-free per SS8.0(g)); any public statement uses the
+SS8.0(b) vocabulary only after a future vault unsealing under the budget.
