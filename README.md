@@ -178,10 +178,29 @@ threshold over 20 null replicates against a type-consistent shuffle):
 | `ey` → `y` | suffix | 516 | 0.556 | 0.051 ± 0.028 | 0.408 |
 | `iin` → `r` | suffix | 459 | 0.471 | 0.000 | 0.323 |
 
-Of 364 rules screened, **189 exceed the familywise threshold and 183 also clear the reporting
-margin** (0.0076, set by the worst false positive on the structureless control).
-Replication on the independent Takahashi transliteration: **13 of ZL's top 14 rules are also
-in IT's top 14**, satisfying the two-transliteration requirement (§3.6).
+(The "null" column above is the weakest — type-shuffle — null; see the ladder below.)
+
+Of 364 rules screened, 186 exceed the shuffle null's familywise threshold — but that null is
+too weak, because a type-shuffle destroys the very affixes the rules operate on. Against
+progressively stronger nulls the count collapses, and every stronger survivor set is a strict
+subset of the weaker one:
+
+| null | what it preserves | rules passing (of 364) |
+|---|---|---|
+| type shuffle | lengths, character frequencies | 186 |
+| positional slot grammar | realistic affixes, no paired alternations | 168 |
+| character bigram | transition density only | 59 |
+| stem/affix recombination | attested stems on attested heads | **38** |
+
+**38 rules survive all four nulls.** That is the headline number. The nine rules tabulated
+above are all survivors, and each exceeds every null's per-rule maximum over 20 replicates at
+z = 15–38. Replication on the independent Takahashi transliteration: **13 of ZL's top 14 rules
+are also in IT's top 14**, satisfying the two-transliteration requirement (§3.6).
+
+Two limits are declared rather than buried. The rules are not independent — `ol`/`or`/`ar` →
+`y` share a target and may be one phenomenon counted three times — so 38 is an **upper bound**
+on the number of distinct alternations. And direction is not established: A→B and B→A are both
+screened and the statistic is symmetric.
 
 This is a *descriptive* result about the lexicon, not a hypothesis score: `chedy`/`shedy` and
 `qokedy`/`qokeedy` are instances of general edge alternations, and roughly two thirds of a
@@ -193,9 +212,8 @@ Gate record (this is the point of the round): the screen **failed** its register
 three successive iterations, and no Voynich result was reported. The corrected criterion was
 then registered in `HYPOTHESES.md` §14.6 *before* the rerun, and the rerun passed it — planted
 rule recovered at rank #2 of 364, false positives 2/364 = 0.549% against a ≤1% criterion
-(`results/phase9_alternations.json`, commit `fa08e50`). Note that `results/REPORT.md`'s Phase 9
-section documents the original failure; the passing rerun is recorded in the JSON and the
-commit and has not yet been written up there.
+(`results/phase9_alternations.json`, commit `fa08e50`). The stronger-null correction is
+recorded in `HYPOTHESES.md` §14.7 and written up in `results/REPORT.md`.
 
 ### 1.5 Constraints from the negative rounds
 
