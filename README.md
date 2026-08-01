@@ -292,6 +292,22 @@ Negative results here are bounded quantitatively, not asserted.
 
 ### 1.6 The frozen invariant battery
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/currier-ab-signature-dark.svg">
+  <img alt="Signature vocabulary rates per 1,000 tokens in Currier A versus Currier B" src="docs/figures/currier-ab-signature-light.svg" width="100%">
+</picture>
+
+<sub>The Currier A/B split. The two 'languages' share a grammar but swap lexicons — <code>daiin</code>, <code>chol</code>, <code>chor</code> carry A; <code>chedy</code>, <code>shedy</code> and the <code>qok-</code> words carry B, and <code>qokeedy</code> never occurs in A at all.</sub>
+
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/scribe-entropy-dark.svg">
+  <img alt="Conditional character entropy by scribal hand against the medieval Latin band" src="docs/figures/scribe-entropy-light.svg" width="100%">
+</picture>
+
+<sub>The low-entropy anomaly survives every one of Lisa Fagin Davis's five hands (1.85–2.18 bits), so it is not one scribe's habit. Hand 4 is data-poor — read with care.</sub>
+
+
 Every number below is a regression golden (`results/goldens_dev.json`, SHA256 `f1b82e27…`),
 independently re-derived by three blind implementations from the raw TSVs, agreeing to the
 last digit.
