@@ -68,3 +68,12 @@ statistic. Lifetime budget: 8 evaluations — HYPOTHESES.md §7.4.)*
   **no vault data was touched** — but the single-guardrail design was bypassed.
   Fixed the same day: `corpus.py` gained `load_dev_clean_text(corpus_dir, alphabet)`
   and all three scripts now use it.
+
+## Phase 4 reference implementations (§8.0(d) register)
+
+- **2026-08-01, commit `5a109d0`** — round 1 implementations committed before the
+  first scoring run: H1 (`analysis/phase4_models.py::MonoSubstitution`),
+  H2-lat v0.1 (`VerboseCipherLatin`), H5-ts v0.1 (`SelfCitation`), H5-oth v0.1
+  (`SlotHMM`), baselines B0/B1, harness (`analysis/phase4_tournament.py`).
+  Protocol: HYPOTHESES.md §9. Scope: dev 5-fold CV only; the vault remains sealed
+  (0 of 8 evaluations used).
