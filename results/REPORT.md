@@ -525,3 +525,116 @@ verbose-cipher reading in which labels are ordinary words of the same language.
 Registered but not computed: the §10.5 reverse-direction statistic. Not attempted:
 anything requiring images. Ring analysis covers the 150 labels with clock
 annotations for the angular test; the other tests use all 264.
+
+
+---
+
+# Phase 6 addendum — H4 and line structure (2026-08-01, sixth session)
+
+*Protocol §11, registered before implementation; corrections in §11.7 after an
+independent validity check and adversarial review. Dev 5-fold CV, hash-offset folds
+per §9.6.6. **Vault sealed, 0 of 8 used.** Scoring-time commit `a8ed626`.*
+
+## Headline: the round's registered test was broken, and I found out the honest way
+
+I recommended H4 (nomenclator/codebook) after Phase 5 on structural grounds, then
+registered **T5** to test it: fit the same slot grammar on word *types* (a codebook
+generates a lexicon) versus on *tokens* (a process generates text), and see which
+predicts held-out text better. Token-fitting won decisively (0.857 bits/token, CI
+excluding zero), which read as registered evidence against H4.
+
+**It was not evidence of anything.** An independent reviewer ran the identical
+statistic on control corpora, including one generated *exactly* under H4's own
+registered story — the Voynich type inventory used as a codebook with token
+frequencies inherited from Latin plaintext:
+
+| corpus | Δ bits/token favouring token-fitting |
+|---|---|
+| Latin | +0.693 |
+| Italian | +0.911 |
+| Homophonic cipher | +0.069 |
+| **Simulated H4 codebook (random assignment)** | **+0.658** |
+| **Simulated H4 codebook (rank-matched)** | **+0.704** |
+| **Voynichese** | **+0.954** |
+
+Token-fitting is the maximum-likelihood estimator for a frequency-weighted test
+set; type-fitting is a deliberately mis-weighted estimator of the same family. The
+former wins whenever type frequencies are non-uniform — which is every codebook
+text ever written. The registered prediction was mathematically unsatisfiable.
+**The failure was at the registration stage.** §11.7 adopts a binding rule: *no
+directional test may be registered until it has been validated against a simulation
+of its own alternative.*
+
+Two further interpretations are withdrawn. The striking "the lexicon tunes to
+weight zero, so words are generated rather than selected" result is **reproduced by
+the H4 codebook simulation** under the same BPE segmentation, and disappears
+without BPE (Voynich λ = 0.3, identical to the H4 simulation; Latin 0.65). And the
+"line conditioning adds nothing" finding was an artifact of my own design — see
+below. All three withdrawals are recorded in §11.7 with the control numbers.
+
+## The real result: the line carries word-form structure
+
+My `LineConditioned` wrapper added a class-conditional *lexicon* to a base whose
+lexicon term had already tuned to zero, so a = 0 was arithmetically near-guaranteed;
+the two models were bit-identical and the "null" was a NaN bootstrap CI on an
+all-zero difference vector. §11.3 registered conditioning *word probabilities*,
+which never mandated a lexicon implementation.
+
+Conditioning the **grammar** on line position instead — per-class token-fitted slot
+grammars interpolated with the global grammar — gives **the best model of the
+round**:
+
+| model | bits/token |
+|---|---|
+| **LineGrammar (line-conditioned grammar)** | **9.8335** |
+| B0 lexicon = H4 token-fit = T5 token-fit (all bit-identical, λ=0) | 10.0388 |
+| H4 codebook + line | 10.6972 |
+| H4 codebook | 10.7763 |
+| T5 form, type-fitted | 10.8962 |
+| H5-oth slot-HMM + line | 11.8552 |
+| H5-oth slot-HMM | 12.8775 |
+
+Line-conditioned grammar gain: **+0.205 bits/token, Λ = +1787, CI [1431, 2261].**
+The line conditions word **form**, not word **identity** — which is why the
+lexicon-level wrapper measured zero and the grammar-level one finds a solid effect.
+That is a genuinely new constraint, and it is the Phase 2 line-position facts
+(line-initial longer, word-final `m`) showing up as predictive structure.
+
+## What else survives
+
+The slot grammar is **not** a disguised lexicon, which was the obvious worry given
+2.5-symbol words. Independent checks: 623 distinct emission contexts against 5,291
+word types; mean context-conditional entropy 2.80 bits (~7 effective choices per
+slot); it generates 39–75% novel word forms. Strongest of all, on **held-out words
+never seen in training** it scores 17.3 bits/token versus 27.1 for a
+lexicon-plus-character-backoff — **a 9.8 bits/token advantage exactly where
+memorisation is impossible.** Voynichese word-forms follow a real generative
+regularity.
+
+## Defects found and recorded
+
+- **Model deficiency:** the grammar conditions on position-from-end, so it needs
+  word length before emitting — it is not a properly normalised distribution over
+  strings and gets length for free. Every Phase 6 bits/token figure inherits this
+  caveat and is not strictly comparable with the lexicon models.
+- **Parameter framing corrected:** 5,900 grammar cells vs 5,291 lexicon types is
+  comparable, not smaller. The advantage is generalisation, never parsimony.
+- **Process:** the two post-registration fairness fixes were declared only in a
+  commit message and VAULT.md cited the pre-fix hash — the same defect §9.6.8 caught
+  in Phase 4, repeated. Corrected. Note that the λ = 0 headline was only expressible
+  because 0.0 was added to a weight grid *after* a first scoring run.
+- **§11.5 posterior-predictive was not run.** Declared gap; the §8.0(c)
+  H0-declaration clause stays live and no generative-adequacy claim is made.
+- **T6 unresolved:** the pooled form–context systematicity (ρ = 0.043, z = 2.37)
+  does not survive conditioning on Currier language (within-A z = 1.33, within-B
+  z = 1.14), and the type-shuffle control that must be null is not clean.
+
+## Where this leaves H4
+
+**Untested, not refuted.** T5 could not test it; H4 v0.1 was a strawman that
+differed from the baseline by a single fit flag chosen to lose; and none of the
+commitments a nomenclator actually makes — a closed inventory, a plaintext
+rank-frequency law, systematic codeword-to-frequency assignment — were modelled.
+A fair H4 v0.2 is registered as round-2 work, together with the validation
+requirement that it must win on the simulated codebook corpus before it is
+considered a real test.
