@@ -86,7 +86,7 @@ statistic. Lifetime budget: 8 evaluations — HYPOTHESES.md §7.4.)*
   first scoring run (§11): H4 codebook (`phase6_models.py::CodebookH4`), positional
   slot grammar, line-conditioning wrapper, T5 word-form harness, T6 systematicity
   test. Dev 5-fold CV only; vault remains sealed (0 of 8 evaluations used).
-- **2026-08-01, commit \`SCORING\`** — Phase 6 scoring-time hash (supersedes
+- **2026-08-01, commit `a8ed626`** — Phase 6 scoring-time hash (supersedes
   20576a3 per §11.7.6, repeating the §9.6.8 correction): includes the LAM_GRID and
   line-tuner fairness fixes and the §11.7 `LineConditionedGrammar`. Result JSONs
   committed with it. Vault remains sealed (0 of 8 evaluations used).
