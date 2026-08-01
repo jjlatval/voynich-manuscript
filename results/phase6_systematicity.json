@@ -1,0 +1,69 @@
+{
+ "protocol": "HYPOTHESES.md SS11.4 T6; dev only",
+ "caveat": "positive systematicity is also produced by natural-language morphology; this test separates organised code OR language from arbitrary generation, not H4 from H2/H3.",
+ "results": [
+  {
+   "corpus": "voynich_ZL_dev",
+   "n_types": 300,
+   "n_tokens": 28403,
+   "spearman_form_vs_context": 0.0426,
+   "null_mean": 0.0002,
+   "null_sd": 0.0179,
+   "z": 2.37,
+   "p_two_sided": 0.0176
+  },
+  {
+   "corpus": "latin_control",
+   "n_types": 300,
+   "n_tokens": 20524,
+   "spearman_form_vs_context": 0.0018,
+   "null_mean": -0.0002,
+   "null_sd": 0.0153,
+   "z": 0.13,
+   "p_two_sided": 0.89991
+  },
+  {
+   "corpus": "zl_typeshuffle_null",
+   "n_types": 300,
+   "n_tokens": 28403,
+   "spearman_form_vs_context": 0.0135,
+   "null_mean": -0.0,
+   "null_sd": 0.0125,
+   "z": 1.08,
+   "p_two_sided": 0.28217
+  },
+  {
+   "corpus": "latin_homophonic_cipher",
+   "n_types": 298,
+   "n_tokens": 20524,
+   "spearman_form_vs_context": -0.0243,
+   "null_mean": -0.0001,
+   "null_sd": 0.0116,
+   "z": -2.08,
+   "p_two_sided": 0.036
+  }
+ ],
+ "within_language_controls": [
+  {
+   "corpus": "voynich_within_Currier_A",
+   "n_types": 300,
+   "n_tokens": 9017,
+   "spearman_form_vs_context": 0.0267,
+   "null_mean": 0.0004,
+   "null_sd": 0.0197,
+   "z": 1.33,
+   "p_two_sided": 0.18878
+  },
+  {
+   "corpus": "voynich_within_Currier_B",
+   "n_types": 300,
+   "n_tokens": 18854,
+   "spearman_form_vs_context": 0.0227,
+   "null_mean": -0.0002,
+   "null_sd": 0.02,
+   "z": 1.14,
+   "p_two_sided": 0.25057
+  }
+ ],
+ "confound_note": "Currier A and B differ in both vocabulary and word shape, so pooled form-context coupling can arise from the A/B split alone. These within-language runs isolate that confound."
+}

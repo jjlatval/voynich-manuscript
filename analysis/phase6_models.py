@@ -288,3 +288,79 @@ class LexiconBaseline:
     def n_params(self):
         return {"lexicon_types": len(self.counts),
                 "slot_grammar_cells": self.gram.n_params(), "mixture_weights": 1}
+
+
+class LineConditionedGrammar:
+    """§11.3 as actually registered — conditions the GRAMMAR on line-position class,
+    not a class-conditional lexicon.
+
+    Added in the §11.7 amendment after review showed the original LineConditioned
+    wrapper could not detect line structure: it bolted a class-conditional lexicon
+    onto a base whose lexicon term had already tuned to weight 0, so a=0 was
+    arithmetically near-guaranteed and the contrast was degenerate.
+
+    Per-class token-fitted slot grammars interpolated with the global grammar:
+        P(w | class) = b * gram_class(w) + (1 - b) * gram_global(w)
+    b tuned held-out on the head/tail split (grammars for tuning are fitted on the
+    head slice only, so the tuning slice is genuinely unseen).
+    """
+
+    B_GRID = (0.0, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 1.0)
+
+    @staticmethod
+    def _classify(line):
+        n = len(line)
+        for i, w in enumerate(line):
+            yield ("initial" if i == 0 else "final" if i == n - 1 else "medial"), w
+
+    @staticmethod
+    def _fit_grams(sheets):
+        glob = Counter()
+        per = defaultdict(Counter)
+        for _, lines in sheets:
+            for line in lines:
+                for c, w in LineConditionedGrammar._classify(line):
+                    glob[w] += 1
+                    per[c][w] += 1
+        g = PositionalSlotGrammar("tokens").fit(glob.items())
+        pc = {c: PositionalSlotGrammar("tokens").fit(v.items()) for c, v in per.items()}
+        return g, pc
+
+    def fit(self, train_sheets):
+        cut = max(1, int(0.9 * len(train_sheets)))
+        head, tail = train_sheets[:cut], train_sheets[cut:] or train_sheets
+        hg, hpc = self._fit_grams(head)
+        best = None
+        for b in self.B_GRID:
+            ll = 0.0
+            for _, lines in tail:
+                for line in lines:
+                    for c, w in self._classify(line):
+                        pg = 2 ** hg.logp_word(w)
+                        pcw = 2 ** hpc[c].logp_word(w) if c in hpc else pg
+                        p = b * pcw + (1 - b) * pg
+                        ll += math.log2(p) if p > 0 else -50
+            if best is None or ll > best[0]:
+                best = (ll, b)
+        self.b = best[1]
+        self.gram, self.per = self._fit_grams(train_sheets)
+        self._cache = {}
+        return self
+
+    def logp_sheet(self, lines):
+        out = 0.0
+        for line in lines:
+            for c, w in self._classify(line):
+                key = (c, w)
+                if key not in self._cache:
+                    pg = 2 ** self.gram.logp_word(w)
+                    pcw = 2 ** self.per[c].logp_word(w) if c in self.per else pg
+                    p = self.b * pcw + (1 - self.b) * pg
+                    self._cache[key] = math.log2(p) if p > 0 else -50
+                out += self._cache[key]
+        return out
+
+    def n_params(self):
+        return {"global_grammar_cells": self.gram.n_params(),
+                "per_class_grammar_cells": {c: g.n_params() for c, g in self.per.items()},
+                "interpolation_b": self.b}

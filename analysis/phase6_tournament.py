@@ -83,7 +83,7 @@ def main():
 
     names = ["B0_lexicon", "H4_codebook", "H4_tokenfit", "H5oth_hmm",
              "B0_lexicon+line", "H4_codebook+line", "H5oth_hmm+line",
-             "T5_form_typefit", "T5_form_tokenfit"]
+             "T5_form_typefit", "T5_form_tokenfit", "LineGrammar"]
     per_sheet = {m: {} for m in names}
     fold_info = {}
 
@@ -125,6 +125,7 @@ def main():
             def logp_word(self, w): return self.m.logp_word(w)
             def n_params(self): return {"hmm": "see H5oth_hmm"}
         models["H5oth_hmm+line"] = M6.LineConditioned(_H5Word(h5)).fit(train)
+        models["LineGrammar"] = M6.LineConditionedGrammar().fit(train)
 
         fold_info[f]["params"] = {n: (m.n_params() if hasattr(m, "n_params") else {})
                                   for n, m in models.items()}
@@ -145,6 +146,10 @@ def main():
     rng = np.random.default_rng(408)
     def contrast(a, b, label):
         d = np.array([per_sheet[a][u] - per_sheet[b][u] for u in order])
+        if not np.any(d):   # identical fitted objects -> bootstrap undefined
+            return {"label": label, "delta_bits_per_token": 0.0,
+                    "lambda_log10": 0.0, "ci95_log10": None,
+                    "favours": "DEGENERATE: models are bit-identical"}
         res = bootstrap((d,), np.sum, n_resamples=10_000, method="BCa",
                         random_state=rng, confidence_level=0.95)
         lo, hi = res.confidence_interval
@@ -168,6 +173,8 @@ def main():
                                  "line-position conditioning gain, H4"),
         "line_gain_H5": contrast("H5oth_hmm+line", "H5oth_hmm",
                                  "line-position conditioning gain, H5-oth"),
+        "line_GRAMMAR_gain": contrast("LineGrammar", "B0_lexicon",
+                                      "SS11.7: line-conditioned GRAMMAR vs best base"),
     }
 
     out = {"protocol": "HYPOTHESES.md SS11; dev 5-fold CV (hash-offset folds); "

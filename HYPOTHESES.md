@@ -694,3 +694,97 @@ parameter counts emitted per model. No vault access; the §8.0(b) vocabulary
 (WIN / REGISTERED EVIDENCE / NULL STANDS) remains unavailable until an unsealing,
 which this round does not perform. Implementations are committed before scoring and
 their hash cited in VAULT.md per §8.0(d).
+
+
+### 11.7 Amendment — 2026-08-01, after validity check and adversarial review
+
+This round's three headline interpretations are **withdrawn**. Recorded in full
+because the failure is instructive and the protocol exists to catch exactly this.
+
+**1. T5 is withdrawn: the test had no power against its own alternative.**
+T5 compared two estimators of the same model family on a frequency-weighted
+held-out token stream. Token-fitting is the maximum-likelihood estimator for that
+measure; type-fitting is a deliberately mis-weighted estimator of the same family.
+Token-fitting therefore wins whenever type frequencies are non-uniform — regardless
+of provenance. Independent controls, running the shipped grammar unchanged
+(Δ bits/token favouring token-fitting): **Latin +0.693, Italian +0.911, homophonic
+cipher +0.069, shuffled-ZL +0.233, type-shuffled ZL +1.588, Voynich +0.954** — and
+decisively, on a corpus generated *exactly* under H4's own registered story (the
+Voynich dev type inventory as codebook, token frequencies inherited from Latin
+plaintext): **+0.658 (random assignment), +0.704 (frequency-rank-matched)**.
+Type-fitting ties only under uniform frequencies, where the estimators coincide.
+The registered prediction "H4 predicts type-fitting wins" was mathematically
+unsatisfiable for any codebook text ever written. **The failure is at the
+registration stage, not in execution.**
+
+**Rule adopted (binding on all future rounds):** *no directional test may be
+registered until it has been validated against a simulation of its own alternative
+— a test that cannot detect its alternative must not be registered.*
+
+**2. The "lexicon adds nothing → words are generated, not selected" reading is
+withdrawn as non-diagnostic and representation-relative.** The λ→0 signature is
+reproduced by the H4 codebook simulation under the same BPE segmentation. Without
+BPE, Voynichese tunes to λ = 0.3 — identical to the H4 simulation (0.3) — versus
+Latin 0.65 and Italian 0.5. The BPE merges are themselves a fitted inventory of
+frequent word fragments, so the positional grammar over BPE units has already
+absorbed the lexicon. What survives is narrower and representation-explicit:
+*under a training-fitted BPE segmentation, Voynichese word identity is recoverable
+from word form well enough that an explicit MLE lexicon is redundant — a signature
+also produced by a simulated nomenclator and absent in Latin.*
+
+**3. The line conclusion is withdrawn and reversed.** The shipped `LineConditioned`
+wrapper bolted a class-conditional *lexicon* onto a base whose lexicon term had
+already tuned to weight 0, so a = 0 was arithmetically near-guaranteed and the
+contrast was degenerate (identical fitted objects, an all-zero difference vector,
+and a NaN bootstrap CI reported as a measured null). §11.3 registered conditioning
+*word probabilities*, which does not mandate a lexicon implementation.
+`LineConditionedGrammar` (per-class token-fitted slot grammars interpolated with
+the global grammar) is added and scored: **+0.205 bits/token over the best base,
+Λ = +1787, CI [1431, 2261] — the best model in the round at 9.8335 bits/token.**
+The line carries word-**form** structure, not word-**identity** structure. A
+degeneracy guard now suppresses contrasts whose difference vector is identically
+zero.
+
+**4. Model deficiency (newly identified defect).** `PositionalSlotGrammar`
+conditions on position-from-end, which requires knowing total word length before
+emitting. It is therefore **not a properly normalised distribution over strings**:
+it receives word length for free, so every slot-grammar likelihood in this round
+carries an unpaid length-coding cost and is not strictly comparable with the
+lexicon models. All Phase 6 bits/token figures inherit this caveat. Round 2 must
+either emit an explicit length event or drop the position-from-end context.
+
+**5. Parameter framing corrected.** Grammar 5,537–5,900 nonzero cells vs lexicon
+5,031–5,398 types: comparable, not smaller. The grammar's advantage is
+**generalisation, not parsimony**, and must not be reported as fewer parameters.
+The lexicon baseline is additionally handicapped (context-free character backoff;
+Kneser-Ney discounting would close part of the gap).
+
+**6. Process failures, repeating a defect §9.6.8 already caught once.** The two
+post-registration fairness fixes (LAM_GRID gaining 0.0; the line tuner made
+held-out) were declared only in a commit message, and VAULT.md cited the pre-fix
+hash while results came from the post-fix commit. Both corrected: fixes are
+recorded here, VAULT.md now cites the scoring-time hash, and result JSONs are
+committed alongside. Note explicitly: **the λ = 0 headline is only expressible
+because 0.0 was added to the grid after a first scoring run** — a researcher degree
+of freedom exercised after seeing scores, which is part of why interpretation 2 is
+withdrawn. Weight grids must include degenerate endpoints at registration.
+
+**7. §11.5 posterior-predictive was not run.** Declared gap; the §8.0(c)
+H0-declaration clause remains live. No generative adequacy claim may be made from
+this round.
+
+**8. T6 refinements.** The pooled positive (ρ = 0.043, z = 2.37) does **not**
+survive conditioning on Currier language: within-A z = 1.33, within-B z = 1.14.
+Under confound adjustment (partialling length and frequency) the Voynich-over-Latin
+contrast strengthens (+0.114 vs +0.027), but the type-shuffle control that the
+design requires to be null reaches +0.057, so the control is not clean and T6 is
+reported as **unresolved**, not as evidence.
+
+**What survives this round.** (a) The slot grammar is **not** a disguised lexicon:
+623 distinct emission contexts against 5,291 word types, mean context-conditional
+entropy 2.80 bits, and — the strongest evidence — it predicts **never-before-seen**
+held-out words at 17.3 bits/token versus 27.1 for a lexicon-plus-backoff, a
+**9.8 bits/token advantage exactly where memorisation is impossible**, while
+generating 39–75% novel forms. (b) The line-conditioned grammar result in item 3.
+(c) H5-oth's latent-state HMM is decisively the worst model. (d) The CV harness
+itself (hash-offset folds, train-only segmentation, no vault access).
