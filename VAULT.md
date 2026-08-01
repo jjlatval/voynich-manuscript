@@ -36,9 +36,15 @@ literature comparison of corpus-level totals; all goldens are dev-set.
 ```
 vault_folios.tsv          f8520c20bd14abb7398e9d06e9e2c0dd1a9f7d77374a0a3a8c7cd226e059ed94
 dev_folios.tsv            e5790f44fa1559ad964f558985c182fa61e5d2665e9b00b2fc8555e7e97c7edc
-results/goldens_dev.json  384e00388b93d5c0ebfe1df96d075a2c10c1902662ccb06054241bbf5a0f729a
-HYPOTHESES.md (v1.1)      471106ecb379ac29d83a74cb68e3559fc8a73ed779becec9d41198344fb3ad90
+results/goldens_dev.json  f1b82e27ecd9e771bf16e4bc7733cceba271fdd30c3f16ab84a33b2fac63ce56
+HYPOTHESES.md (v1.2)      8b52447826a25a330e845f7e046ba6147fa85dc9e50d6e5279c462803ee6c312
 ```
+
+Goldens history: `384e0038…` (v1.1 freeze, commit 2ea22993) → `f1b82e27…`
+(2026-08-01, commit da42543): purely additive — the §7.10-registered
+`zandbergen_conditional` statistic was appended; every pre-existing golden value is
+byte-identical (verified by check_goldens.py before commit). Prior versions remain
+retrievable from git history per §7.8.
 
 Verify with: `shasum -a 256 vault_folios.tsv dev_folios.tsv results/goldens_dev.json HYPOTHESES.md`
 
