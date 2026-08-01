@@ -34,6 +34,20 @@ def dev_folios():
     return {r["folio"] for r in _read("dev_folios.tsv")}
 
 
+def load_dev_clean_text(corpus_dir=None, alphabet="eva"):
+    """Dev-scope clean running-text word list for any parsed corpus dir
+    (repo root = ZL, parsed_it, parsed_gc). This is the §7.4-sanctioned entry
+    point for exploratory scripts that need alternate transliterations."""
+    word_re = EVA_WORD if alphabet == "eva" else re.compile(r"^[!-~]+$")
+    cdir = Path(corpus_dir) if corpus_dir else ROOT
+    dev = dev_folios()
+    with open(cdir / "words.tsv", newline="") as fh:
+        rows = csv.DictReader(fh, delimiter="\t")
+        return [w["word"] for w in rows
+                if w["folio"] in dev and w["locus_type"][1:2] == "P"
+                and w["flags"] == "" and word_re.match(w["word"])]
+
+
 def load_dev():
     """Dev-scope corpus: (words, lines, pages). Use this."""
     dev = dev_folios()

@@ -60,3 +60,11 @@ statistic. Lifetime budget: 8 evaluations — HYPOTHESES.md §7.4.)*
   in `results/battery_full.json`, and full-scope values of those statistics were
   viewed during the same-day literature comparison. The file was regenerated
   restricted the same day. Recorded here as a one-time exposure.
+- **2026-08-01 — protocol slip, not an evaluation:** the first versions of the
+  Phase 3 scripts (`tokenize_bpe.py`, `make_controls.py`, `hmm_states.py`) read
+  `words.tsv` directly with inline dev filters instead of going through
+  `analysis/corpus.py` as §7.4 requires. An independent audit verified the inline
+  filters reproduced `load_dev` semantics exactly (28,403 dev tokens throughout) —
+  **no vault data was touched** — but the single-guardrail design was bypassed.
+  Fixed the same day: `corpus.py` gained `load_dev_clean_text(corpus_dir, alphabet)`
+  and all three scripts now use it.

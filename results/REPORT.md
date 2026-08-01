@@ -175,3 +175,142 @@ H0 honesty reserve 0.095, H1 monoalphabetic 0.005 (pipeline test).
   scoring (incl. the H5-ts approximation registration), family disjointness fixes,
   an H2-nonrom row, explicit exclusions, daggered double-counting priors with a
   mandatory uniform-prior sensitivity report, and commit-time prior freezing.
+
+---
+
+# Phase 3 addendum — the tokenization problem (2026-08-01, third session)
+
+*Method: frequency-BPE (lexicographic tie rule) over dev-scope within-word glyph
+streams, two-part MDL tracked at every merge: data bits under a boundary-augmented
+ML bigram model **with explicit end-of-word events**, sparse-BIC parameter cost
+K/2·log₂N, and merge-codebook cost. Word boundaries fixed (space re-segmentation
+declared follow-up). Controls through the identical pipeline: Latin (Caesar, 123k
+chars), Italian (Dante, 239k), four synthetic cipher variants of the Latin
+(deterministic verbose; size-matched deterministic; homophonic ×2 seeds;
+null-inserting), and two shuffle nulls (per-token, per-type). Scripts:
+`analysis/tokenize_bpe.py`, `make_controls.py`, `hmm_states.py`,
+`classify_merges.py`. An earlier version of the DL code omitted end-of-word
+events; it was caught by adversarial review and fixed — all numbers below are from
+the corrected code (optima moved by 1–13 steps; no conclusion flipped except as
+noted for GC).*
+
+## Finding 1 — the low-h2 anomaly is a tokenization-granularity artifact
+
+All three transliterations converge at their MDL optima: **ZL V=55, h2=3.82 ·
+IT V=51, h2=3.77 · GC V=88, h2=3.85**, with mean word length 2.47/2.59/2.57
+symbols — the intrinsic scale is transliteration-independent. Against Latin the
+h2-vs-V curves **cross**: the gap is +0.43 at V=44, +0.09 at V=55, and reverses to
+−0.22 by V=73. Low h2 is not an invariant of Voynichese; it is a property of
+EVA-granularity tokenization. (Corollary: shuffling characters within words, h1
+unchanged, lifts raw-EVA h2 from 2.05 to 3.56.)
+
+## Finding 2 — the discriminating signature is a conjunction, not the trajectory alone
+
+Normalized DL trajectories (depth = DL(min)/DL(0)−1; rise = DL(400)/DL(min)−1):
+
+| Corpus | DL minimum | depth | rise | word len at opt | types/tokens |
+|---|---|---|---|---|---|
+| ZL | interior, step 32 | −7.5% | **+6.0%** | **2.47** | **21%** |
+| IT | interior, step 30 | −7.6% | +6.1% | 2.59 | 22% |
+| GC (from v101) | interior, step 19 (shallow basin ~4–25) | −2.4% | +6.4% | 2.57 | 25% |
+| Latin | none (step 400) | −28.8% | 0 | — | 28% |
+| Italian | none | −17.4% | 0 | — | 15% |
+| Verbose cipher (determ.) | none | −48.3% | 0 | — | 28% |
+| … size-matched to ZL | none | −45.6% | 0 | — | 34% |
+| **Homophonic cipher (both seeds)** | **interior, step ~51** | −24% | +6.8% | **5.90** | **75%** |
+| Null-inserting cipher | none | −33.1% | 0 | — | 52% |
+| Shuffled null (per-token) | flat (−0.4%) | −0.4% | +9.1% | — | 62% |
+| Type-consistent shuffle | none | −20.5% | 0 | — | 21% |
+
+Three lessons, in order of importance:
+
+1. **The interior minimum alone does not discriminate**: a homophonic verbose
+   cipher reproduces it (group randomization destroys the repetition redundancy
+   BPE would otherwise monetize — exactly as adversarial review predicted before
+   we ran it). What homophony cannot fake is the rest of the signature: it
+   explodes the vocabulary (75% type/token ratio vs Voynichese's language-like
+   21%) and leaves words long at the optimum (5.9 vs 2.5 symbols). **No control in
+   the battery reproduces Voynichese's joint signature** (interior minimum ∧ short
+   optimal words ∧ language-like TTR).
+2. **The type-consistent shuffle is the sharpest null**: it has ZL's exact word
+   tokens (same types, counts, Zipf) with scrambled spellings, and it compresses
+   monotonically for 400 merges — whole-word memorization pays indefinitely. Real
+   ZL rises after step 32 despite identical memorization opportunities: **its
+   glyph-level grammar already explains its words so well that word memorization
+   cannot beat the parameter cost.** That is the refined constraint: extreme
+   within-word regularity at the learned alphabet, found in no control.
+3. Deterministic and null-inserting verbose ciphers stay monotone (they preserve
+   token identity), so the trajectory shape *does* still exclude the
+   deterministic, boundary-preserving corner of H2 — but only that corner.
+
+## Finding 3 — method validation, with its blind spot measured
+
+Boundary segmentation of the deterministic ciphertext after 80 merges:
+**precision 0.9945, recall 0.540, F1 0.70; zero merges cross a true cipher-group
+boundary** (4 partial-group intermediates only). Recall is limited by fusion of
+whole adjacent groups — the measured blind spot: deterministic contexts fuse
+learned units across true unit boundaries (Latin `q→u` is why `q`'s group, at
+1.79% frequency, is one of 6/22 unrecovered; the other five are letters ≤0.62%).
+The same mechanism means ZL units like `qok` may be fusions rather than atoms.
+The per-token shuffled null shows no meaningful structure to find (−0.4%).
+
+## Finding 4 — what the learned alphabet actually contains
+
+Honest audit (`results/merge_audit.json`) of the 32 merges to ZL's optimum:
+**9 are documented paleographic recompositions** (ch, sh, ee, in, iin, ain, aiin,
+cth, ckh), **3 are prefix stages** (ai, ct, ck), **20 are morph-like particles or
+words** (dy, ok, ol, ot, ar, al, or, che, she, qok, qot, ey/edy/eey/eedy/ody,
+chy/chey, daiin, chedy). IT: 6+3+21 of 30, same character. So the optimum is *not*
+"the glyph inventory recovered": it is glyphs **plus** a layer of high-frequency
+particles. Note the deterministic-vc control shows MDL's optimum location does not
+mark the cipher layer per se (its optimum is at 400); intriguingly, the
+*homophonic* control's optimum (V=52) does sit at its group-inventory size. The
+validated discriminator is trajectory *shape*, not optimum location.
+
+## Finding 5 — word grammar under the learned alphabet
+
+- Stolfi's 1+Binomial(9,½) type-length law is reproduced almost exactly at ~5
+  merges (TV distance 0.068, type mean 5.30 vs his 5.5) — his glyphification sits
+  at that granularity — and degrades monotonically beyond.
+- HMM state analysis: BIC is still falling at k=16 on both alphabets (model order
+  **censored at our compute budget** — declared; EM restarts hit the 80-iteration
+  cap unconverged, 5 restarts consistent). At k=16 over the MDL-optimal alphabet
+  the states are a clean slot grammar: a `qok/ok/ot/qot` onset slot (π=0.27), a
+  bench slot `ch/che/sh/she` (π=0.19), a dedicated `p/f` paragraph-gallows state,
+  pure word-final states (π=0) for `m/r/i/n` and the `e`-family suffixes, and an
+  `ar/al/ain` a-final slot. On raw EVA the same budget is spent on glyph assembly
+  (a pure-`h` state, a pure-`q` state). Stolfi's core-mantle-crust emerges
+  end-to-end — at the alphabet level, not the transliteration level.
+
+## Interpretation discipline
+
+Constraints, not scores (no registered-hypothesis likelihood comparison ran;
+§8.0(h) untouched). Directional implications for Phase 4: **H2-homophonic members
+must explain the missing vocabulary explosion** (the classic anti-homophone
+argument, now with pipeline numbers); H2-deterministic members must explain the
+monotone-compression failure; H5 generators must reproduce the joint signature
+(interior minimum ∧ 2.5-symbol words ∧ 21% TTR ∧ slot grammar). Declared
+follow-ups: DL-greedy/beam path robustness, ≥5 cipher seeds for recovery
+distributions, ciphertext re-segmentation variant, k>16 HMM, support-cost
+accounting variant (partially covered by the robustness run: the contrast survives
+no-codebook and AIC accountings; the dense-V² variant forces interior minima on
+everything and is uninformative).
+
+## Verification
+
+- **Blind reimplementation** (independent agent, no access to `analysis/` or
+  `results/`): reproduced h2 at steps 0/30, V, mean word length, the first 15
+  merges, vc h2, and 16/22 recovery — exact; documented that ties first affect
+  merges 28–30.
+- **Accounting robustness** (independent agent): the ZL-vs-Latin contrast survives
+  the no-codebook and AIC conventions; only dense-V² destroys it, by forcing early
+  interior minima on *both* corpora. Verdict: not an artifact of the sparse
+  convention.
+- **Adversarial methodology review**: 4 major + 7 minor issues. All majors
+  addressed same-day: the EOW omission was fixed and everything re-run (optima
+  moved ≤13 steps; GC's "6 merges from optimal" became "shallow basin ~4–25" —
+  spurious precision withdrawn); the homophonic/null/size-matched/type-shuffle
+  controls were built and run, and **changed Finding 2's headline** from "verbose
+  ciphers don't produce this shape" to the joint-signature form above; curated
+  merge lists were replaced by the classified audit; the §7.4 protocol slip
+  (scripts bypassing `corpus.py`) was fixed and logged in VAULT.md.

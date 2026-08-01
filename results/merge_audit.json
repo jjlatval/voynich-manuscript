@@ -1,0 +1,884 @@
+{
+ "reference_note": "Reference composed units per Cuva/v101 conventions (voynich.nu): benches, benched gallows, e/i-series, q-ligature. Approximate list, declared before counting.",
+ "merge_classification": {
+  "ZL": {
+   "n_opt": 32,
+   "counts_to_optimum": {
+    "in_reference": 9,
+    "prefix_stage": 3,
+    "other": 20
+   },
+   "other_merges_to_optimum": [
+    "dy",
+    "ok",
+    "ol",
+    "che",
+    "ot",
+    "qok",
+    "ar",
+    "al",
+    "or",
+    "she",
+    "daiin",
+    "eey",
+    "chedy",
+    "ey",
+    "qot",
+    "edy",
+    "eedy",
+    "ody",
+    "chy",
+    "chey"
+   ],
+   "first_80": [
+    {
+     "step": 1,
+     "new": "ch",
+     "class": "in_reference"
+    },
+    {
+     "step": 2,
+     "new": "dy",
+     "class": "other"
+    },
+    {
+     "step": 3,
+     "new": "ai",
+     "class": "prefix_stage"
+    },
+    {
+     "step": 4,
+     "new": "ok",
+     "class": "other"
+    },
+    {
+     "step": 5,
+     "new": "ol",
+     "class": "other"
+    },
+    {
+     "step": 6,
+     "new": "che",
+     "class": "other"
+    },
+    {
+     "step": 7,
+     "new": "sh",
+     "class": "in_reference"
+    },
+    {
+     "step": 8,
+     "new": "in",
+     "class": "in_reference"
+    },
+    {
+     "step": 9,
+     "new": "ee",
+     "class": "in_reference"
+    },
+    {
+     "step": 10,
+     "new": "aiin",
+     "class": "in_reference"
+    },
+    {
+     "step": 11,
+     "new": "ot",
+     "class": "other"
+    },
+    {
+     "step": 12,
+     "new": "qok",
+     "class": "other"
+    },
+    {
+     "step": 13,
+     "new": "ar",
+     "class": "other"
+    },
+    {
+     "step": 14,
+     "new": "al",
+     "class": "other"
+    },
+    {
+     "step": 15,
+     "new": "or",
+     "class": "other"
+    },
+    {
+     "step": 16,
+     "new": "she",
+     "class": "other"
+    },
+    {
+     "step": 17,
+     "new": "ain",
+     "class": "in_reference"
+    },
+    {
+     "step": 18,
+     "new": "daiin",
+     "class": "other"
+    },
+    {
+     "step": 19,
+     "new": "eey",
+     "class": "other"
+    },
+    {
+     "step": 20,
+     "new": "chedy",
+     "class": "other"
+    },
+    {
+     "step": 21,
+     "new": "ey",
+     "class": "other"
+    },
+    {
+     "step": 22,
+     "new": "qot",
+     "class": "other"
+    },
+    {
+     "step": 23,
+     "new": "edy",
+     "class": "other"
+    },
+    {
+     "step": 24,
+     "new": "eedy",
+     "class": "other"
+    },
+    {
+     "step": 25,
+     "new": "ody",
+     "class": "other"
+    },
+    {
+     "step": 26,
+     "new": "chy",
+     "class": "other"
+    },
+    {
+     "step": 27,
+     "new": "chey",
+     "class": "other"
+    },
+    {
+     "step": 28,
+     "new": "ct",
+     "class": "prefix_stage"
+    },
+    {
+     "step": 29,
+     "new": "cth",
+     "class": "in_reference"
+    },
+    {
+     "step": 30,
+     "new": "ck",
+     "class": "prefix_stage"
+    },
+    {
+     "step": 31,
+     "new": "ckh",
+     "class": "in_reference"
+    },
+    {
+     "step": 32,
+     "new": "qo",
+     "class": "in_reference"
+    },
+    {
+     "step": 33,
+     "new": "chol",
+     "class": "other"
+    },
+    {
+     "step": 34,
+     "new": "dar",
+     "class": "other"
+    },
+    {
+     "step": 35,
+     "new": "am",
+     "class": "other"
+    },
+    {
+     "step": 36,
+     "new": "dal",
+     "class": "other"
+    },
+    {
+     "step": 37,
+     "new": "shedy",
+     "class": "other"
+    },
+    {
+     "step": 38,
+     "new": "cho",
+     "class": "other"
+    },
+    {
+     "step": 39,
+     "new": "yk",
+     "class": "other"
+    },
+    {
+     "step": 40,
+     "new": "air",
+     "class": "in_reference"
+    },
+    {
+     "step": 41,
+     "new": "yt",
+     "class": "other"
+    },
+    {
+     "step": 42,
+     "new": "chdy",
+     "class": "other"
+    },
+    {
+     "step": 43,
+     "new": "chor",
+     "class": "other"
+    },
+    {
+     "step": 44,
+     "new": "olk",
+     "class": "other"
+    },
+    {
+     "step": 45,
+     "new": "shey",
+     "class": "other"
+    },
+    {
+     "step": 46,
+     "new": "ckhy",
+     "class": "other"
+    },
+    {
+     "step": 47,
+     "new": "dain",
+     "class": "other"
+    },
+    {
+     "step": 48,
+     "new": "lk",
+     "class": "other"
+    },
+    {
+     "step": 49,
+     "new": "cheo",
+     "class": "other"
+    },
+    {
+     "step": 50,
+     "new": "sho",
+     "class": "other"
+    },
+    {
+     "step": 51,
+     "new": "cthy",
+     "class": "other"
+    },
+    {
+     "step": 52,
+     "new": "op",
+     "class": "other"
+    },
+    {
+     "step": 53,
+     "new": "iin",
+     "class": "in_reference"
+    },
+    {
+     "step": 54,
+     "new": "eol",
+     "class": "other"
+    },
+    {
+     "step": 55,
+     "new": "cheey",
+     "class": "other"
+    },
+    {
+     "step": 56,
+     "new": "qokain",
+     "class": "other"
+    },
+    {
+     "step": 57,
+     "new": "eo",
+     "class": "other"
+    },
+    {
+     "step": 58,
+     "new": "qokeey",
+     "class": "other"
+    },
+    {
+     "step": 59,
+     "new": "qokeedy",
+     "class": "other"
+    },
+    {
+     "step": 60,
+     "new": "cheol",
+     "class": "other"
+    },
+    {
+     "step": 61,
+     "new": "shol",
+     "class": "other"
+    },
+    {
+     "step": 62,
+     "new": "qokedy",
+     "class": "other"
+    },
+    {
+     "step": 63,
+     "new": "qokaiin",
+     "class": "other"
+    },
+    {
+     "step": 64,
+     "new": "ky",
+     "class": "other"
+    },
+    {
+     "step": 65,
+     "new": "shy",
+     "class": "other"
+    },
+    {
+     "step": 66,
+     "new": "qokal",
+     "class": "other"
+    },
+    {
+     "step": 67,
+     "new": "od",
+     "class": "other"
+    },
+    {
+     "step": 68,
+     "new": "eody",
+     "class": "other"
+    },
+    {
+     "step": 69,
+     "new": "okaiin",
+     "class": "other"
+    },
+    {
+     "step": 70,
+     "new": "qol",
+     "class": "other"
+    },
+    {
+     "step": 71,
+     "new": "okal",
+     "class": "other"
+    },
+    {
+     "step": 72,
+     "new": "sheey",
+     "class": "other"
+    },
+    {
+     "step": 73,
+     "new": "cp",
+     "class": "prefix_stage"
+    },
+    {
+     "step": 74,
+     "new": "cph",
+     "class": "in_reference"
+    },
+    {
+     "step": 75,
+     "new": "chee",
+     "class": "other"
+    },
+    {
+     "step": 76,
+     "new": "dol",
+     "class": "other"
+    },
+    {
+     "step": 77,
+     "new": "dair",
+     "class": "other"
+    },
+    {
+     "step": 78,
+     "new": "oty",
+     "class": "other"
+    },
+    {
+     "step": 79,
+     "new": "shee",
+     "class": "other"
+    },
+    {
+     "step": 80,
+     "new": "aii",
+     "class": "prefix_stage"
+    }
+   ]
+  },
+  "IT": {
+   "n_opt": 30,
+   "counts_to_optimum": {
+    "in_reference": 6,
+    "prefix_stage": 3,
+    "other": 21
+   },
+   "other_merges_to_optimum": [
+    "dy",
+    "ok",
+    "ol",
+    "che",
+    "ot",
+    "qok",
+    "ar",
+    "or",
+    "al",
+    "she",
+    "daiin",
+    "eey",
+    "chedy",
+    "ey",
+    "qot",
+    "edy",
+    "ody",
+    "eedy",
+    "hy",
+    "chy",
+    "chey"
+   ],
+   "first_80": [
+    {
+     "step": 1,
+     "new": "ch",
+     "class": "in_reference"
+    },
+    {
+     "step": 2,
+     "new": "dy",
+     "class": "other"
+    },
+    {
+     "step": 3,
+     "new": "ai",
+     "class": "prefix_stage"
+    },
+    {
+     "step": 4,
+     "new": "ok",
+     "class": "other"
+    },
+    {
+     "step": 5,
+     "new": "ol",
+     "class": "other"
+    },
+    {
+     "step": 6,
+     "new": "che",
+     "class": "other"
+    },
+    {
+     "step": 7,
+     "new": "sh",
+     "class": "in_reference"
+    },
+    {
+     "step": 8,
+     "new": "in",
+     "class": "in_reference"
+    },
+    {
+     "step": 9,
+     "new": "ee",
+     "class": "in_reference"
+    },
+    {
+     "step": 10,
+     "new": "aiin",
+     "class": "in_reference"
+    },
+    {
+     "step": 11,
+     "new": "ot",
+     "class": "other"
+    },
+    {
+     "step": 12,
+     "new": "qok",
+     "class": "other"
+    },
+    {
+     "step": 13,
+     "new": "ar",
+     "class": "other"
+    },
+    {
+     "step": 14,
+     "new": "or",
+     "class": "other"
+    },
+    {
+     "step": 15,
+     "new": "al",
+     "class": "other"
+    },
+    {
+     "step": 16,
+     "new": "she",
+     "class": "other"
+    },
+    {
+     "step": 17,
+     "new": "ain",
+     "class": "in_reference"
+    },
+    {
+     "step": 18,
+     "new": "daiin",
+     "class": "other"
+    },
+    {
+     "step": 19,
+     "new": "eey",
+     "class": "other"
+    },
+    {
+     "step": 20,
+     "new": "chedy",
+     "class": "other"
+    },
+    {
+     "step": 21,
+     "new": "ey",
+     "class": "other"
+    },
+    {
+     "step": 22,
+     "new": "qot",
+     "class": "other"
+    },
+    {
+     "step": 23,
+     "new": "edy",
+     "class": "other"
+    },
+    {
+     "step": 24,
+     "new": "ody",
+     "class": "other"
+    },
+    {
+     "step": 25,
+     "new": "eedy",
+     "class": "other"
+    },
+    {
+     "step": 26,
+     "new": "hy",
+     "class": "other"
+    },
+    {
+     "step": 27,
+     "new": "ct",
+     "class": "prefix_stage"
+    },
+    {
+     "step": 28,
+     "new": "chy",
+     "class": "other"
+    },
+    {
+     "step": 29,
+     "new": "ck",
+     "class": "prefix_stage"
+    },
+    {
+     "step": 30,
+     "new": "chey",
+     "class": "other"
+    },
+    {
+     "step": 31,
+     "new": "od",
+     "class": "other"
+    },
+    {
+     "step": 32,
+     "new": "chol",
+     "class": "other"
+    },
+    {
+     "step": 33,
+     "new": "am",
+     "class": "other"
+    },
+    {
+     "step": 34,
+     "new": "qo",
+     "class": "in_reference"
+    },
+    {
+     "step": 35,
+     "new": "shedy",
+     "class": "other"
+    },
+    {
+     "step": 36,
+     "new": "dar",
+     "class": "other"
+    },
+    {
+     "step": 37,
+     "new": "yk",
+     "class": "other"
+    },
+    {
+     "step": 38,
+     "new": "dal",
+     "class": "other"
+    },
+    {
+     "step": 39,
+     "new": "cth",
+     "class": "in_reference"
+    },
+    {
+     "step": 40,
+     "new": "cho",
+     "class": "other"
+    },
+    {
+     "step": 41,
+     "new": "air",
+     "class": "in_reference"
+    },
+    {
+     "step": 42,
+     "new": "yt",
+     "class": "other"
+    },
+    {
+     "step": 43,
+     "new": "chdy",
+     "class": "other"
+    },
+    {
+     "step": 44,
+     "new": "chor",
+     "class": "other"
+    },
+    {
+     "step": 45,
+     "new": "olk",
+     "class": "other"
+    },
+    {
+     "step": 46,
+     "new": "shey",
+     "class": "other"
+    },
+    {
+     "step": 47,
+     "new": "ckhy",
+     "class": "other"
+    },
+    {
+     "step": 48,
+     "new": "ckh",
+     "class": "in_reference"
+    },
+    {
+     "step": 49,
+     "new": "lk",
+     "class": "other"
+    },
+    {
+     "step": 50,
+     "new": "iin",
+     "class": "in_reference"
+    },
+    {
+     "step": 51,
+     "new": "cthy",
+     "class": "other"
+    },
+    {
+     "step": 52,
+     "new": "op",
+     "class": "other"
+    },
+    {
+     "step": 53,
+     "new": "dain",
+     "class": "other"
+    },
+    {
+     "step": 54,
+     "new": "eol",
+     "class": "other"
+    },
+    {
+     "step": 55,
+     "new": "os",
+     "class": "other"
+    },
+    {
+     "step": 56,
+     "new": "cheey",
+     "class": "other"
+    },
+    {
+     "step": 57,
+     "new": "qokain",
+     "class": "other"
+    },
+    {
+     "step": 58,
+     "new": "qokeey",
+     "class": "other"
+    },
+    {
+     "step": 59,
+     "new": "qokeedy",
+     "class": "other"
+    },
+    {
+     "step": 60,
+     "new": "cheol",
+     "class": "other"
+    },
+    {
+     "step": 61,
+     "new": "sho",
+     "class": "other"
+    },
+    {
+     "step": 62,
+     "new": "chee",
+     "class": "other"
+    },
+    {
+     "step": 63,
+     "new": "shol",
+     "class": "other"
+    },
+    {
+     "step": 64,
+     "new": "qokedy",
+     "class": "other"
+    },
+    {
+     "step": 65,
+     "new": "ky",
+     "class": "other"
+    },
+    {
+     "step": 66,
+     "new": "qokaiin",
+     "class": "other"
+    },
+    {
+     "step": 67,
+     "new": "shy",
+     "class": "other"
+    },
+    {
+     "step": 68,
+     "new": "cheo",
+     "class": "other"
+    },
+    {
+     "step": 69,
+     "new": "qokal",
+     "class": "other"
+    },
+    {
+     "step": 70,
+     "new": "cp",
+     "class": "prefix_stage"
+    },
+    {
+     "step": 71,
+     "new": "okaiin",
+     "class": "other"
+    },
+    {
+     "step": 72,
+     "new": "qol",
+     "class": "other"
+    },
+    {
+     "step": 73,
+     "new": "eody",
+     "class": "other"
+    },
+    {
+     "step": 74,
+     "new": "sheey",
+     "class": "other"
+    },
+    {
+     "step": 75,
+     "new": "okal",
+     "class": "other"
+    },
+    {
+     "step": 76,
+     "new": "aii",
+     "class": "prefix_stage"
+    },
+    {
+     "step": 77,
+     "new": "shee",
+     "class": "other"
+    },
+    {
+     "step": 78,
+     "new": "dol",
+     "class": "other"
+    },
+    {
+     "step": 79,
+     "new": "oky",
+     "class": "other"
+    },
+    {
+     "step": 80,
+     "new": "okeey",
+     "class": "other"
+    }
+   ]
+  }
+ },
+ "vc_segmentation": {
+  "boundary_precision": 0.9945,
+  "boundary_recall": 0.5395,
+  "boundary_f1": 0.6995,
+  "n_merges_scored": 80,
+  "group_boundary_crossing_merges": [],
+  "partial_group_merges": [
+   "Qa",
+   "Qe",
+   "Te",
+   "To"
+  ],
+  "note": "crossing merges fuse across true cipher-group boundaries (deterministic contexts, e.g. Latin q->u); the same mechanism may make ZL units like qok fusions rather than atomic units."
+ }
+}
