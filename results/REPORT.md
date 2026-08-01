@@ -638,3 +638,100 @@ rank-frequency law, systematic codeword-to-frequency assignment — were modelle
 A fair H4 v0.2 is registered as round-2 work, together with the validation
 requirement that it must win on the simulated codebook corpus before it is
 considered a real test.
+
+
+---
+
+# Phase 7 addendum — validation-first round (2026-08-01, seventh session)
+
+*Protocol §12. First round run under §11.7's binding rule: **instruments must be
+validated against a simulation of their own alternative before registration**.
+Dev only; **vault sealed, 0 of 8 used**. Commit `134185b`.*
+
+## The rule worked: a second test was killed before it could mislead
+
+I set out to build a fair H4 v0.2 and the discriminating statistic it needs.
+**T7** — fit a word grammar on *types* only so it never sees frequency, then ask
+how well form predicts frequency — looked ideal: a systematically organised
+codebook assigns short/simple codewords to frequent entries, so form should predict
+frequency; random assignment predicts nothing.
+
+I built four simulation corpora to calibrate it (slot-generated codewords, Latin
+plaintext frequencies; assignment random / length-systematic / form-systematic /
+uniform). **Raw T7 separated them beautifully** — systematic +0.642 versus random
++0.005 — and the Voynich value was +0.559, sitting right next to the systematic
+codebook. That is exactly the shape of a headline result.
+
+It is also confounded. Frequent words are short (Zipf's law of abbreviation) and
+short words score higher under any grammar. Against a type-shuffle baseline holding
+length *and* frequency fixed, the separation between form-systematic and random
+collapses to **0.064**, against my pre-set gate of 0.20. **T7 is not registered.**
+Two registered tests have now failed their gates (T5 in Phase 6, T7 here) — and in
+both cases the raw statistic looked publishable.
+
+## One observation the gate does not license
+
+Voynichese's confound-corrected excess is **+0.206**: about 3× the strongest
+codebook simulation (+0.060), 15× Latin (+0.013), 6× Italian (+0.036), 39× the
+homophonic cipher (+0.005), while its own type-shuffle sits at −0.009. It survives
+every conditioning — Currier A +0.177 / B +0.215, hands 1/2/3
++0.183/+0.200/+0.213, herbal +0.182, stars +0.209. Unlike Phase 6's T6, this is
+not a mixture artifact.
+
+In Voynichese, **a word's form predicts its frequency far beyond what its length
+explains; in Latin it essentially does not.** The natural reading is that token
+frequency tracks the generative probability of the form — as it would if text were
+produced by sampling a form grammar, rather than being fixed by meaning as in a
+language or a codebook. **This is recorded as a conjecture, not a finding.** The
+instrument that would test it failed its gate, and a third unvalidated test will
+not be shipped.
+
+## The posterior-predictive check finally ran — and everything fails
+
+§11.5 had been deferred since Phase 6. M = 24 line-structured corpora per model:
+
+| §7.7 core statistic | dev | LineGrammar (Phase 6 winner) | GlobalGrammar |
+|---|---|---|---|
+| paragraph-initial gallows | **0.819** | 0.088–0.149 ✗ | 0.060–0.098 ✗ |
+| word-final `m`, line-final | **0.160** | 0.032–0.044 ✗ | 0.009–0.017 ✗ |
+| mean length, line-initial | 5.414 | 5.10–5.28 ✗ | 5.15–5.32 ✗ |
+| mean length, line-medial | 4.930 | 5.28–5.35 ✗ | 5.20–5.27 ✗ |
+| mean length, line-final | 4.715 | 4.80–4.95 ✗ | 5.16–5.30 ✗ |
+| type/token ratio | 0.211 | 0.394–0.402 ✗ | 0.391–0.403 ✗ |
+| h2 within word | 2.058 | 2.178–2.196 ✗ | 2.178–2.201 ✗ |
+
+**Both models fail every core statistic.** The model that wins on held-out
+bits/token generates text that is not Voynichese: it under-produces
+paragraph-initial gallows by ~7×, under-produces line-final `m` by 4–16×, inverts
+the line-initial/medial length gradient, and generates about twice too many
+distinct word types.
+
+Two things follow. **Held-out likelihood and generative adequacy come apart
+sharply here** — future rounds must report both, and no hypothesis family may be
+preferred on likelihood alone. And **§8.0(c)'s H0-declaration clause stays live**,
+now demonstrated generatively rather than merely unaddressed: no registered model
+is adequate. Line conditioning does help where §11.7 predicted it would — it is 4×
+closer than the global grammar on the line-final `m` statistic — but nowhere near
+enough.
+
+*A bug was found and fixed mid-round: the first PPC run mis-aligned paragraph flags
+with lines, reporting a dev gallows rate of 0.22. Corrected to 0.819, which agrees
+with the Phase 2 golden of 0.825. The frozen battery caught it — which is what it
+is for.*
+
+## H4 was deliberately not built
+
+The round intended a fair H4 v0.2 (closed inventory, inherited rank-frequency law,
+systematic assignment). It was not built, because the statistic that would make it
+testable did not pass its gate. Shipping a scored H4 v0.2 anyway would repeat the
+T5 error a third time. **H4 remains untested, not refuted**, and round 3 has an
+explicit prerequisite: a statistic that provably separates a form-systematic
+codebook from a random one at the registered threshold, validated before use.
+Candidates are inventory-closure/saturation statistics and context-distribution
+tests that do not reduce to form similarity.
+
+## The sharpest open targets
+
+Any future model must hit: paragraph-initial gallows 0.82, line-final `m` 0.16,
+TTR 0.21, and the line-initial > medial > final length gradient. Those four
+numbers are now the bar.
