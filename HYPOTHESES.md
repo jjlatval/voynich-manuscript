@@ -1059,3 +1059,75 @@ These are descriptive constraints, not a decomposition. The bounded statement th
 round supports is: *the registered rewrites R1–R3 do not reduce the position classes
 to a shared content model, but the instrument cannot detect an overlay of the
 posited strength, so no conclusion about the existence of a layout layer follows.*
+
+
+---
+
+## 14. Phase 9 registration — 2026-08-01, before implementation
+
+### 14.1 Why attestation
+
+Phase 8's one ungated instrument — does a rewrite land on forms the text uses
+elsewhere? — outperformed three information-theoretic instruments that all failed
+their gates. It is cheap, it is not a model comparison (so it inherits none of the
+parameter-accounting and normalisation pathologies that killed S2/S4/S5), and it
+answered cleanly: `m` → `iin` lands exactly on the line-medial baseline while
+strip-`s` moves away from it.
+
+**Phase 9 generalises it from three registered rules to a discovery procedure.**
+
+### 14.2 The question
+
+Are Voynichese word-forms related to one another by a small set of **productive
+alternations**? If `chedy`/`shedy`, `qokedy`/`qokeedy`, `daiin`/`dain` are instances
+of general edge alternations rather than unrelated lexical items, then applying such
+an alternation to an arbitrary word should land on an attested form far above the
+rate expected from lexicon density alone.
+
+This bears directly on the register: productive alternation is what morphology
+(H2/H3) and what a systematic code-space generator (H4/H5) both produce, but the
+*inventory and productivity profile* differ, and neither has ever been measured
+here. Phase 3's MDL analysis concluded there is no morpheme layer — but MDL measures
+compression, not productivity, and Phase 8 showed MDL is structurally biased against
+expansion rules. This is a different instrument asking a different question.
+
+### 14.3 Procedure
+
+- **Type inventory** T = dev running-text clean types; token weights from dev.
+- **Candidate rules**: for the top-K word-initial and top-K word-final substrings
+  (length 1–3) by frequency, every ordered pair at the same edge — e.g. suffix
+  `y` → `dy`, prefix `ch` → `sh`. Edge-anchored only; no interior rules this round.
+- **Statistic** per rule r: attestation A(r) = share of applicable types w for which
+  r(w) ∈ T, and the token-weighted variant. Minimum support 50 applicable types.
+- **Nulls**, both computed for every rule:
+  1. **shuffle null** — the identical rule on the Phase 3 type-consistent shuffle
+     (same lexicon size, same lengths, same frequencies, form structure destroyed).
+     This is the lexicon-density baseline.
+  2. **edge placebo** — the same substring pair applied at the *opposite* edge,
+     where no alternation is claimed.
+- **Reported quantity**: lift over the shuffle null. Multiplicity is explicit —
+  roughly 2K² rules are screened — so a rule counts as productive only if its lift
+  exceeds the largest lift attained by any rule on the shuffled corpus (a
+  max-statistic / familywise threshold, not a per-rule p-value).
+
+### 14.4 VALIDATION GATE (§11.7, binding)
+
+The instrument is a *discovery* procedure, so the gate is recovery-and-silence:
+
+- **`sim_alt`** — a slot-grammar lexicon in which a known alternation is planted:
+  a random subset of types is given a partner form by a fixed edge rewrite, and
+  both members are emitted. **Gate: the planted rule must rank in the top 3 by
+  lift.**
+- **`sim_noalt`** — the identical generator with no planted alternation.
+  **Gate: no rule may exceed the familywise threshold.**
+
+If the procedure cannot recover a planted alternation, or invents one in a corpus
+without any, it is not registered and no Voynich result from it is reported.
+
+### 14.5 Discipline
+
+Dev only; vault sealed. Descriptive/discovery output, not a hypothesis score
+(§8.0(h) untouched). Every reported rule carries support, lift, and both nulls.
+Per §3.6 the top findings are replicated on IT before being stated as manuscript
+facts. Direction is not predicted in advance: a rich productive inventory and an
+empty one are both reportable and mean different things.
